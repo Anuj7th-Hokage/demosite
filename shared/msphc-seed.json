@@ -1,0 +1,676 @@
+{
+  "version": "1.0.0",
+  "organization": "Maharashtra State Police Housing & Welfare Corporation Ltd.",
+  "users": [
+    {
+      "user_id": "regional.pune",
+      "password": "demo123",
+      "full_name": "Priya Kulkarni",
+      "role": "Users",
+      "user_type": "REGIONAL",
+      "region_id": 1,
+      "designation": "Regional Site Engineer",
+      "email": "priya.kulkarni@msphc.demo"
+    },
+    {
+      "user_id": "hq.pune",
+      "password": "demo123",
+      "full_name": "Rahul Joshi",
+      "role": "Users",
+      "user_type": "HQ",
+      "region_id": 1,
+      "designation": "HQ Project Officer (Pune Division)",
+      "email": "rahul.joshi@msphc.demo"
+    },
+    {
+      "user_id": "it.admin",
+      "password": "demo123",
+      "full_name": "Neha Shah",
+      "role": "IT Admin",
+      "user_type": null,
+      "region_id": null,
+      "designation": "IT Systems Administrator",
+      "email": "neha.shah@msphc.demo"
+    },
+    {
+      "user_id": "super.admin",
+      "password": "demo123",
+      "full_name": "Anil Mehta",
+      "role": "Super Admin",
+      "user_type": null,
+      "region_id": null,
+      "designation": "Managing Director Office",
+      "email": "anil.mehta@msphc.demo"
+    },
+    {
+      "user_id": "guest.user",
+      "password": "demo123",
+      "full_name": "Guest User",
+      "role": "Guest",
+      "user_type": null,
+      "region_id": null,
+      "designation": "External Auditor / Observer",
+      "email": "guest@msphc.demo"
+    },
+    {
+      "user_id": "admin.user",
+      "password": "demo123",
+      "full_name": "Kavita Rao",
+      "role": "Admin",
+      "user_type": null,
+      "region_id": null,
+      "designation": "Administrative Officer",
+      "email": "kavita.rao@msphc.demo"
+    },
+    {
+      "user_id": "cs.user",
+      "password": "demo123",
+      "full_name": "Meera Iyer",
+      "role": "CS",
+      "user_type": null,
+      "region_id": null,
+      "designation": "Chief Engineer Secretariat",
+      "email": "meera.iyer@msphc.demo"
+    },
+    {
+      "user_id": "account.manager",
+      "password": "demo123",
+      "full_name": "Vikram Desai",
+      "role": "Account Manager",
+      "user_type": null,
+      "region_id": null,
+      "designation": "Senior Accounts Manager",
+      "email": "vikram.desai@msphc.demo"
+    },
+    {
+      "user_id": "accounts.clerk",
+      "password": "demo123",
+      "full_name": "Pooja Nair",
+      "role": "Accounts Clerk",
+      "user_type": null,
+      "region_id": null,
+      "designation": "Accounts & Billing Clerk",
+      "email": "pooja.nair@msphc.demo"
+    }
+  ],
+  "regions": [
+    {
+      "id": 1,
+      "code": "REG-PN",
+      "name": "Pune",
+      "headquarters": "Pune Division Office",
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "REG-NG",
+      "name": "Nagpur",
+      "headquarters": "Nagpur Division Office",
+      "active": true
+    }
+  ],
+  "districts": [
+    {
+      "id": 1,
+      "code": "DIST-PN",
+      "name": "Pune",
+      "region_id": 1,
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "DIST-NG",
+      "name": "Nagpur",
+      "region_id": 2,
+      "active": true
+    }
+  ],
+  "budget_heads": [
+    {
+      "id": 1,
+      "code": "4055-00-207-01",
+      "name": "Police Station & Administrative Buildings",
+      "financial_year": "2025-26",
+      "allocated_lakhs": 2450.0,
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "4216-01-106-02",
+      "name": "Police Residential Quarters Construction",
+      "financial_year": "2025-26",
+      "allocated_lakhs": 3180.0,
+      "active": true
+    }
+  ],
+  "contractors": [
+    {
+      "id": 1,
+      "code": "CON-MH-01",
+      "name": "Sahyadri Infra Projects Pvt. Ltd.",
+      "contact_person": "Suresh Patwardhan",
+      "phone": "+91 20 2543 8810",
+      "email": "projects@sahyadriinfra.demo",
+      "registration_class": "Class 1-A PWD",
+      "active": true
+    }
+  ],
+  "pmcs": [
+    {
+      "id": 1,
+      "code": "PMC-MH-01",
+      "name": "Deccan Project Management Consultants",
+      "contact_person": "Arvind Gokhale",
+      "phone": "+91 20 2612 4490",
+      "email": "pmc@deccanconsult.demo",
+      "active": true
+    }
+  ],
+  "building_types": [
+    {
+      "id": 1,
+      "code": "BT-PS-ADM",
+      "name": "Police Station & Residential Complex",
+      "description": "Standard MSPHC RCC framed police station and quarters layout",
+      "active": true
+    }
+  ],
+  "projects": [
+    {
+      "id": 101,
+      "code": "MSPHC-PN-101",
+      "title": "Alandi Police Station",
+      "region_id": 1,
+      "district_id": 1,
+      "budget_head_id": 1,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 1,
+      "status": "ONGOING",
+      "progress_pct": 45,
+      "assigned_user_id": "regional.pune",
+      "sanctioned_cost_lakhs": 685.5,
+      "expenditure_lakhs": 298.4,
+      "start_date": "2025-03-15",
+      "expected_end_date": "2026-09-30",
+      "latitude": 18.6757,
+      "longitude": 73.8986,
+      "address": "Dehu Phata Road, Alandi Devachi, Tal. Khed, Pune",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Construction of G+3 Police Station building with lockup block, armoury, record room, and compound wall."
+    },
+    {
+      "id": 102,
+      "code": "MSPHC-PN-102",
+      "title": "Pune Police Line Quarters",
+      "region_id": 1,
+      "district_id": 1,
+      "budget_head_id": 2,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 1,
+      "status": "COMPLETED",
+      "progress_pct": 100,
+      "assigned_user_id": "regional.pune",
+      "sanctioned_cost_lakhs": 1120.0,
+      "expenditure_lakhs": 1094.2,
+      "start_date": "2023-08-01",
+      "expected_end_date": "2025-11-30",
+      "latitude": 18.5314,
+      "longitude": 73.8446,
+      "address": "Shivajinagar Police Headquarters Line, Pune",
+      "hidden_from_mobile_map_picker": false,
+      "description": "48 Type-II and 16 Type-III residential staff quarters with internal roads, overhead water tank, and STP."
+    },
+    {
+      "id": 103,
+      "code": "MSPHC-NG-103",
+      "title": "Nagpur HQ Expansion",
+      "region_id": 2,
+      "district_id": 2,
+      "budget_head_id": 1,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 1,
+      "status": "ONGOING",
+      "progress_pct": 32,
+      "assigned_user_id": "regional.nagpur",
+      "sanctioned_cost_lakhs": 940.0,
+      "expenditure_lakhs": 284.75,
+      "start_date": "2025-05-10",
+      "expected_end_date": "2027-02-28",
+      "latitude": 21.1458,
+      "longitude": 79.0882,
+      "address": "Civil Lines Police Commissionerate Campus, Nagpur",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Administrative annex block, cyber cell wing, and conference auditorium at Nagpur Police HQ."
+    },
+    {
+      "id": 104,
+      "code": "PRJ001",
+      "title": "Pune Police Residential Quarters",
+      "region_id": 1,
+      "district_id": 1,
+      "budget_head_id": 2,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 1,
+      "status": "ONGOING",
+      "progress_pct": 60,
+      "assigned_user_id": null,
+      "sanctioned_cost_lakhs": 845.0,
+      "expenditure_lakhs": 492.1,
+      "start_date": "2024-11-01",
+      "expected_end_date": "2026-08-15",
+      "latitude": 18.5679,
+      "longitude": 73.9143,
+      "address": "Viman Nagar Police Colony Sector B, Pune",
+      "hidden_from_mobile_map_picker": true,
+      "description": "36 residential units for constabulary staff with rainwater harvesting and solar street lighting."
+    }
+  ],
+  "site_visits": [
+    {
+      "id": 1,
+      "project_id": 101,
+      "visit_date": "2026-01-18",
+      "visited_by_id": "regional.pune",
+      "visited_by_name": "Priya Kulkarni",
+      "stage": "First Floor Slab & Masonry",
+      "progress_pct": 45,
+      "workforce_count": 34,
+      "weather": "Clear",
+      "latitude": 18.6757,
+      "longitude": 73.8986,
+      "remarks": "First floor slab curing completed. AAC block masonry started on north wing; cube test reports verified on site."
+    },
+    {
+      "id": 2,
+      "project_id": 102,
+      "visit_date": "2025-11-22",
+      "visited_by_id": "regional.pune",
+      "visited_by_name": "Priya Kulkarni",
+      "stage": "Final Handover Inspection",
+      "progress_pct": 100,
+      "workforce_count": 12,
+      "weather": "Clear",
+      "latitude": 18.5314,
+      "longitude": 73.8446,
+      "remarks": "All 64 quarters inspected for plumbing, electrical load test, and external drainage. Snag list cleared for handover."
+    }
+  ],
+  "map_units": [
+    {
+      "id": 1,
+      "name": "Alandi Police Station Main Plot",
+      "code": "MU-PN-101-A",
+      "project_id": 101,
+      "district_id": 1,
+      "active": true,
+      "survey_number": "Gat No. 214/2A",
+      "village_or_city": "Alandi Devachi",
+      "taluka": "Khed",
+      "land_type": "Police Department Land",
+      "ownership_status": "State Government (Home Dept)",
+      "remarks": "Primary station building plot with 12m road frontage on Dehu Phata Road.",
+      "area_sq_m": 11680.5,
+      "center_lat": 18.6757,
+      "center_lng": 73.8986,
+      "coordinates": [
+        [18.6762, 73.8981],
+        [18.6762, 73.8991],
+        [18.6752, 73.8991],
+        [18.6752, 73.8981]
+      ],
+      "created_by_id": "regional.pune",
+      "created_at": "2026-01-12T10:30:00Z"
+    }
+  ],
+  "project_images": [
+    {
+      "id": 1,
+      "project_id": 101,
+      "title": "North Wing First Floor Slab Shuttering",
+      "category": "Structural Work",
+      "captured_date": "2026-01-18",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Reinforcement inspection completed prior to M25 concrete pour."
+    },
+    {
+      "id": 2,
+      "project_id": 101,
+      "title": "Front Approach & Compound Wall",
+      "category": "Site Development",
+      "captured_date": "2025-12-09",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Compound wall plinth beam cast along eastern boundary."
+    },
+    {
+      "id": 3,
+      "project_id": 102,
+      "title": "Completed Quarters Block A & B",
+      "category": "Handover",
+      "captured_date": "2025-11-22",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "External painting and paver block parking finalized."
+    },
+    {
+      "id": 4,
+      "project_id": 103,
+      "title": "Excavation & Pile Cap Layout",
+      "category": "Foundation",
+      "captured_date": "2025-10-14",
+      "uploaded_by": "Nagpur Division Engineer",
+      "caption": "Grid lines A1-D6 verified with structural consultant."
+    }
+  ],
+  "project_documents": [
+    {
+      "id": 1,
+      "project_id": 101,
+      "title": "Administrative Approval GR",
+      "doc_type": "Approval",
+      "reference_no": "HD/MSPHC/2025/GR-104",
+      "doc_date": "2025-01-20",
+      "file_name": "GR_Alandi_PS_2025.pdf",
+      "uploaded_by": "Meera Iyer"
+    },
+    {
+      "id": 2,
+      "project_id": 101,
+      "title": "Work Order & Agreement",
+      "doc_type": "Contract",
+      "reference_no": "WO/PN/2025/019",
+      "doc_date": "2025-03-05",
+      "file_name": "WorkOrder_101_Sahyadri.pdf",
+      "uploaded_by": "Rahul Joshi"
+    },
+    {
+      "id": 3,
+      "project_id": 102,
+      "title": "Completion & Occupancy Certificate",
+      "doc_type": "Completion",
+      "reference_no": "CC/PN/2025/412",
+      "doc_date": "2025-11-28",
+      "file_name": "CompletionCert_PuneQuarters.pdf",
+      "uploaded_by": "Priya Kulkarni"
+    },
+    {
+      "id": 4,
+      "project_id": 103,
+      "title": "Technical Sanction Estimate",
+      "doc_type": "Technical",
+      "reference_no": "TS/NG/2025/088",
+      "doc_date": "2025-04-12",
+      "file_name": "TechSanction_NagpurHQ.pdf",
+      "uploaded_by": "Meera Iyer"
+    },
+    {
+      "id": 5,
+      "project_id": 104,
+      "title": "Soil Investigation & Structural Drawings",
+      "doc_type": "Technical",
+      "reference_no": "STR/PN/2024/209",
+      "doc_date": "2024-10-18",
+      "file_name": "SoilReport_PRJ001.pdf",
+      "uploaded_by": "Rahul Joshi"
+    }
+  ],
+  "project_extensions": [
+    {
+      "id": 1,
+      "project_id": 101,
+      "requested_days": 60,
+      "current_end_date": "2026-09-30",
+      "proposed_end_date": "2026-11-29",
+      "reason": "Heavy monsoon waterlogging delayed plinth backfilling and underground water tank excavation.",
+      "status": "PENDING",
+      "requested_by": "Priya Kulkarni",
+      "requested_date": "2026-01-25",
+      "granted_by": null,
+      "granted_date": null
+    },
+    {
+      "id": 2,
+      "project_id": 104,
+      "requested_days": 45,
+      "current_end_date": "2026-06-30",
+      "proposed_end_date": "2026-08-15",
+      "reason": "Utility line shifting by municipal corporation along western entry gate.",
+      "status": "GRANTED",
+      "requested_by": "Pune Site Desk",
+      "requested_date": "2025-12-02",
+      "granted_by": "Rahul Joshi",
+      "granted_date": "2025-12-14"
+    }
+  ],
+  "project_bills": [
+    {
+      "id": 1,
+      "project_id": 101,
+      "bill_no": "RA-01/101",
+      "bill_date": "2025-08-22",
+      "amount_lakhs": 142.6,
+      "status": "PAID",
+      "remarks": "Excavation, footings, and plinth beam work."
+    },
+    {
+      "id": 2,
+      "project_id": 101,
+      "bill_no": "RA-02/101",
+      "bill_date": "2026-01-10",
+      "amount_lakhs": 155.8,
+      "status": "VERIFIED",
+      "remarks": "Ground floor columns and first floor slab."
+    },
+    {
+      "id": 3,
+      "project_id": 102,
+      "bill_no": "FINAL/102",
+      "bill_date": "2025-11-29",
+      "amount_lakhs": 186.4,
+      "status": "PAID",
+      "remarks": "Final finishing and handover settlement bill."
+    },
+    {
+      "id": 4,
+      "project_id": 103,
+      "bill_no": "RA-01/103",
+      "bill_date": "2025-11-18",
+      "amount_lakhs": 284.75,
+      "status": "PAID",
+      "remarks": "Piling and substructure concrete work."
+    },
+    {
+      "id": 5,
+      "project_id": 104,
+      "bill_no": "RA-03/104",
+      "bill_date": "2025-12-19",
+      "amount_lakhs": 210.5,
+      "status": "APPROVED",
+      "remarks": "Superstructure third floor slab and staircase."
+    }
+  ],
+  "project_progress": [
+    {
+      "id": 1,
+      "project_id": 101,
+      "report_date": "2025-09-30",
+      "physical_pct": 25,
+      "financial_pct": 21,
+      "milestone": "Plinth & Ground Floor Columns",
+      "remarks": "Completed as per baseline schedule.",
+      "updated_by": "Priya Kulkarni"
+    },
+    {
+      "id": 2,
+      "project_id": 101,
+      "report_date": "2026-01-18",
+      "physical_pct": 45,
+      "financial_pct": 43.5,
+      "milestone": "First Floor Slab & Blockwork",
+      "remarks": "Slab curing finished; electrical conduiting underway.",
+      "updated_by": "Priya Kulkarni"
+    },
+    {
+      "id": 3,
+      "project_id": 102,
+      "report_date": "2025-11-22",
+      "physical_pct": 100,
+      "financial_pct": 97.7,
+      "milestone": "Commissioning & Handover",
+      "remarks": "Handed over to Pune City Police administration.",
+      "updated_by": "Priya Kulkarni"
+    },
+    {
+      "id": 4,
+      "project_id": 103,
+      "report_date": "2025-12-15",
+      "physical_pct": 32,
+      "financial_pct": 30.3,
+      "milestone": "Substructure & Ground Beam",
+      "remarks": "Pile caps complete across Sector 1.",
+      "updated_by": "Nagpur Division"
+    }
+  ],
+  "building_specs": [
+    {
+      "id": 1,
+      "project_id": 101,
+      "structure_type": "RCC Framed Structure (Seismic Zone III)",
+      "floors": "G + 3",
+      "plot_area_sqm": 11680.5,
+      "built_up_area_sqm": 2840.0,
+      "foundation_type": "Isolated & Combined Footings",
+      "quarters_count": 0,
+      "fire_safety_compliant": true
+    },
+    {
+      "id": 2,
+      "project_id": 102,
+      "structure_type": "RCC Shear Wall Residential",
+      "floors": "Stilt + 4 (2 Wings)",
+      "plot_area_sqm": 9400.0,
+      "built_up_area_sqm": 5120.0,
+      "foundation_type": "Raft Foundation",
+      "quarters_count": 64,
+      "fire_safety_compliant": true
+    },
+    {
+      "id": 3,
+      "project_id": 103,
+      "structure_type": "RCC Framed Administrative Wing",
+      "floors": "B + G + 4",
+      "plot_area_sqm": 14200.0,
+      "built_up_area_sqm": 4380.0,
+      "foundation_type": "Bored Cast-in-Situ Piles",
+      "quarters_count": 0,
+      "fire_safety_compliant": true
+    },
+    {
+      "id": 4,
+      "project_id": 104,
+      "structure_type": "RCC Framed Residential",
+      "floors": "Stilt + 3",
+      "plot_area_sqm": 6200.0,
+      "built_up_area_sqm": 3450.0,
+      "foundation_type": "Isolated Footings",
+      "quarters_count": 36,
+      "fire_safety_compliant": true
+    }
+  ],
+  "project_team": [
+    {
+      "id": 1,
+      "project_id": 101,
+      "name": "Priya Kulkarni",
+      "role": "Regional Site Engineer",
+      "organization": "MSPHC Pune Division",
+      "phone": "+91 98220 11402"
+    },
+    {
+      "id": 2,
+      "project_id": 101,
+      "name": "Rahul Joshi",
+      "role": "HQ Project Officer",
+      "organization": "MSPHC Head Office",
+      "phone": "+91 98220 55108"
+    },
+    {
+      "id": 3,
+      "project_id": 101,
+      "name": "Suresh Patwardhan",
+      "role": "Contractor Project Manager",
+      "organization": "Sahyadri Infra Projects Pvt. Ltd.",
+      "phone": "+91 98231 44019"
+    },
+    {
+      "id": 4,
+      "project_id": 102,
+      "name": "Priya Kulkarni",
+      "role": "Regional Site Engineer",
+      "organization": "MSPHC Pune Division",
+      "phone": "+91 98220 11402"
+    },
+    {
+      "id": 5,
+      "project_id": 103,
+      "name": "Arvind Gokhale",
+      "role": "Lead PMC Resident Engineer",
+      "organization": "Deccan Project Management Consultants",
+      "phone": "+91 98224 77810"
+    }
+  ],
+  "project_expenditures": [
+    {
+      "id": 1,
+      "project_id": 101,
+      "financial_year": "2025-26",
+      "budget_head_code": "4055-00-207-01",
+      "voucher_no": "VCH-PN-2025-114",
+      "date": "2025-08-29",
+      "description": "Payment against RA-01 civil substructure works",
+      "amount_lakhs": 142.6
+    },
+    {
+      "id": 2,
+      "project_id": 101,
+      "financial_year": "2025-26",
+      "budget_head_code": "4055-00-207-01",
+      "voucher_no": "VCH-PN-2026-019",
+      "date": "2026-01-16",
+      "description": "Interim disbursement against RA-02 superstructure",
+      "amount_lakhs": 155.8
+    },
+    {
+      "id": 3,
+      "project_id": 102,
+      "financial_year": "2025-26",
+      "budget_head_code": "4216-01-106-02",
+      "voucher_no": "VCH-PN-2025-402",
+      "date": "2025-12-04",
+      "description": "Cumulative verified settlement up to Final Bill",
+      "amount_lakhs": 1094.2
+    },
+    {
+      "id": 4,
+      "project_id": 103,
+      "financial_year": "2025-26",
+      "budget_head_code": "4055-00-207-01",
+      "voucher_no": "VCH-NG-2025-087",
+      "date": "2025-11-25",
+      "description": "Payment against RA-01 piling and foundation works",
+      "amount_lakhs": 284.75
+    },
+    {
+      "id": 5,
+      "project_id": 104,
+      "financial_year": "2025-26",
+      "budget_head_code": "4216-01-106-02",
+      "voucher_no": "VCH-PN-2025-331",
+      "date": "2025-12-23",
+      "description": "Cumulative disbursement through RA-03",
+      "amount_lakhs": 492.1
+    }
+  ]
+}

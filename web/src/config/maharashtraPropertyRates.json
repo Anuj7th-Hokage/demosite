@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "currency": "INR",
+  "unit": "sq.ft",
+  "fallbackRatePerSqft": 1150,
+  "states": {
+    "maharashtra": {
+      "name": "Maharashtra",
+      "aliases": ["mh", "maharastra"],
+      "ratePerSqft": 1250,
+      "regions": {
+        "mumbai": {
+          "name": "Mumbai",
+          "aliases": ["mumbai region", "mh-mu", "konkan"],
+          "ratePerSqft": 18500,
+          "districts": {
+            "mumbai": {
+              "name": "Mumbai",
+              "aliases": ["mumbai city", "mumbai suburban", "greater mumbai"],
+              "ratePerSqft": 22000,
+              "areas": {
+                "andheri": { "name": "Andheri", "ratePerSqft": 24000 },
+                "bandra": { "name": "Bandra", "ratePerSqft": 32000 },
+                "dadar": { "name": "Dadar", "ratePerSqft": 28000 },
+                "colaba": { "name": "Colaba", "ratePerSqft": 35000 }
+              }
+            },
+            "thane": {
+              "name": "Thane",
+              "ratePerSqft": 9800,
+              "areas": {
+                "thane": { "name": "Thane", "ratePerSqft": 10500 },
+                "kalyan": { "name": "Kalyan", "ratePerSqft": 7200 },
+                "dombivli": { "name": "Dombivli", "ratePerSqft": 6800 }
+              }
+            },
+            "palghar": { "name": "Palghar", "ratePerSqft": 4200 },
+            "raigad": { "name": "Raigad", "ratePerSqft": 5600 },
+            "ratnagiri": { "name": "Ratnagiri", "ratePerSqft": 3100 },
+            "sindhudurg": { "name": "Sindhudurg", "ratePerSqft": 2800 }
+          }
+        },
+        "pune": {
+          "name": "Pune",
+          "aliases": ["pune region"],
+          "ratePerSqft": 7200,
+          "districts": {
+            "pune": {
+              "name": "Pune",
+              "ratePerSqft": 8500,
+              "areas": {
+                "hinjewadi": { "name": "Hinjewadi", "ratePerSqft": 9200 },
+                "kothrud": { "name": "Kothrud", "ratePerSqft": 11000 },
+                "hadapsar": { "name": "Hadapsar", "ratePerSqft": 7800 },
+                "pimpri": { "name": "Pimpri", "aliases": ["pimpri chinchwad"], "ratePerSqft": 7000 }
+              }
+            },
+            "satara": { "name": "Satara", "ratePerSqft": 3200 },
+            "sangli": { "name": "Sangli", "ratePerSqft": 2900 },
+            "kolhapur": { "name": "Kolhapur", "ratePerSqft": 3600 },
+            "solapur": { "name": "Solapur", "ratePerSqft": 2700 }
+          }
+        },
+        "nashik": {
+          "name": "Nashik",
+          "aliases": ["nashik region", "nsk"],
+          "ratePerSqft": 3800,
+          "districts": {
+            "nashik": {
+              "name": "Nashik",
+              "ratePerSqft": 4200,
+              "areas": {
+                "nashik": { "name": "Nashik", "ratePerSqft": 4500 },
+                "malegaon": { "name": "Malegaon", "ratePerSqft": 2100 },
+                "sinnar": { "name": "Sinnar", "ratePerSqft": 2400 }
+              }
+            },
+            "ahmednagar": { "name": "Ahmednagar", "aliases": ["ahilyanagar"], "ratePerSqft": 2600 },
+            "dhule": { "name": "Dhule", "ratePerSqft": 2200 },
+            "jalgaon": { "name": "Jalgaon", "ratePerSqft": 2400 },
+            "nandurbar": { "name": "Nandurbar", "ratePerSqft": 1800 }
+          }
+        },
+        "nagpur": {
+          "name": "Nagpur",
+          "aliases": ["nagpur region", "nag"],
+          "ratePerSqft": 3400,
+          "districts": {
+            "nagpur": {
+              "name": "Nagpur",
+              "ratePerSqft": 4800,
+              "areas": {
+                "nagpur": { "name": "Nagpur", "ratePerSqft": 5200 },
+                "kamptee": { "name": "Kamptee", "ratePerSqft": 2800 },
+                "hingna": { "name": "Hingna", "ratePerSqft": 3100 }
+              }
+            },
+            "wardha": {
+              "name": "Wardha",
+              "ratePerSqft": 1180,
+              "areas": {
+                "ashti": { "name": "Ashti", "ratePerSqft": 1040 },
+                "arvi": { "name": "Arvi", "ratePerSqft": 1040 },
+                "deoli": { "name": "Deoli", "ratePerSqft": 1600 },
+                "wardha": { "name": "Wardha", "ratePerSqft": 1240 },
+                "hinganghat": { "name": "Hinganghat", "ratePerSqft": 1120 },
+                "samudrapur": { "name": "Samudrapur", "ratePerSqft": 980 },
+                "seloo": { "name": "Seloo", "ratePerSqft": 1020 },
+                "karanja": { "name": "Karanja", "ratePerSqft": 990 }
+              }
+            },
+            "chandrapur": { "name": "Chandrapur", "ratePerSqft": 2100 },
+            "gadchiroli": { "name": "Gadchiroli", "ratePerSqft": 1400 },
+            "gondia": { "name": "Gondia", "ratePerSqft": 1700 },
+            "bhandara": { "name": "Bhandara", "ratePerSqft": 1750 }
+          }
+        },
+        "amravati": {
+          "name": "Amravati",
+          "aliases": ["amravati region", "vidarbha west"],
+          "ratePerSqft": 2300,
+          "districts": {
+            "amravati": {
+              "name": "Amravati",
+              "ratePerSqft": 2600,
+              "areas": {
+                "amravati": { "name": "Amravati", "ratePerSqft": 2800 },
+                "achalpur": { "name": "Achalpur", "ratePerSqft": 1900 },
+                "warud": { "name": "Warud", "ratePerSqft": 1750 }
+              }
+            },
+            "akola": { "name": "Akola", "ratePerSqft": 2200 },
+            "buldhana": { "name": "Buldhana", "ratePerSqft": 1800 },
+            "washim": { "name": "Washim", "ratePerSqft": 1650 },
+            "yavatmal": { "name": "Yavatmal", "ratePerSqft": 1700 }
+          }
+        },
+        "aurangabad": {
+          "name": "Aurangabad",
+          "aliases": ["chhatrapati sambhajinagar", "aurangabad region", "marathwada"],
+          "ratePerSqft": 3100,
+          "districts": {
+            "aurangabad": {
+              "name": "Aurangabad",
+              "aliases": ["chhatrapati sambhajinagar"],
+              "ratePerSqft": 3600,
+              "areas": {
+                "cidco": { "name": "CIDCO", "ratePerSqft": 4200 },
+                "jalna road": { "name": "Jalna Road", "ratePerSqft": 3400 }
+              }
+            },
+            "jalna": { "name": "Jalna", "ratePerSqft": 2100 },
+            "beed": { "name": "Beed", "ratePerSqft": 1900 },
+            "parbhani": { "name": "Parbhani", "ratePerSqft": 1850 },
+            "hingoli": { "name": "Hingoli", "ratePerSqft": 1600 },
+            "nanded": { "name": "Nanded", "ratePerSqft": 2300 },
+            "latur": { "name": "Latur", "ratePerSqft": 2400 },
+            "osmanabad": { "name": "Osmanabad", "aliases": ["dharashiv"], "ratePerSqft": 1750 }
+          }
+        }
+      }
+    }
+  }
+}
