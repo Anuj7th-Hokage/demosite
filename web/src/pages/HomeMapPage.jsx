@@ -23,25 +23,39 @@ const BASEMAPS = {
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     labels: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
     attribution: 'Tiles &copy; Esri',
-    mask: '#0f172a',
+    mask: '#ffffff',
   },
 };
 
-/** Neighborhood / site detail — shows the site plus surrounding streets and landmarks. */
-const SITE_FOCUS_ZOOM = 15;
-const SITE_FOCUS_DURATION = 0.9;
+/**
+ * Site selection framing: about ±500m around the point so the site is clear
+ * with neighborhood context — not street-tight, not city-wide.
+ */
+const SITE_CONTEXT_DEG = 0.0045;
+const SITE_FOCUS_MAX_ZOOM = 15;
+const SITE_FOCUS_DURATION = 0.85;
 
-function flyToSite(map, lat, lng, zoom = SITE_FOCUS_ZOOM) {
+function flyToSite(map, lat, lng) {
   if (!map) return false;
   const nextLat = Number(lat);
   const nextLng = Number(lng);
   if (Number.isNaN(nextLat) || Number.isNaN(nextLng)) return false;
   if (!MAHARASHTRA_BOUNDS.contains([nextLat, nextLng])) return false;
-  const targetZoom = Math.min(Math.max(zoom, map.getMinZoom()), map.getMaxZoom());
-  map.flyTo([nextLat, nextLng], targetZoom, {
+
+  // Cancel any in-flight pan/zoom so the new focus feels crisp.
+  if (typeof map.stop === 'function') map.stop();
+
+  const frame = L.latLngBounds(
+    [nextLat - SITE_CONTEXT_DEG, nextLng - SITE_CONTEXT_DEG],
+    [nextLat + SITE_CONTEXT_DEG, nextLng + SITE_CONTEXT_DEG]
+  );
+
+  map.flyToBounds(frame, {
+    padding: [56, 56],
+    maxZoom: SITE_FOCUS_MAX_ZOOM,
     animate: true,
     duration: SITE_FOCUS_DURATION,
-    easeLinearity: 0.25,
+    easeLinearity: 0.2,
   });
   return true;
 }
@@ -117,7 +131,7 @@ export default function HomeMapPage() {
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [selectedId, setSelectedId] = useState(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const [basemap, setBasemap] = useState('streets');
+  const [basemap, setBasemap] = useState('satellite');
   selectedIdRef.current = selectedId;
 
   const visibleProjects = getVisibleProjects(userRole, currentUser);
@@ -220,7 +234,7 @@ export default function HomeMapPage() {
     layerGroupRef.current = L.layerGroup().addTo(map);
     frameRef.current = attachMaharashtraFrame(map, {
       interactive: true,
-      maskFill: BASEMAPS.streets.mask,
+      maskFill: BASEMAPS.satellite.mask,
       fit: false,
     });
     frameRef.current.ready.then((bounds) => {
@@ -350,11 +364,14 @@ export default function HomeMapPage() {
     if (unitCoords.length >= 3) {
       const bounds = L.latLngBounds(unitCoords);
       if (bounds.isValid()) {
-        map.flyToBounds(bounds, {
-          padding: [72, 72],
-          maxZoom: 16,
+        if (typeof map.stop === 'function') map.stop();
+        // Fit the mapped unit with balanced padding; cap zoom so tiny units are not over-tight.
+        map.flyToBounds(bounds.pad(0.35), {
+          padding: [64, 64],
+          maxZoom: SITE_FOCUS_MAX_ZOOM,
           animate: true,
           duration: SITE_FOCUS_DURATION,
+          easeLinearity: 0.2,
         });
         return;
       }
@@ -362,7 +379,7 @@ export default function HomeMapPage() {
 
     const coords = resolveSiteCoordinates(project, visits);
     if (!coords) return;
-    flyToSite(map, coords.lat, coords.lng, SITE_FOCUS_ZOOM);
+    flyToSite(map, coords.lat, coords.lng);
   };
 
   const handleFocusProject = (project, openDetails = false) => {
@@ -394,7 +411,7 @@ export default function HomeMapPage() {
 
     const lat = Number(visit.latitude);
     const lng = Number(visit.longitude);
-    if (!Number.isNaN(lat) && !Number.isNaN(lng) && flyToSite(map, lat, lng, SITE_FOCUS_ZOOM)) {
+    if (!Number.isNaN(lat) && !Number.isNaN(lng) && flyToSite(map, lat, lng)) {
       setDetailsOpen(false);
       return;
     }

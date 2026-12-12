@@ -81,7 +81,21 @@ function withMasterCollections(dataset) {
   });
   next.expenditure_types = mergeMissingById(next.expenditure_types, seed.expenditure_types);
   next.site_visits = mergeMissingById(next.site_visits, seed.site_visits);
-  next.project_images = mergeMissingById(next.project_images, seed.project_images);
+  next.project_images = mergeMissingById(next.project_images, seed.project_images).map((item) => {
+    const seeded = (seed.project_images || []).find((row) => Number(row.id) === Number(item.id));
+    if (!seeded) return item;
+    return {
+      ...seeded,
+      ...item,
+      // Prefer latest seed media so demo photo swaps apply over cached localStorage.
+      title: seeded.title || item.title,
+      category: seeded.category || item.category,
+      caption: seeded.caption || item.caption,
+      image_url: seeded.image_url || item.image_url || '',
+      captured_date: item.captured_date || seeded.captured_date,
+      uploaded_by: item.uploaded_by || seeded.uploaded_by,
+    };
+  });
   next.project_extensions = mergeMissingById(next.project_extensions, seed.project_extensions);
   next.building_specs = mergeMissingById(next.building_specs, seed.building_specs);
   next.project_expenditures = mergeMissingById(next.project_expenditures, seed.project_expenditures).map((item) => {

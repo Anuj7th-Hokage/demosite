@@ -715,34 +715,98 @@
       "category": "Structural Work",
       "captured_date": "2026-01-18",
       "uploaded_by": "Priya Kulkarni",
-      "caption": "Reinforcement inspection completed prior to M25 concrete pour."
+      "caption": "Aluminum formwork and shuttering set for upper-floor slab casting.",
+      "image_url": "/project-images/slab-shuttering.jpg"
     },
     {
       "id": 2,
       "project_id": 101,
-      "title": "Front Approach & Compound Wall",
+      "title": "Front Approach Road",
       "category": "Site Development",
       "captured_date": "2025-12-09",
       "uploaded_by": "Priya Kulkarni",
-      "caption": "Compound wall plinth beam cast along eastern boundary."
+      "caption": "Site frontage and approach works with temporary access and excavation perimeter.",
+      "image_url": "/project-images/approach-road.jpg"
     },
     {
       "id": 3,
       "project_id": 102,
       "title": "Completed Quarters Block A & B",
-      "category": "Handover",
+      "category": "Property",
       "captured_date": "2025-11-22",
       "uploaded_by": "Priya Kulkarni",
-      "caption": "External painting and paver block parking finalized."
+      "caption": "External painting and paver block parking finalized.",
+      "image_url": "/project-images/property-quarters.jpg"
     },
     {
       "id": 4,
       "project_id": 103,
-      "title": "Excavation & Pile Cap Layout",
-      "category": "Foundation",
+      "title": "Superstructure Frame Progress",
+      "category": "Structural Work",
       "captured_date": "2025-10-14",
       "uploaded_by": "Nagpur Division Engineer",
-      "caption": "Grid lines A1-D6 verified with structural consultant."
+      "caption": "Ground-slab formwork modules prepared ahead of concrete pour.",
+      "image_url": "/project-images/formwork-deck.jpg"
+    },
+    {
+      "id": 5,
+      "project_id": 103,
+      "title": "Administrative Block External View",
+      "category": "Property",
+      "captured_date": "2025-11-05",
+      "uploaded_by": "Nagpur Division Engineer",
+      "caption": "Facade and fenestration progress on the HQ annex wing.",
+      "image_url": "/project-images/property-office.jpg"
+    },
+    {
+      "id": 6,
+      "project_id": 104,
+      "title": "Site Grading & Earthworks",
+      "category": "Site Development",
+      "captured_date": "2025-12-18",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Excavators and embankment works for site grading and drainage.",
+      "image_url": "/project-images/site-grading.jpg"
+    },
+    {
+      "id": 7,
+      "project_id": 104,
+      "title": "Residential Quarters Elevation",
+      "category": "Property",
+      "captured_date": "2026-01-08",
+      "uploaded_by": "Rahul Joshi",
+      "caption": "Block elevation review after plaster and external services.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 8,
+      "project_id": 101,
+      "title": "Tower Crane & Slab Works",
+      "category": "Structural Work",
+      "captured_date": "2026-02-02",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Active structural deck works with form panels and site crew.",
+      "image_url": "/project-images/structural-frame.jpg"
+    },
+    {
+      "id": 9,
+      "project_id": 101,
+      "title": "Compound Wall Construction",
+      "category": "Site Development",
+      "captured_date": "2025-12-11",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Masonry compound wall blocks being laid along the eastern boundary.",
+      "image_url": "/project-images/compound-wall.jpg"
+    },
+    {
+      "id": 10,
+      "project_id": 102,
+      "title": "Boundary Fence Panels",
+      "category": "Site Development",
+      "captured_date": "2025-11-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Precast concrete compound fence panels installed at site perimeter.",
+      "image_url": "/project-images/boundary-fence.jpg"
     }
   ],
   "project_documents": [

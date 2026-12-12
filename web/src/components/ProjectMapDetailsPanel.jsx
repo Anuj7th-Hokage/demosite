@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import StatusBadge from './StatusBadge';
+import { getProjectImageSrc } from '../utils/projectImages';
 
 function inrLakhs(value) {
   return `₹${Number(value || 0).toLocaleString('en-IN', {
@@ -360,7 +361,7 @@ export default function ProjectMapDetailsPanel({
             )}
           </section>
 
-          {/* Project images (caption cards — demo has no binary media files) */}
+          {/* Project images */}
           <section className="rounded-xl border border-slate-200 p-4">
             <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-900">
               <Camera className="w-4 h-4 text-blue-600" />
@@ -372,8 +373,13 @@ export default function ProjectMapDetailsPanel({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {images.slice(0, 6).map((img) => (
                   <div key={img.id} className="overflow-hidden rounded-lg border border-slate-200">
-                    <div className="flex h-28 items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 text-slate-400">
-                      <Camera className="w-8 h-8" />
+                    <div className="relative h-32 bg-slate-100 overflow-hidden">
+                      <img
+                        src={getProjectImageSrc(img)}
+                        alt={img.title || img.category || 'Project photograph'}
+                        className="h-full w-full object-cover"
+                        loading="lazy"
+                      />
                     </div>
                     <div className="space-y-1 p-3">
                       <div className="text-sm font-medium text-slate-900">{img.title}</div>

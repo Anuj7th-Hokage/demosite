@@ -6,7 +6,6 @@ import {
   Trash2,
   Plus,
   CheckCircle2,
-  Camera,
   FileText,
   Calendar,
   MapPin,
@@ -18,6 +17,7 @@ import {
   getVisibleTabs,
   getTabPermissions,
 } from '../config/rolePermissions';
+import { getProjectImageSrc, IMAGE_CATEGORIES } from '../utils/projectImages';
 import StatusBadge from '../components/StatusBadge';
 import Modal from '../components/Modal';
 import ProjectFormModal from '../components/ProjectFormModal';
@@ -112,6 +112,7 @@ export default function ProjectDetailPage() {
           captured_date: today,
           uploaded_by: currentUser?.full_name || '',
           caption: '',
+          image_url: getProjectImageSrc({ category: 'Structural Work' }),
         };
       case 'siteVisits':
         return {
@@ -417,12 +418,19 @@ export default function ProjectDetailPage() {
                     key={img.id}
                     className="border border-slate-200 rounded-lg overflow-hidden flex flex-col"
                   >
-                    <div className="h-36 bg-slate-100 border-b border-slate-200 flex flex-col items-center justify-center p-4 text-center">
-                      <Camera className="w-7 h-7 text-slate-400 mb-1.5" />
-                      <span className="text-xs font-medium text-slate-600">{img.category}</span>
-                      <span className="text-[11px] text-slate-400 mt-0.5 tabular-nums">
-                        Captured {img.captured_date}
-                      </span>
+                    <div className="relative h-40 bg-slate-100 border-b border-slate-200 overflow-hidden">
+                      <img
+                        src={getProjectImageSrc(img)}
+                        alt={img.title || img.category || 'Project photograph'}
+                        className="h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-slate-900/75 to-transparent px-3 py-2">
+                        <span className="text-[11px] font-semibold text-white">{img.category}</span>
+                        <span className="text-[11px] text-slate-200 tabular-nums">
+                          {img.captured_date}
+                        </span>
+                      </div>
                     </div>
                     <div className="p-3.5 flex-1 flex flex-col justify-between gap-2">
                       <div>
@@ -971,13 +979,23 @@ export default function ProjectDetailPage() {
                   <label htmlFor="img-cat" className="block text-xs font-medium text-slate-700 mb-1">
                     Category
                   </label>
-                  <input
+                  <select
                     id="img-cat"
-                    type="text"
-                    value={itemForm.category || ''}
-                    onChange={(e) => setItemForm({ ...itemForm, category: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md"
-                  />
+                    value={itemForm.category || 'Structural Work'}
+                    onChange={(e) => {
+                      const category = e.target.value;
+                      setItemForm({
+                        ...itemForm,
+                        category,
+                        image_url: getProjectImageSrc({ category }),
+                      });
+                    }}
+                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md bg-white"
+                  >
+                    {IMAGE_CATEGORIES.map((category) => (
+                      <option key={category} value={category}>{category}</option>
+                    ))}
+                  </select>
                 </div>
                 <div>
                   <label htmlFor="img-date" className="block text-xs font-medium text-slate-700 mb-1">
