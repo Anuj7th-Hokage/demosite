@@ -66,6 +66,7 @@ export default function ProjectMapDetailsPanel({
   open,
   project,
   onClose,
+  onFocusVisit,
   regionName,
   districtName,
   budgetHead,
@@ -411,58 +412,75 @@ export default function ProjectMapDetailsPanel({
               <p className="text-sm text-slate-500">No site visits recorded for this project.</p>
             ) : (
               <div className="space-y-3">
-                {latestVisits.map((visit) => (
-                  <div
-                    key={visit.id}
-                    className="rounded-lg border border-slate-200 bg-white px-4 py-3"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="text-sm font-semibold text-slate-900">
-                        {visit.stage || 'Site Visit'}
+                {latestVisits.map((visit) => {
+                  const canZoom = visit.latitude != null && visit.longitude != null && typeof onFocusVisit === 'function';
+                  return (
+                    <div
+                      key={visit.id}
+                      className={`rounded-lg border border-slate-200 bg-white px-4 py-3 ${
+                        canZoom ? 'transition-colors hover:border-violet-300 hover:bg-violet-50/40' : ''
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-sm font-semibold text-slate-900">
+                          {visit.stage || 'Site Visit'}
+                        </div>
+                        <span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-[11px] font-medium text-violet-800">
+                          Site Visit Date: {formatDate(visit.visit_date)}
+                        </span>
                       </div>
-                      <span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-[11px] font-medium text-violet-800">
-                        Site Visit Date: {formatDate(visit.visit_date)}
-                      </span>
-                    </div>
-                    <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-600">
-                      <div>
-                        <span className="text-slate-400">Visited by</span>
-                        <div className="font-medium text-slate-800">
-                          {visit.visited_by_name || '—'}
+                      <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-600">
+                        <div>
+                          <span className="text-slate-400">Visited by</span>
+                          <div className="font-medium text-slate-800">
+                            {visit.visited_by_name || '—'}
+                          </div>
+                        </div>
+                        <div>
+                          <span className="text-slate-400">Progress</span>
+                          <div className="font-medium text-slate-800">{visit.progress_pct ?? 0}%</div>
+                        </div>
+                        <div>
+                          <span className="text-slate-400">Workforce</span>
+                          <div className="font-medium text-slate-800">
+                            {visit.workforce_count ?? '—'}
+                          </div>
                         </div>
                       </div>
-                      <div>
-                        <span className="text-slate-400">Progress</span>
-                        <div className="font-medium text-slate-800">{visit.progress_pct ?? 0}%</div>
-                      </div>
-                      <div>
-                        <span className="text-slate-400">Workforce</span>
-                        <div className="font-medium text-slate-800">
-                          {visit.workforce_count ?? '—'}
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+                        <div className="flex flex-wrap items-center gap-3">
+                          {visit.weather && (
+                            <span className="inline-flex items-center gap-1">
+                              <CloudSun className="w-3.5 h-3.5" />
+                              {visit.weather}
+                            </span>
+                          )}
+                          {visit.latitude != null && visit.longitude != null && (
+                            <span className="inline-flex items-center gap-1 font-mono">
+                              <MapPin className="w-3.5 h-3.5" />
+                              {Number(visit.latitude).toFixed(4)}, {Number(visit.longitude).toFixed(4)}
+                            </span>
+                          )}
                         </div>
+                        {canZoom && (
+                          <button
+                            type="button"
+                            onClick={() => onFocusVisit(visit)}
+                            className="inline-flex items-center gap-1 rounded-md border border-violet-200 bg-violet-50 px-2.5 py-1 text-[11px] font-semibold text-violet-800 hover:bg-violet-100"
+                          >
+                            <MapPin className="w-3 h-3" />
+                            Zoom to site
+                          </button>
+                        )}
                       </div>
-                    </div>
-                    <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-500">
-                      {visit.weather && (
-                        <span className="inline-flex items-center gap-1">
-                          <CloudSun className="w-3.5 h-3.5" />
-                          {visit.weather}
-                        </span>
-                      )}
-                      {visit.latitude != null && visit.longitude != null && (
-                        <span className="inline-flex items-center gap-1 font-mono">
-                          <MapPin className="w-3.5 h-3.5" />
-                          {Number(visit.latitude).toFixed(4)}, {Number(visit.longitude).toFixed(4)}
-                        </span>
+                      {visit.remarks && (
+                        <p className="mt-2 text-sm text-slate-700">
+                          <span className="font-medium">Notes:</span> {visit.remarks}
+                        </p>
                       )}
                     </div>
-                    {visit.remarks && (
-                      <p className="mt-2 text-sm text-slate-700">
-                        <span className="font-medium">Notes:</span> {visit.remarks}
-                      </p>
-                    )}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </section>
@@ -535,30 +553,46 @@ export default function ProjectMapDetailsPanel({
                     Select a date from the left to view its site visit details.
                   </p>
                 ) : (
-                  selectedVisits.map((visit) => (
-                    <div key={visit.id} className="rounded-lg border border-slate-200 p-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="text-sm font-semibold text-slate-900">
-                          {visit.stage || 'Site Visit'}
+                  selectedVisits.map((visit) => {
+                    const canZoom = visit.latitude != null && visit.longitude != null && typeof onFocusVisit === 'function';
+                    return (
+                      <div key={visit.id} className="rounded-lg border border-slate-200 p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="text-sm font-semibold text-slate-900">
+                            {visit.stage || 'Site Visit'}
+                          </div>
+                          <span className="text-xs text-slate-500">
+                            {formatDate(visit.visit_date)}
+                          </span>
                         </div>
-                        <span className="text-xs text-slate-500">
-                          {formatDate(visit.visit_date)}
-                        </span>
+                        <div className="mt-2 text-xs text-slate-600">
+                          Visited by <span className="font-medium">{visit.visited_by_name || '—'}</span>
+                          {' · '}
+                          Progress {visit.progress_pct ?? 0}%
+                          {' · '}
+                          Workforce {visit.workforce_count ?? '—'}
+                        </div>
+                        {visit.remarks && (
+                          <p className="mt-2 text-sm text-slate-700">
+                            <span className="font-medium">Notes:</span> {visit.remarks}
+                          </p>
+                        )}
+                        {canZoom && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowAllVisits(false);
+                              onFocusVisit(visit);
+                            }}
+                            className="mt-3 inline-flex items-center gap-1 rounded-md border border-violet-200 bg-violet-50 px-2.5 py-1 text-[11px] font-semibold text-violet-800 hover:bg-violet-100"
+                          >
+                            <MapPin className="w-3 h-3" />
+                            Zoom to site
+                          </button>
+                        )}
                       </div>
-                      <div className="mt-2 text-xs text-slate-600">
-                        Visited by <span className="font-medium">{visit.visited_by_name || '—'}</span>
-                        {' · '}
-                        Progress {visit.progress_pct ?? 0}%
-                        {' · '}
-                        Workforce {visit.workforce_count ?? '—'}
-                      </div>
-                      {visit.remarks && (
-                        <p className="mt-2 text-sm text-slate-700">
-                          <span className="font-medium">Notes:</span> {visit.remarks}
-                        </p>
-                      )}
-                    </div>
-                  ))
+                    );
+                  })
                 )}
               </div>
             </div>

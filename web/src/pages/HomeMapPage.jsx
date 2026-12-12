@@ -27,6 +27,40 @@ const BASEMAPS = {
   },
 };
 
+/** Neighborhood / site detail — shows the site plus surrounding streets and landmarks. */
+const SITE_FOCUS_ZOOM = 15;
+const SITE_FOCUS_DURATION = 0.9;
+
+function flyToSite(map, lat, lng, zoom = SITE_FOCUS_ZOOM) {
+  if (!map) return false;
+  const nextLat = Number(lat);
+  const nextLng = Number(lng);
+  if (Number.isNaN(nextLat) || Number.isNaN(nextLng)) return false;
+  if (!MAHARASHTRA_BOUNDS.contains([nextLat, nextLng])) return false;
+  const targetZoom = Math.min(Math.max(zoom, map.getMinZoom()), map.getMaxZoom());
+  map.flyTo([nextLat, nextLng], targetZoom, {
+    animate: true,
+    duration: SITE_FOCUS_DURATION,
+    easeLinearity: 0.25,
+  });
+  return true;
+}
+
+function resolveSiteCoordinates(project, visits = []) {
+  const latestVisit = visits[0];
+  const visitLat = Number(latestVisit?.latitude);
+  const visitLng = Number(latestVisit?.longitude);
+  if (!Number.isNaN(visitLat) && !Number.isNaN(visitLng)) {
+    return { lat: visitLat, lng: visitLng, fromVisit: true };
+  }
+  const lat = Number(project?.latitude);
+  const lng = Number(project?.longitude);
+  if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
+    return { lat, lng, fromVisit: false };
+  }
+  return null;
+}
+
 function createMarkerIcon(status, selected) {
   const fill = status === 'COMPLETED' ? '#059669' : '#1E40AF';
   const ring = selected ? '#F59E0B' : '#FFFFFF';
@@ -77,6 +111,7 @@ export default function HomeMapPage() {
   const markerByIdRef = useRef({});
   const frameRef = useRef(null);
   const selectedIdRef = useRef(null);
+  const focusHandlersRef = useRef({});
 
   const [regionFilter, setRegionFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
@@ -286,13 +321,12 @@ export default function HomeMapPage() {
                 : `<div style="margin-top:4px;padding-top:6px;border-top:1px solid #e2e8f0;color:#94a3b8;font-size:11px;">No site visit recorded</div>`
             }
           </div>
-          <div style="margin-top:8px;font-size:11px;color:#64748b;">Click marker or Open details for full information</div>
+          <div style="margin-top:8px;font-size:11px;color:#64748b;">Map zooms to this site · open details for full information</div>
         </div>
       `;
       marker.bindPopup(popupHtml, { maxWidth: 320, className: 'msphc-map-popup' });
       marker.on('click', () => {
-        setSelectedId(p.id);
-        setDetailsOpen(true);
+        focusHandlersRef.current.handleFocusProject?.(p, true);
       });
       markerByIdRef.current[p.id] = marker;
     });
@@ -307,20 +341,71 @@ export default function HomeMapPage() {
     getContractorName,
   ]);
 
-  const handleFocusProject = (project, openDetails = false) => {
-    setSelectedId(project.id);
-    if (openDetails) setDetailsOpen(true);
+  const zoomToProjectSite = (project, visits = []) => {
     const map = mapRef.current;
-    const marker = markerByIdRef.current[project.id];
-    if (map && project.latitude && project.longitude) {
-      const lat = Number(project.latitude);
-      const lng = Number(project.longitude);
-      if (MAHARASHTRA_BOUNDS.contains([lat, lng])) {
-        map.setView([lat, lng], 12, { animate: true });
+    if (!map || !project) return;
+
+    const unit = visibleMapUnits.find((item) => Number(item.project_id) === Number(project.id));
+    const unitCoords = unit ? readMapUnitCoordinates(unit) : [];
+    if (unitCoords.length >= 3) {
+      const bounds = L.latLngBounds(unitCoords);
+      if (bounds.isValid()) {
+        map.flyToBounds(bounds, {
+          padding: [72, 72],
+          maxZoom: 16,
+          animate: true,
+          duration: SITE_FOCUS_DURATION,
+        });
+        return;
       }
-      if (marker) marker.openPopup();
+    }
+
+    const coords = resolveSiteCoordinates(project, visits);
+    if (!coords) return;
+    flyToSite(map, coords.lat, coords.lng, SITE_FOCUS_ZOOM);
+  };
+
+  const handleFocusProject = (project, openDetails = false) => {
+    if (!project) return;
+    setSelectedId(project.id);
+
+    const visits = visitsByProject.get(Number(project.id)) || [];
+    zoomToProjectSite(project, visits);
+
+    const marker = markerByIdRef.current[project.id];
+    if (marker) {
+      // Open popup near the end of the fly so the selected site is readable.
+      window.setTimeout(() => {
+        if (markerByIdRef.current[project.id]) marker.openPopup();
+      }, Math.round(SITE_FOCUS_DURATION * 700));
+    }
+
+    // Open details after zoom so the site and surroundings are visible first.
+    if (openDetails) {
+      window.setTimeout(() => {
+        setDetailsOpen(true);
+      }, Math.round(SITE_FOCUS_DURATION * 1000));
     }
   };
+
+  const handleFocusVisit = (visit) => {
+    const map = mapRef.current;
+    if (!map || !visit) return;
+
+    const lat = Number(visit.latitude);
+    const lng = Number(visit.longitude);
+    if (!Number.isNaN(lat) && !Number.isNaN(lng) && flyToSite(map, lat, lng, SITE_FOCUS_ZOOM)) {
+      setDetailsOpen(false);
+      return;
+    }
+
+    if (selectedProject) {
+      zoomToProjectSite(selectedProject, visitsByProject.get(Number(selectedProject.id)) || []);
+      setDetailsOpen(false);
+    }
+  };
+
+  focusHandlersRef.current = { handleFocusProject, handleFocusVisit };
 
   const showMaharashtra = () => {
     const map = mapRef.current;
@@ -336,7 +421,7 @@ export default function HomeMapPage() {
         <div>
           <h1 className="text-xl font-semibold text-slate-900">Home — Project GIS Map</h1>
           <p className="text-sm text-slate-600 mt-0.5">
-            Maharashtra GIS with full project details and site-visit history on marker select.
+            Click a site on the map to zoom into that location and open full project and visit details.
           </p>
         </div>
 
@@ -505,6 +590,7 @@ export default function HomeMapPage() {
         open={detailsOpen && Boolean(selectedProject)}
         project={selectedProject}
         onClose={() => setDetailsOpen(false)}
+        onFocusVisit={handleFocusVisit}
         regionName={selectedProject ? getRegionName(selectedProject.region_id) : ''}
         districtName={selectedProject ? getDistrictName(selectedProject.district_id) : ''}
         budgetHead={selectedProject ? getBudgetHead(selectedProject.budget_head_id) : null}
