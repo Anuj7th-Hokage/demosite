@@ -21,6 +21,7 @@ import {
 import StatusBadge from '../components/StatusBadge';
 import Modal from '../components/Modal';
 import ProjectFormModal from '../components/ProjectFormModal';
+import ProjectExpenditurePanel from '../components/ProjectExpenditurePanel';
 
 const COLLECTION_BY_TAB = {
   images: 'project_images',
@@ -388,7 +389,7 @@ export default function ProjectDetailPage() {
             ))}
           </div>
 
-          {showAddButtonForTab && (
+          {showAddButtonForTab && activeTab !== 'expenditure' && (
             <button
               type="button"
               onClick={openAddItem}
@@ -915,51 +916,19 @@ export default function ProjectDetailPage() {
             </div>
           )}
 
-          {/* PROJECT EXPENDITURE TAB (View-only) */}
           {activeTab === 'expenditure' && (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                    <th className="px-3 py-2.5">Voucher No</th>
-                    <th className="px-3 py-2.5">Date</th>
-                    <th className="px-3 py-2.5">FY / Budget Head</th>
-                    <th className="px-3 py-2.5">Description</th>
-                    <th className="px-3 py-2.5 text-right">Amount (₹ Lakhs)</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 text-sm">
-                  {expenditures.length === 0 ? (
-                    <tr>
-                      <td colSpan={5} className="px-3 py-8 text-center text-slate-500">
-                        No expenditure vouchers posted.
-                      </td>
-                    </tr>
-                  ) : (
-                    expenditures.map((ex) => (
-                      <tr key={ex.id} className="hover:bg-slate-50">
-                        <td className="px-3 py-2.5 font-mono text-xs font-medium text-slate-800">
-                          {ex.voucher_no}
-                        </td>
-                        <td className="px-3 py-2.5 text-slate-600 whitespace-nowrap">{ex.date}</td>
-                        <td className="px-3 py-2.5 text-xs text-slate-600">
-                          {ex.financial_year} · <span className="font-mono">{ex.budget_head_code}</span>
-                        </td>
-                        <td className="px-3 py-2.5 text-slate-700">{ex.description}</td>
-                        <td className="px-3 py-2.5 text-right tabular-nums font-medium text-slate-900">
-                          {Number(ex.amount_lakhs || 0).toFixed(2)}
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
+            <ProjectExpenditurePanel
+              project={project}
+              expenditures={expenditures}
+              canAdd={tabPerms.canAdd}
+              canEdit={tabPerms.canEdit}
+              canDelete={tabPerms.canDelete}
+            />
           )}
         </div>
       </div>
 
-      {/* Header Edit Modal (Users-HQ only) */}
+      {/* Header Edit Modal (HQ User only) */}
       {canEditHeader && (
         <ProjectFormModal
           open={editProjectOpen}

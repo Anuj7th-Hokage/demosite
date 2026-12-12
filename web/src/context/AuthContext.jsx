@@ -6,10 +6,24 @@ const AuthContext = createContext(null);
 const DATASET_STORAGE_KEY = 'msphc_dataset_v1';
 
 function readLoginUsers() {
+  const seedById = new Map((seedData.users || []).map((user) => [user.user_id, user]));
   try {
     const raw = localStorage.getItem(DATASET_STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : null;
-    if (Array.isArray(parsed?.users) && parsed.users.length) return parsed.users;
+    if (Array.isArray(parsed?.users) && parsed.users.length) {
+      return parsed.users.map((user) => {
+        const seeded = seedById.get(user.user_id);
+        if (!seeded) return user;
+        return {
+          ...user,
+          region_id: seeded.region_id ?? user.region_id,
+          designation: seeded.designation || user.designation,
+          password: user.password || seeded.password,
+          role: seeded.role || user.role,
+          user_type: seeded.user_type ?? user.user_type ?? null,
+        };
+      });
+    }
   } catch {
     // Fall back to the seed accounts
   }
@@ -22,11 +36,29 @@ function readSession() {
     const userId = localStorage.getItem('user_id');
     const rawUser = localStorage.getItem('currentUser');
     if (userRole && userId && rawUser) {
-      return {
-        userRole,
-        userId,
-        currentUser: JSON.parse(rawUser),
-      };
+      const currentUser = JSON.parse(rawUser);
+      const live = readLoginUsers().find((u) => u.user_id === userId);
+      if (live) {
+        const refreshed = {
+          ...currentUser,
+          region_id: live.region_id ?? currentUser.region_id,
+          designation: live.designation || currentUser.designation,
+          user_type: live.user_type ?? currentUser.user_type,
+          full_name: live.full_name || currentUser.full_name,
+          role: live.role || currentUser.role,
+        };
+        const normalizedRole = normalizeUserRole(refreshed);
+        refreshed.normalized_role = normalizedRole;
+        localStorage.setItem('currentUser', JSON.stringify(refreshed));
+        localStorage.setItem('user_role', normalizedRole);
+        return { userRole: normalizedRole, userId, currentUser: refreshed };
+      }
+      // Remap legacy session roles (IT Admin, Accounts Clerk, etc.) to HQ/Regional.
+      const normalizedRole = normalizeUserRole(currentUser) || userRole;
+      if (normalizedRole !== userRole) {
+        localStorage.setItem('user_role', normalizedRole);
+      }
+      return { userRole: normalizedRole, userId, currentUser };
     }
   } catch {
     // Ignore malformed session

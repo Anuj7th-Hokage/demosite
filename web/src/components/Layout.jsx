@@ -35,8 +35,8 @@ const NAV_ICONS = {
 
 const MANAGEMENT_LINKS = new Set(['property', 'master', 'budget']);
 const ROLE_LABELS = {
-  'Users-REGIONAL': 'Regional user',
-  'Users-HQ': 'HQ user',
+  'Regional User': 'Regional User',
+  'HQ User': 'HQ User',
 };
 
 const TOAST_STYLES = {

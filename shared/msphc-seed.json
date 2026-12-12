@@ -6,7 +6,7 @@
       "user_id": "regional.pune",
       "password": "demo123",
       "full_name": "Priya Kulkarni",
-      "role": "Users",
+      "role": "Regional User",
       "user_type": "REGIONAL",
       "region_id": 1,
       "designation": "Regional Site Engineer",
@@ -17,7 +17,7 @@
       "user_id": "hq.pune",
       "password": "demo123",
       "full_name": "Rahul Joshi",
-      "role": "Users",
+      "role": "HQ User",
       "user_type": "HQ",
       "region_id": 1,
       "designation": "HQ Project Officer (Pune Division)",
@@ -28,8 +28,8 @@
       "user_id": "it.admin",
       "password": "demo123",
       "full_name": "Neha Shah",
-      "role": "IT Admin",
-      "user_type": null,
+      "role": "HQ User",
+      "user_type": "HQ",
       "region_id": null,
       "designation": "IT Systems Administrator",
       "email": "neha.shah@msphc.demo",
@@ -39,8 +39,8 @@
       "user_id": "super.admin",
       "password": "demo123",
       "full_name": "Anil Mehta",
-      "role": "Super Admin",
-      "user_type": null,
+      "role": "HQ User",
+      "user_type": "HQ",
       "region_id": null,
       "designation": "Managing Director Office",
       "email": "anil.mehta@msphc.demo",
@@ -50,8 +50,8 @@
       "user_id": "guest.user",
       "password": "demo123",
       "full_name": "Guest User",
-      "role": "Guest",
-      "user_type": null,
+      "role": "HQ User",
+      "user_type": "HQ",
       "region_id": null,
       "designation": "External Auditor / Observer",
       "email": "guest@msphc.demo",
@@ -61,8 +61,8 @@
       "user_id": "admin.user",
       "password": "demo123",
       "full_name": "Kavita Rao",
-      "role": "Admin",
-      "user_type": null,
+      "role": "HQ User",
+      "user_type": "HQ",
       "region_id": null,
       "designation": "Administrative Officer",
       "email": "kavita.rao@msphc.demo",
@@ -72,8 +72,8 @@
       "user_id": "cs.user",
       "password": "demo123",
       "full_name": "Meera Iyer",
-      "role": "CS",
-      "user_type": null,
+      "role": "HQ User",
+      "user_type": "HQ",
       "region_id": null,
       "designation": "Chief Engineer Secretariat",
       "email": "meera.iyer@msphc.demo",
@@ -83,10 +83,10 @@
       "user_id": "account.manager",
       "password": "demo123",
       "full_name": "Vikram Desai",
-      "role": "Account Manager",
-      "user_type": null,
-      "region_id": null,
-      "designation": "Senior Accounts Manager",
+      "role": "HQ User",
+      "user_type": "HQ",
+      "region_id": 1,
+      "designation": "Senior Accounts Manager (Pune)",
       "email": "vikram.desai@msphc.demo",
       "active": true
     },
@@ -94,10 +94,10 @@
       "user_id": "accounts.clerk",
       "password": "demo123",
       "full_name": "Pooja Nair",
-      "role": "Accounts Clerk",
-      "user_type": null,
-      "region_id": null,
-      "designation": "Accounts & Billing Clerk",
+      "role": "HQ User",
+      "user_type": "HQ",
+      "region_id": 1,
+      "designation": "Accounts & Billing Clerk (Pune)",
       "email": "pooja.nair@msphc.demo",
       "active": true
     }
@@ -105,50 +105,14 @@
   "roles": [
     {
       "id": 1,
-      "code": "ROLE-USR",
-      "name": "Users",
+      "code": "ROLE-REG",
+      "name": "Regional User",
       "active": true
     },
     {
       "id": 2,
-      "code": "ROLE-ITA",
-      "name": "IT Admin",
-      "active": true
-    },
-    {
-      "id": 3,
-      "code": "ROLE-SUP",
-      "name": "Super Admin",
-      "active": true
-    },
-    {
-      "id": 4,
-      "code": "ROLE-GST",
-      "name": "Guest",
-      "active": true
-    },
-    {
-      "id": 5,
-      "code": "ROLE-ADM",
-      "name": "Admin",
-      "active": true
-    },
-    {
-      "id": 6,
-      "code": "ROLE-CS",
-      "name": "CS",
-      "active": true
-    },
-    {
-      "id": 7,
-      "code": "ROLE-AM",
-      "name": "Account Manager",
-      "active": true
-    },
-    {
-      "id": 8,
-      "code": "ROLE-AC",
-      "name": "Accounts Clerk",
+      "code": "ROLE-HQ",
+      "name": "HQ User",
       "active": true
     }
   ],
@@ -353,6 +317,24 @@
       "code": "EXP-CNT",
       "name": "Consultancy",
       "active": true
+    },
+    {
+      "id": 4,
+      "code": "EXP-CRA",
+      "name": "Contractor RA",
+      "active": true
+    },
+    {
+      "id": 5,
+      "code": "EXP-PMC",
+      "name": "Architect cum PMC",
+      "active": true
+    },
+    {
+      "id": 6,
+      "code": "EXP-ADV",
+      "name": "Advertisement Expenditure",
+      "active": true
     }
   ],
   "regions": [
@@ -393,7 +375,13 @@
       "code": "4055-00-207-01",
       "name": "Police Station & Administrative Buildings",
       "financial_year": "2025-26",
-      "allocated_lakhs": 2450.0,
+      "opening_fund_available": 420.0,
+      "budget_grant_demand": 2800.0,
+      "budget_grant_sanctioned": 2600.0,
+      "budget_grant_received": 2450.0,
+      "project_expenditure_during_year": 583.15,
+      "fund_available": 2286.85,
+      "allocated_lakhs": 2286.85,
       "active": true
     },
     {
@@ -401,7 +389,13 @@
       "code": "4216-01-106-02",
       "name": "Police Residential Quarters Construction",
       "financial_year": "2025-26",
-      "allocated_lakhs": 3180.0,
+      "opening_fund_available": 510.0,
+      "budget_grant_demand": 3500.0,
+      "budget_grant_sanctioned": 3300.0,
+      "budget_grant_received": 3180.0,
+      "project_expenditure_during_year": 1586.3,
+      "fund_available": 2103.7,
+      "allocated_lakhs": 2103.7,
       "active": true
     }
   ],
@@ -480,7 +474,16 @@
       "longitude": 73.8986,
       "address": "Dehu Phata Road, Alandi Devachi, Tal. Khed, Pune",
       "hidden_from_mobile_map_picker": false,
-      "description": "Construction of G+3 Police Station building with lockup block, armoury, record room, and compound wall."
+      "description": "Construction of G+3 Police Station building with lockup block, armoury, record room, and compound wall.",
+      "budget_head_ids": [
+        1
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 1,
+          "percentage": 100
+        }
+      ]
     },
     {
       "id": 102,
@@ -503,7 +506,16 @@
       "longitude": 73.8446,
       "address": "Shivajinagar Police Headquarters Line, Pune",
       "hidden_from_mobile_map_picker": false,
-      "description": "48 Type-II and 16 Type-III residential staff quarters with internal roads, overhead water tank, and STP."
+      "description": "48 Type-II and 16 Type-III residential staff quarters with internal roads, overhead water tank, and STP.",
+      "budget_head_ids": [
+        2
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 2,
+          "percentage": 100
+        }
+      ]
     },
     {
       "id": 103,
@@ -526,7 +538,16 @@
       "longitude": 79.0882,
       "address": "Civil Lines Police Commissionerate Campus, Nagpur",
       "hidden_from_mobile_map_picker": false,
-      "description": "Administrative annex block, cyber cell wing, and conference auditorium at Nagpur Police HQ."
+      "description": "Administrative annex block, cyber cell wing, and conference auditorium at Nagpur Police HQ.",
+      "budget_head_ids": [
+        1
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 1,
+          "percentage": 100
+        }
+      ]
     },
     {
       "id": 104,
@@ -549,7 +570,16 @@
       "longitude": 73.9143,
       "address": "Viman Nagar Police Colony Sector B, Pune",
       "hidden_from_mobile_map_picker": true,
-      "description": "36 residential units for constabulary staff with rainwater harvesting and solar street lighting."
+      "description": "36 residential units for constabulary staff with rainwater harvesting and solar street lighting.",
+      "budget_head_ids": [
+        2
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 2,
+          "percentage": 100
+        }
+      ]
     }
   ],
   "site_visits": [
@@ -580,6 +610,62 @@
       "latitude": 18.5314,
       "longitude": 73.8446,
       "remarks": "All 64 quarters inspected for plumbing, electrical load test, and external drainage. Snag list cleared for handover."
+    },
+    {
+      "id": 3,
+      "project_id": 101,
+      "visit_date": "2025-12-10",
+      "visited_by_id": "regional.pune",
+      "visited_by_name": "Priya Kulkarni",
+      "stage": "Foundation & Plinth Beam",
+      "progress_pct": 28,
+      "workforce_count": 41,
+      "weather": "Partly Cloudy",
+      "latitude": 18.6757,
+      "longitude": 73.8986,
+      "remarks": "Plinth beam casting completed on east block. Soil compaction rechecked near approach road."
+    },
+    {
+      "id": 4,
+      "project_id": 101,
+      "visit_date": "2025-10-05",
+      "visited_by_id": "hq.pune",
+      "visited_by_name": "Rahul Joshi",
+      "stage": "Excavation & PCC",
+      "progress_pct": 12,
+      "workforce_count": 26,
+      "weather": "Clear",
+      "latitude": 18.6757,
+      "longitude": 73.8986,
+      "remarks": "Excavation for main building footprint completed. PCC laid for column footings."
+    },
+    {
+      "id": 5,
+      "project_id": 103,
+      "visit_date": "2025-12-02",
+      "visited_by_id": "regional.pune",
+      "visited_by_name": "Priya Kulkarni",
+      "stage": "Piling & Cap Casting",
+      "progress_pct": 22,
+      "workforce_count": 38,
+      "weather": "Light Rain",
+      "latitude": 21.1458,
+      "longitude": 79.0882,
+      "remarks": "Pile integrity tests reviewed. Cap casting scheduled after weather clearance."
+    },
+    {
+      "id": 6,
+      "project_id": 104,
+      "visit_date": "2026-01-08",
+      "visited_by_id": "regional.pune",
+      "visited_by_name": "Priya Kulkarni",
+      "stage": "Third Floor Slab",
+      "progress_pct": 68,
+      "workforce_count": 29,
+      "weather": "Clear",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "remarks": "Third floor slab shuttering checked. Electrical conduit sleeves verified before pour."
     }
   ],
   "map_units": [
@@ -921,51 +1007,161 @@
       "id": 1,
       "project_id": 101,
       "financial_year": "2025-26",
+      "budget_head_id": 1,
       "budget_head_code": "4055-00-207-01",
+      "budget_head_name": "Police Station & Administrative Buildings",
+      "expenditure_type_id": 4,
+      "expenditure_type_name": "Contractor RA",
       "voucher_no": "VCH-PN-2025-114",
+      "msphc_voucher_no": "VCH-PN-2025-114",
+      "bill_no": "RA-01",
+      "ra_eirl_additional": "RA",
+      "party_bill_no": "PB-8841",
+      "party_bill_date": "2025-08-20",
+      "phc_bill_date": "2025-08-29",
       "date": "2025-08-29",
       "description": "Payment against RA-01 civil substructure works",
-      "amount_lakhs": 142.6
+      "expenditure_details": "Payment against RA-01 civil substructure works",
+      "contractor_name": "Sahyadri Infra Projects Pvt. Ltd.",
+      "pmc_name": "Deccan Project Management Consultants",
+      "sanctioned_bill_amount_including_gst": 168.27,
+      "sanctioned_bill_amount_excluding_gst": 142.6,
+      "total_paid_amount": 142.6,
+      "amount_lakhs": 142.6,
+      "remarks": "Verified against measurement book",
+      "withheld_release": 0,
+      "sd_amount": 2.85,
+      "statutory_tax": 2.85,
+      "withheld_deduct": 19.97,
+      "penalty": 0
     },
     {
       "id": 2,
       "project_id": 101,
       "financial_year": "2025-26",
+      "budget_head_id": 1,
       "budget_head_code": "4055-00-207-01",
+      "budget_head_name": "Police Station & Administrative Buildings",
+      "expenditure_type_id": 4,
+      "expenditure_type_name": "Contractor RA",
       "voucher_no": "VCH-PN-2026-019",
+      "msphc_voucher_no": "VCH-PN-2026-019",
+      "bill_no": "RA-02",
+      "ra_eirl_additional": "RA",
+      "party_bill_no": "PB-9012",
+      "party_bill_date": "2026-01-08",
+      "phc_bill_date": "2026-01-16",
       "date": "2026-01-16",
       "description": "Interim disbursement against RA-02 superstructure",
-      "amount_lakhs": 155.8
+      "expenditure_details": "Interim disbursement against RA-02 superstructure",
+      "contractor_name": "Sahyadri Infra Projects Pvt. Ltd.",
+      "pmc_name": "Deccan Project Management Consultants",
+      "sanctioned_bill_amount_including_gst": 183.84,
+      "sanctioned_bill_amount_excluding_gst": 155.8,
+      "total_paid_amount": 155.8,
+      "amount_lakhs": 155.8,
+      "remarks": "",
+      "withheld_release": 0,
+      "sd_amount": 3.12,
+      "statutory_tax": 3.12,
+      "withheld_deduct": 21.8,
+      "penalty": 0
     },
     {
       "id": 3,
       "project_id": 102,
       "financial_year": "2025-26",
+      "budget_head_id": 2,
       "budget_head_code": "4216-01-106-02",
+      "budget_head_name": "Police Residential Quarters Construction",
+      "expenditure_type_id": 1,
+      "expenditure_type_name": "Civil Work",
       "voucher_no": "VCH-PN-2025-402",
+      "msphc_voucher_no": "VCH-PN-2025-402",
+      "bill_no": "FB-01",
+      "ra_eirl_additional": "RA",
+      "party_bill_no": "PB-7720",
+      "party_bill_date": "2025-11-28",
+      "phc_bill_date": "2025-12-04",
       "date": "2025-12-04",
       "description": "Cumulative verified settlement up to Final Bill",
-      "amount_lakhs": 1094.2
+      "expenditure_details": "Cumulative verified settlement up to Final Bill",
+      "contractor_name": "Sahyadri Infra Projects Pvt. Ltd.",
+      "pmc_name": "Deccan Project Management Consultants",
+      "sanctioned_bill_amount_including_gst": 1291.16,
+      "sanctioned_bill_amount_excluding_gst": 1094.2,
+      "total_paid_amount": 1094.2,
+      "amount_lakhs": 1094.2,
+      "remarks": "Final bill settled",
+      "withheld_release": 0,
+      "sd_amount": 21.88,
+      "statutory_tax": 21.88,
+      "withheld_deduct": 153.2,
+      "penalty": 0
     },
     {
       "id": 4,
       "project_id": 103,
       "financial_year": "2025-26",
+      "budget_head_id": 1,
       "budget_head_code": "4055-00-207-01",
+      "budget_head_name": "Police Station & Administrative Buildings",
+      "expenditure_type_id": 4,
+      "expenditure_type_name": "Contractor RA",
       "voucher_no": "VCH-NG-2025-087",
+      "msphc_voucher_no": "VCH-NG-2025-087",
+      "bill_no": "RA-01",
+      "ra_eirl_additional": "RA",
+      "party_bill_no": "PB-4410",
+      "party_bill_date": "2025-11-18",
+      "phc_bill_date": "2025-11-25",
       "date": "2025-11-25",
       "description": "Payment against RA-01 piling and foundation works",
-      "amount_lakhs": 284.75
+      "expenditure_details": "Payment against RA-01 piling and foundation works",
+      "contractor_name": "Sahyadri Infra Projects Pvt. Ltd.",
+      "pmc_name": "Deccan Project Management Consultants",
+      "sanctioned_bill_amount_including_gst": 336.01,
+      "sanctioned_bill_amount_excluding_gst": 284.75,
+      "total_paid_amount": 284.75,
+      "amount_lakhs": 284.75,
+      "remarks": "",
+      "withheld_release": 0,
+      "sd_amount": 5.7,
+      "statutory_tax": 5.7,
+      "withheld_deduct": 39.86,
+      "penalty": 0
     },
     {
       "id": 5,
       "project_id": 104,
       "financial_year": "2025-26",
+      "budget_head_id": 2,
       "budget_head_code": "4216-01-106-02",
+      "budget_head_name": "Police Residential Quarters Construction",
+      "expenditure_type_id": 4,
+      "expenditure_type_name": "Contractor RA",
       "voucher_no": "VCH-PN-2025-331",
+      "msphc_voucher_no": "VCH-PN-2025-331",
+      "bill_no": "RA-03",
+      "ra_eirl_additional": "RA",
+      "party_bill_no": "PB-5533",
+      "party_bill_date": "2025-12-15",
+      "phc_bill_date": "2025-12-23",
       "date": "2025-12-23",
       "description": "Cumulative disbursement through RA-03",
-      "amount_lakhs": 492.1
+      "expenditure_details": "Cumulative disbursement through RA-03",
+      "contractor_name": "Sahyadri Infra Projects Pvt. Ltd.",
+      "pmc_name": "Deccan Project Management Consultants",
+      "sanctioned_bill_amount_including_gst": 580.68,
+      "sanctioned_bill_amount_excluding_gst": 492.1,
+      "total_paid_amount": 492.1,
+      "amount_lakhs": 492.1,
+      "remarks": "",
+      "withheld_release": 0,
+      "sd_amount": 9.84,
+      "statutory_tax": 9.84,
+      "withheld_deduct": 68.9,
+      "penalty": 0
     }
   ]
 }

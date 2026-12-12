@@ -227,7 +227,22 @@ export default function ProjectFormModal({
       sub_unit_id: form.sub_unit_id ? Number(form.sub_unit_id) : null,
       sub_unit_commander_name: commander,
       building_type_id: form.building_type_ids[0],
+      building_type_ids: form.building_type_ids.map(Number),
+      building_sub_type_ids: form.building_sub_type_ids.map(Number),
       budget_head_id: form.budget_head_ids[0] || initialProject?.budget_head_id || data.budget_heads[0]?.id || null,
+      budget_head_ids: form.budget_head_ids.map(Number),
+      budget_head_shares: (() => {
+        const ids = form.budget_head_ids.map(Number);
+        if (!ids.length) return [];
+        const equal = Number((100 / ids.length).toFixed(4));
+        return ids.map((id, index) => ({
+          budget_head_id: id,
+          percentage:
+            index === ids.length - 1
+              ? Number((100 - equal * (ids.length - 1)).toFixed(4))
+              : equal,
+        }));
+      })(),
       contractor_id: form.contractor_id ? Number(form.contractor_id) : null,
       pmc_id: form.pmc_id ? Number(form.pmc_id) : null,
       assigned_user_id: form.regional_user_id || null,
@@ -271,7 +286,7 @@ export default function ProjectFormModal({
       open={open}
       onClose={onClose}
       title={isEdit ? 'Edit Project' : 'Add New Project'}
-      subtitle={lockedRegionId != null ? 'HQ project for your MSPHC region' : 'Enter the project sanction and execution details'}
+      subtitle={lockedRegionId != null ? 'Project for your assigned MSPHC region (Pune)' : 'Enter the project sanction and execution details'}
       maxWidth="max-w-4xl"
     >
       <form onSubmit={handleSubmit} className="space-y-5">

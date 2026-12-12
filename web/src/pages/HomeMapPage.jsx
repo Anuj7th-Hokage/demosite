@@ -2,10 +2,11 @@ import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { MapPin, MapPinned, Layers, ExternalLink } from 'lucide-react';
+import { MapPin, MapPinned, Layers, ExternalLink, Eye } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import StatusBadge from '../components/StatusBadge';
+import ProjectMapDetailsPanel from '../components/ProjectMapDetailsPanel';
 import { getRoleConfig } from '../config/rolePermissions';
 import { readMapUnitCoordinates } from '../utils/mapUnitGeometry';
 import { attachMaharashtraFrame, MAHARASHTRA_BOUNDS, MAHARASHTRA_CENTER } from '../utils/maharashtraMap';
@@ -38,9 +39,36 @@ function createMarkerIcon(status, selected) {
   });
 }
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatVisitDate(value) {
+  if (!value) return '—';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const [y, m, d] = value.split('-');
+    return `${d}/${m}/${y}`;
+  }
+  return value;
+}
+
 export default function HomeMapPage() {
   const { userRole, currentUser } = useAuth();
-  const { data, getVisibleProjects, getVisibleMapUnits, getRegionName, getDistrictName } = useData();
+  const {
+    data,
+    getVisibleProjects,
+    getVisibleMapUnits,
+    getRegionName,
+    getDistrictName,
+    getBudgetHead,
+    getContractorName,
+    getPmcName,
+    getBuildingTypeName,
+  } = useData();
   const navigate = useNavigate();
 
   const mapContainerRef = useRef(null);
@@ -53,11 +81,55 @@ export default function HomeMapPage() {
   const [regionFilter, setRegionFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [selectedId, setSelectedId] = useState(null);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [basemap, setBasemap] = useState('streets');
   selectedIdRef.current = selectedId;
 
   const visibleProjects = getVisibleProjects(userRole, currentUser);
   const canUseMapping = Boolean(getRoleConfig(userRole)?.mapUnits);
+
+  const visitsByProject = useMemo(() => {
+    const map = new Map();
+    (data.site_visits || []).forEach((visit) => {
+      const pid = Number(visit.project_id);
+      if (!map.has(pid)) map.set(pid, []);
+      map.get(pid).push(visit);
+    });
+    map.forEach((list) => {
+      list.sort((a, b) => String(b.visit_date || '').localeCompare(String(a.visit_date || '')));
+    });
+    return map;
+  }, [data.site_visits]);
+
+  const imagesByProject = useMemo(() => {
+    const map = new Map();
+    (data.project_images || []).forEach((img) => {
+      const pid = Number(img.project_id);
+      if (!map.has(pid)) map.set(pid, []);
+      map.get(pid).push(img);
+    });
+    return map;
+  }, [data.project_images]);
+
+  const extensionsByProject = useMemo(() => {
+    const map = new Map();
+    (data.project_extensions || []).forEach((ext) => {
+      const pid = Number(ext.project_id);
+      if (!map.has(pid)) map.set(pid, []);
+      map.get(pid).push(ext);
+    });
+    return map;
+  }, [data.project_extensions]);
+
+  const specsByProject = useMemo(() => {
+    const map = new Map();
+    (data.building_specs || []).forEach((spec) => {
+      const pid = Number(spec.project_id);
+      if (!map.has(pid)) map.set(pid, []);
+      map.get(pid).push(spec);
+    });
+    return map;
+  }, [data.building_specs]);
 
   const visibleRegionIds = useMemo(() => {
     const ids = new Set(visibleProjects.map((p) => Number(p.region_id)));
@@ -77,7 +149,11 @@ export default function HomeMapPage() {
     return getVisibleMapUnits().filter((u) => pids.has(Number(u.project_id)));
   }, [filteredProjects, getVisibleMapUnits]);
 
-  // Initialize Leaflet map once, locked to Maharashtra
+  const selectedProject = useMemo(
+    () => filteredProjects.find((p) => Number(p.id) === Number(selectedId)) || null,
+    [filteredProjects, selectedId]
+  );
+
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
 
@@ -152,7 +228,6 @@ export default function HomeMapPage() {
     };
   }, [basemap]);
 
-  // Re-render markers & map unit polygons when filteredProjects change
   useEffect(() => {
     const map = mapRef.current;
     const layerGroup = layerGroupRef.current;
@@ -161,7 +236,6 @@ export default function HomeMapPage() {
     layerGroup.clearLayers();
     markerByIdRef.current = {};
 
-    // Draw map units polygons first
     visibleMapUnits.forEach((unit) => {
       const coordinates = readMapUnitCoordinates(unit);
       if (coordinates.length >= 3) {
@@ -178,33 +252,64 @@ export default function HomeMapPage() {
       }
     });
 
-    // Draw project markers
     filteredProjects.forEach((p) => {
       const lat = Number(p.latitude);
       const lng = Number(p.longitude);
       if (Number.isNaN(lat) || Number.isNaN(lng)) return;
+
+      const visits = visitsByProject.get(Number(p.id)) || [];
+      const latestVisit = visits[0];
+      const bh = getBudgetHead(p.budget_head_id);
+      const contractor = getContractorName(p.contractor_id);
 
       const marker = L.marker([lat, lng], {
         icon: createMarkerIcon(p.status, Number(selectedId) === Number(p.id)),
       }).addTo(layerGroup);
 
       const popupHtml = `
-        <div style="min-width:210px;font-family:Inter,sans-serif;">
-          <div style="font-size:11px;color:#64748b;font-family:monospace;">${p.code}</div>
-          <div style="font-size:13px;font-weight:600;color:#0f172a;margin:2px 0 4px;">${p.title}</div>
-          <div style="font-size:12px;color:#334155;">Region: <strong>${getRegionName(p.region_id)}</strong> · ${getDistrictName(p.district_id)}</div>
-          <div style="font-size:12px;color:#334155;margin-top:2px;">Status: <strong>${p.status}</strong> (${p.progress_pct}%)</div>
-          <div style="font-size:11px;color:#64748b;margin-top:4px;">${lat.toFixed(4)}, ${lng.toFixed(4)}</div>
+        <div style="min-width:260px;max-width:300px;font-family:system-ui,sans-serif;">
+          <div style="font-size:11px;color:#64748b;font-family:ui-monospace,monospace;">${escapeHtml(p.code)}</div>
+          <div style="font-size:14px;font-weight:650;color:#0f172a;margin:2px 0 6px;line-height:1.3;">${escapeHtml(p.title)}</div>
+          <div style="display:grid;gap:3px;font-size:12px;color:#334155;">
+            <div><span style="color:#64748b;">Region</span> · <strong>${escapeHtml(getRegionName(p.region_id))}</strong> / ${escapeHtml(getDistrictName(p.district_id))}</div>
+            <div><span style="color:#64748b;">Status</span> · <strong>${escapeHtml(p.status)}</strong> (${Number(p.progress_pct || 0)}%)</div>
+            <div><span style="color:#64748b;">Budget</span> · ${escapeHtml(bh?.name || '—')}</div>
+            <div><span style="color:#64748b;">Contractor</span> · ${escapeHtml(contractor || '—')}</div>
+            <div><span style="color:#64748b;">Sanctioned</span> · ₹${Number(p.sanctioned_cost_lakhs || 0).toFixed(2)} L · Exp ₹${Number(p.expenditure_lakhs || 0).toFixed(2)} L</div>
+            ${
+              latestVisit
+                ? `<div style="margin-top:4px;padding-top:6px;border-top:1px solid #e2e8f0;">
+                    <div style="color:#7c3aed;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.03em;">Latest Site Visit</div>
+                    <div style="margin-top:2px;"><strong>${escapeHtml(formatVisitDate(latestVisit.visit_date))}</strong> · ${escapeHtml(latestVisit.stage || 'Visit')}</div>
+                    <div style="color:#64748b;">By ${escapeHtml(latestVisit.visited_by_name || '—')} · Progress ${Number(latestVisit.progress_pct || 0)}%</div>
+                  </div>`
+                : `<div style="margin-top:4px;padding-top:6px;border-top:1px solid #e2e8f0;color:#94a3b8;font-size:11px;">No site visit recorded</div>`
+            }
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:#64748b;">Click marker or Open details for full information</div>
         </div>
       `;
-      marker.bindPopup(popupHtml);
-      marker.on('click', () => setSelectedId(p.id));
+      marker.bindPopup(popupHtml, { maxWidth: 320, className: 'msphc-map-popup' });
+      marker.on('click', () => {
+        setSelectedId(p.id);
+        setDetailsOpen(true);
+      });
       markerByIdRef.current[p.id] = marker;
     });
-  }, [filteredProjects, visibleMapUnits, selectedId, getRegionName, getDistrictName]);
+  }, [
+    filteredProjects,
+    visibleMapUnits,
+    selectedId,
+    visitsByProject,
+    getRegionName,
+    getDistrictName,
+    getBudgetHead,
+    getContractorName,
+  ]);
 
-  const handleFocusProject = (project) => {
+  const handleFocusProject = (project, openDetails = false) => {
     setSelectedId(project.id);
+    if (openDetails) setDetailsOpen(true);
     const map = mapRef.current;
     const marker = markerByIdRef.current[project.id];
     if (map && project.latitude && project.longitude) {
@@ -231,9 +336,7 @@ export default function HomeMapPage() {
         <div>
           <h1 className="text-xl font-semibold text-slate-900">Home — Project GIS Map</h1>
           <p className="text-sm text-slate-600 mt-0.5">
-            {canUseMapping
-              ? 'Maharashtra map of visible MSPHC projects and mapped plots.'
-              : 'Maharashtra map of visible MSPHC construction projects.'}
+            Maharashtra GIS with full project details and site-visit history on marker select.
           </p>
         </div>
 
@@ -326,10 +429,12 @@ export default function HomeMapPage() {
             ) : (
               filteredProjects.map((project) => {
                 const isSelected = Number(selectedId) === Number(project.id);
+                const visits = visitsByProject.get(Number(project.id)) || [];
+                const latestVisit = visits[0];
                 return (
                   <div
                     key={project.id}
-                    onClick={() => handleFocusProject(project)}
+                    onClick={() => handleFocusProject(project, false)}
                     className={`p-3.5 cursor-pointer transition-colors ${
                       isSelected ? 'bg-blue-50/70' : 'hover:bg-slate-50'
                     }`}
@@ -347,21 +452,46 @@ export default function HomeMapPage() {
                       <span>{getRegionName(project.region_id)} Region</span>
                       <span className="font-medium tabular-nums">{project.progress_pct}%</span>
                     </div>
-                    <div className="mt-2 flex items-center justify-between">
+                    {latestVisit ? (
+                      <div className="mt-2 rounded-md border border-violet-100 bg-violet-50/70 px-2.5 py-1.5 text-[11px] text-violet-900">
+                        <div className="font-semibold">
+                          Site visit · {formatVisitDate(latestVisit.visit_date)}
+                        </div>
+                        <div className="mt-0.5 text-violet-800/90 truncate">
+                          {latestVisit.stage || 'Visit'} · {latestVisit.visited_by_name || '—'}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="mt-2 text-[11px] text-slate-400">No site visit yet</div>
+                    )}
+                    <div className="mt-2 flex items-center justify-between gap-2">
                       <span className="text-[11px] font-mono text-slate-400 tabular-nums">
                         {Number(project.latitude).toFixed(4)}, {Number(project.longitude).toFixed(4)}
                       </span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          navigate(`/projects/${project.id}`);
-                        }}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-900"
-                      >
-                        Details
-                        <ExternalLink className="w-3 h-3" />
-                      </button>
+                      <div className="inline-flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleFocusProject(project, true);
+                          }}
+                          className="inline-flex items-center gap-1 text-xs font-medium text-violet-700 hover:text-violet-900"
+                        >
+                          <Eye className="w-3 h-3" />
+                          Details
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            navigate(`/projects/${project.id}`);
+                          }}
+                          className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-900"
+                        >
+                          Open
+                          <ExternalLink className="w-3 h-3" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );
@@ -370,6 +500,28 @@ export default function HomeMapPage() {
           </div>
         </div>
       </div>
+
+      <ProjectMapDetailsPanel
+        open={detailsOpen && Boolean(selectedProject)}
+        project={selectedProject}
+        onClose={() => setDetailsOpen(false)}
+        regionName={selectedProject ? getRegionName(selectedProject.region_id) : ''}
+        districtName={selectedProject ? getDistrictName(selectedProject.district_id) : ''}
+        budgetHead={selectedProject ? getBudgetHead(selectedProject.budget_head_id) : null}
+        contractorName={selectedProject ? getContractorName(selectedProject.contractor_id) : ''}
+        pmcName={selectedProject ? getPmcName(selectedProject.pmc_id) : ''}
+        buildingTypeName={
+          selectedProject ? getBuildingTypeName(selectedProject.building_type_id) : ''
+        }
+        siteVisits={
+          selectedProject ? visitsByProject.get(Number(selectedProject.id)) || [] : []
+        }
+        images={selectedProject ? imagesByProject.get(Number(selectedProject.id)) || [] : []}
+        extensions={
+          selectedProject ? extensionsByProject.get(Number(selectedProject.id)) || [] : []
+        }
+        specs={selectedProject ? specsByProject.get(Number(selectedProject.id)) || [] : []}
+      />
     </div>
   );
 }

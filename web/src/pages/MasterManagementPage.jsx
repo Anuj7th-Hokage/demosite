@@ -33,6 +33,16 @@ const MASTERS = [
       { key: 'user_id', label: 'User ID', required: true },
       { key: 'full_name', label: 'Full name', required: true },
       { key: 'role', label: 'Role', type: 'select', source: 'roles', optionValue: 'name', required: true },
+      {
+        key: 'user_type',
+        label: 'User type',
+        type: 'select',
+        options: [
+          { value: 'REGIONAL', label: 'REGIONAL' },
+          { value: 'HQ', label: 'HQ' },
+        ],
+        required: true,
+      },
       { key: 'designation', label: 'Designation' },
       { key: 'email', label: 'Email', type: 'email' },
       { key: 'region_id', label: 'Region', type: 'select', source: 'regions', optional: true },
@@ -180,12 +190,20 @@ function displayName(master, item) {
   return item[master.nameKey || 'name'] || item.full_name || item.user_id || '—';
 }
 
+function selectOptions(field, data) {
+  if (Array.isArray(field.options)) return field.options;
+  return (data[field.source] || []).map((option) => ({
+    value: option[field.optionValue || 'id'],
+    label: optionLabel(option),
+  }));
+}
+
 function emptyForm(master, data) {
   const form = { active: true };
   master.fields.forEach((field) => {
     if (field.type === 'select') {
-      const options = data[field.source] || [];
-      form[field.key] = field.optional ? '' : (options[0]?.[field.optionValue || 'id'] ?? '');
+      const options = selectOptions(field, data);
+      form[field.key] = field.optional ? '' : (options[0]?.value ?? '');
     } else if (field.type === 'number') {
       form[field.key] = field.key === 'allocated_lakhs' ? 0 : '';
     } else if (field.key === 'password') {
@@ -222,8 +240,14 @@ export default function MasterManagementPage() {
       || displayName(master, item).toLowerCase().includes(needle));
   }, [records, query, master, visibleFields]);
 
-  const lookup = (source, value, optionValue) => {
-    const match = (data[source] || []).find((item) => String(item[optionValue || 'id']) === String(value));
+  const lookup = (field, value) => {
+    if (Array.isArray(field.options)) {
+      const match = field.options.find((item) => String(item.value) === String(value));
+      return match?.label || '—';
+    }
+    const match = (data[field.source] || []).find(
+      (item) => String(item[field.optionValue || 'id']) === String(value)
+    );
     return match ? optionLabel(match) : '—';
   };
 
@@ -259,7 +283,9 @@ export default function MasterManagementPage() {
     const payload = { ...form, active: form.active !== false };
     master.fields.forEach((field) => {
       if (field.type === 'number') payload[field.key] = payload[field.key] === '' ? null : Number(payload[field.key]);
-      if (field.type === 'select' && !field.optionValue) payload[field.key] = payload[field.key] === '' ? null : Number(payload[field.key]);
+      if (field.type === 'select' && !field.optionValue && !field.options) {
+        payload[field.key] = payload[field.key] === '' ? null : Number(payload[field.key]);
+      }
       if (typeof payload[field.key] === 'string') payload[field.key] = payload[field.key].trim();
     });
     if (master.key === 'users') {
@@ -271,6 +297,9 @@ export default function MasterManagementPage() {
       }
       if (editing && !payload.password) payload.password = editing.password;
       if (!payload.password) payload.password = 'demo123';
+      // Keep user_type aligned with the only two system roles.
+      if (payload.role === 'Regional User') payload.user_type = 'REGIONAL';
+      else payload.user_type = 'HQ';
     }
 
     const label = displayName(master, payload);
@@ -290,7 +319,7 @@ export default function MasterManagementPage() {
         <div>
           <h1 className="text-xl font-semibold text-slate-900">Master Management</h1>
           <p className="text-sm text-slate-600 mt-0.5">
-            IT Admin masters: regions, users, roles, units, building types, tenders, documents, and budget heads.
+            HQ User masters: regions, users, roles, units, building types, tenders, documents, and budget heads.
           </p>
         </div>
         <button
@@ -358,7 +387,7 @@ export default function MasterManagementPage() {
                     {visibleFields.map((field) => (
                       <td key={field.key} className="px-4 py-3 text-slate-700">
                         {field.type === 'select'
-                          ? lookup(field.source, item[field.key], field.optionValue)
+                          ? lookup(field, item[field.key])
                           : (item[field.key] === 0 || item[field.key] ? item[field.key] : '—')}
                       </td>
                     ))}
@@ -403,9 +432,9 @@ export default function MasterManagementPage() {
                     className={inputClass}
                   >
                     {field.optional && <option value="">None</option>}
-                    {(data[field.source] || []).map((option) => (
-                      <option key={option.id ?? option.name} value={option[field.optionValue || 'id']}>
-                        {optionLabel(option)}
+                    {selectOptions(field, data).map((option) => (
+                      <option key={String(option.value)} value={option.value}>
+                        {option.label}
                       </option>
                     ))}
                   </select>

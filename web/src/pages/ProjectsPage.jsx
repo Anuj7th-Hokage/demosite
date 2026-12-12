@@ -258,10 +258,13 @@ export default function ProjectsPage() {
         </div>
       </div>
 
-      {canAdd && (
+      {(canAdd || canEdit) && (
         <ProjectFormModal
           open={modalOpen}
-          onClose={() => setModalOpen(false)}
+          onClose={() => {
+            setModalOpen(false);
+            setEditingProject(null);
+          }}
           initialProject={editingProject}
           lockedRegionId={lockedRegionId}
           onSubmit={handleSaveProject}

@@ -8,9 +8,21 @@ import { normalizeUserRole } from '../config/rolePermissions';
 import './LoginPage.css';
 
 const DEMO_ROLES = {
-  'Users-REGIONAL': 'Regional user',
-  'Users-HQ': 'HQ user',
+  'Regional User': 'Regional User',
+  'HQ User': 'HQ User',
 };
+
+/** One demo account per system role (Regional User + HQ User). */
+const DEMO_ACCOUNTS = (() => {
+  const byRole = new Map();
+  for (const account of seedData.users || []) {
+    const role = normalizeUserRole(account);
+    if ((role === 'Regional User' || role === 'HQ User') && !byRole.has(role)) {
+      byRole.set(role, account);
+    }
+  }
+  return ['Regional User', 'HQ User'].map((role) => byRole.get(role)).filter(Boolean);
+})();
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -131,7 +143,7 @@ export default function LoginPage() {
             <div id="login-demo-accounts" className="login-demo-panel" hidden={!showAccounts}>
               <p className="login-demo-instruction">Choose an account to fill the sign-in form.</p>
               <ul className="login-demo-list">
-                {seedData.users.map((account) => {
+                {DEMO_ACCOUNTS.map((account) => {
                   const role = normalizeUserRole(account);
                   return (
                     <li key={account.user_id}>

@@ -39,13 +39,111 @@ function withMasterCollections(dataset) {
     const seeded = (seed.sub_units || []).find((row) => Number(row.id) === Number(item.id));
     return seeded && !item.commander_name ? { ...item, commander_name: seeded.commander_name } : item;
   });
+  // Roles catalog is fixed to Regional User + HQ User only.
+  next.roles = seed.roles;
   if (Array.isArray(next.users)) {
-    next.users = next.users.map((user, index) => ({
-      ...user,
-      id: user.id ?? index + 1,
-      active: user.active !== false,
-    }));
+    const seedUsersById = new Map((seed.users || []).map((user) => [user.user_id, user]));
+    next.users = next.users.map((user, index) => {
+      const seeded = seedUsersById.get(user.user_id);
+      return {
+        ...(seeded || {}),
+        ...user,
+        // Prefer seed role/type/region/designation for known demo logins.
+        role: seeded?.role || user.role,
+        user_type: seeded?.user_type ?? user.user_type ?? null,
+        region_id: seeded?.region_id ?? user.region_id ?? null,
+        designation: seeded?.designation || user.designation || '',
+        id: user.id ?? index + 1,
+        active: user.active !== false,
+      };
+    });
+    (seed.users || []).forEach((seeded) => {
+      if (!next.users.some((user) => user.user_id === seeded.user_id)) {
+        next.users.push({ ...seeded, id: next.users.length + 1, active: seeded.active !== false });
+      }
+    });
   }
+  next.budget_heads = mergeMissingById(next.budget_heads, seed.budget_heads).map((item) => {
+    const seeded = (seed.budget_heads || []).find((row) => Number(row.id) === Number(item.id));
+    if (!seeded) return item;
+    return {
+      ...seeded,
+      ...item,
+      opening_fund_available: item.opening_fund_available ?? seeded.opening_fund_available ?? 0,
+      budget_grant_demand: item.budget_grant_demand ?? seeded.budget_grant_demand ?? 0,
+      budget_grant_sanctioned: item.budget_grant_sanctioned ?? seeded.budget_grant_sanctioned ?? 0,
+      budget_grant_received: item.budget_grant_received ?? seeded.budget_grant_received ?? 0,
+      project_expenditure_during_year:
+        item.project_expenditure_during_year ?? seeded.project_expenditure_during_year ?? 0,
+      fund_available: item.fund_available ?? seeded.fund_available ?? item.allocated_lakhs ?? 0,
+      allocated_lakhs: item.allocated_lakhs ?? seeded.allocated_lakhs ?? item.fund_available ?? 0,
+    };
+  });
+  next.expenditure_types = mergeMissingById(next.expenditure_types, seed.expenditure_types);
+  next.site_visits = mergeMissingById(next.site_visits, seed.site_visits);
+  next.project_images = mergeMissingById(next.project_images, seed.project_images);
+  next.project_extensions = mergeMissingById(next.project_extensions, seed.project_extensions);
+  next.building_specs = mergeMissingById(next.building_specs, seed.building_specs);
+  next.project_expenditures = mergeMissingById(next.project_expenditures, seed.project_expenditures).map((item) => {
+    const seeded = (seed.project_expenditures || []).find((row) => Number(row.id) === Number(item.id));
+    if (!seeded) {
+      return {
+        ...item,
+        total_paid_amount: item.total_paid_amount ?? item.amount_lakhs ?? 0,
+        amount_lakhs: item.amount_lakhs ?? item.total_paid_amount ?? 0,
+      };
+    }
+    return {
+      ...seeded,
+      ...item,
+      budget_head_id: item.budget_head_id ?? seeded.budget_head_id,
+      budget_head_name: item.budget_head_name || seeded.budget_head_name || '',
+      expenditure_type_id: item.expenditure_type_id ?? seeded.expenditure_type_id,
+      expenditure_type_name: item.expenditure_type_name || seeded.expenditure_type_name || '',
+      party_bill_date: item.party_bill_date || seeded.party_bill_date || '',
+      phc_bill_date: item.phc_bill_date || seeded.phc_bill_date || item.date || seeded.date || '',
+      sanctioned_bill_amount_including_gst:
+        item.sanctioned_bill_amount_including_gst ?? seeded.sanctioned_bill_amount_including_gst ?? 0,
+      sanctioned_bill_amount_excluding_gst:
+        item.sanctioned_bill_amount_excluding_gst ?? seeded.sanctioned_bill_amount_excluding_gst ?? 0,
+      total_paid_amount: item.total_paid_amount ?? seeded.total_paid_amount ?? item.amount_lakhs ?? 0,
+      amount_lakhs: item.amount_lakhs ?? seeded.amount_lakhs ?? item.total_paid_amount ?? 0,
+      withheld_release: item.withheld_release ?? seeded.withheld_release ?? 0,
+      withheld_deduct: item.withheld_deduct ?? seeded.withheld_deduct ?? 0,
+      penalty: item.penalty ?? seeded.penalty ?? 0,
+      sd_amount: item.sd_amount ?? seeded.sd_amount ?? 0,
+      statutory_tax: item.statutory_tax ?? seeded.statutory_tax ?? 0,
+      msphc_voucher_no: item.msphc_voucher_no || seeded.msphc_voucher_no || item.voucher_no || '',
+      contractor_name: item.contractor_name || seeded.contractor_name || '',
+      pmc_name: item.pmc_name || seeded.pmc_name || '',
+    };
+  });
+  next.projects = (Array.isArray(next.projects) ? next.projects : []).map((project) => {
+    const seeded = (seed.projects || []).find((row) => Number(row.id) === Number(project.id));
+    const budgetHeadIds = Array.isArray(project.budget_head_ids) && project.budget_head_ids.length
+      ? project.budget_head_ids.map(Number)
+      : project.budget_head_id
+        ? [Number(project.budget_head_id)]
+        : seeded?.budget_head_ids || (seeded?.budget_head_id ? [Number(seeded.budget_head_id)] : []);
+    let shares = Array.isArray(project.budget_head_shares) && project.budget_head_shares.length
+      ? project.budget_head_shares
+      : seeded?.budget_head_shares;
+    if ((!shares || !shares.length) && budgetHeadIds.length) {
+      const equal = Number((100 / budgetHeadIds.length).toFixed(4));
+      shares = budgetHeadIds.map((id, index) => ({
+        budget_head_id: id,
+        percentage:
+          index === budgetHeadIds.length - 1
+            ? Number((100 - equal * (budgetHeadIds.length - 1)).toFixed(4))
+            : equal,
+      }));
+    }
+    return {
+      ...project,
+      budget_head_ids: budgetHeadIds,
+      budget_head_shares: shares || [],
+    };
+  });
   return next;
 }
 

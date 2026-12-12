@@ -1,17 +1,18 @@
 /**
  * Canonical role normalization, route/sidebar access, project scoping,
  * and project-detail tab permissions for the static MSPHC web dashboard.
+ *
+ * Only two roles exist: Regional User and HQ User.
  */
 
 export function normalizeUserRole(user) {
   if (!user) return null;
-  if (user.role === 'Users' && user.user_type === 'REGIONAL') {
-    return 'Users-REGIONAL';
+  if (user.role === 'Regional User' || user.user_type === 'REGIONAL') {
+    return 'Regional User';
   }
-  if (user.role === 'Users' && user.user_type === 'HQ') {
-    return 'Users-HQ';
-  }
-  return user.role;
+  // HQ User absorbs former IT Admin, Super Admin, Guest, Admin, CS,
+  // Account Manager, Accounts Clerk, and legacy "Users" + HQ type.
+  return 'HQ User';
 }
 
 export const ALL_NAV_ITEMS = [
@@ -36,32 +37,8 @@ export const ALL_PROJECT_TABS = [
   { key: 'expenditure', label: 'Project Expenditure' },
 ];
 
-const VIEW_ONLY_ALL_TABS = {
-  images: { visible: true, canAdd: false, canEdit: false, canDelete: false },
-  siteVisits: { visible: true, canAdd: false, canEdit: false, canDelete: false },
-  documents: { visible: true, canAdd: false, canEdit: false, canDelete: false },
-  extensions: { visible: true, canAdd: false, canEdit: false, canDelete: false, canGrant: false },
-  bills: { visible: true, canAdd: false, canEdit: false, canDelete: false },
-  progress: { visible: true, canAdd: false, canEdit: false, canDelete: false },
-  buildingSpecs: { visible: true, canAdd: false, canEdit: false, canDelete: false },
-  projectTeam: { visible: true, canAdd: false, canEdit: false, canDelete: false },
-  expenditure: { visible: true, canAdd: false, canEdit: false, canDelete: false },
-};
-
-const FINANCE_TABS = {
-  images: { visible: false },
-  siteVisits: { visible: false },
-  documents: { visible: true, canAdd: false, canEdit: false, canDelete: false },
-  extensions: { visible: false },
-  bills: { visible: true, canAdd: false, canEdit: false, canDelete: false },
-  progress: { visible: false },
-  buildingSpecs: { visible: false },
-  projectTeam: { visible: false },
-  expenditure: { visible: true, canAdd: false, canEdit: false, canDelete: false },
-};
-
 export const ROLE_MATRIX = {
-  'Users-REGIONAL': {
+  'Regional User': {
     scope: 'region',
     navKeys: ['dashboard', 'home', 'projects', 'reports', 'property'],
     projectRecord: { canAdd: false, canEdit: false, canDelete: false },
@@ -80,12 +57,14 @@ export const ROLE_MATRIX = {
       expenditure: { visible: false },
     },
   },
-  'Users-HQ': {
-    scope: 'region',
-    navKeys: ['dashboard', 'home', 'projects', 'reports'],
+  'HQ User': {
+    // Union of former HQ / IT Admin / Admin / CS / Account Manager / Accounts Clerk capabilities
+    scope: 'all',
+    navKeys: ['dashboard', 'home', 'projects', 'master', 'budget', 'reports'],
     projectRecord: { canAdd: true, canEdit: true, canDelete: true },
-    masterCrud: false,
-    budgetCrud: false,
+    masterCrud: true,
+    budgetCrud: true,
+    mapUnits: false,
     tabs: {
       images: { visible: true, canAdd: false, canEdit: false, canDelete: false },
       siteVisits: { visible: true, canAdd: false, canEdit: false, canDelete: false },
@@ -95,67 +74,8 @@ export const ROLE_MATRIX = {
       progress: { visible: true, canAdd: true, canEdit: true, canDelete: true },
       buildingSpecs: { visible: true, canAdd: false, canEdit: false, canDelete: false },
       projectTeam: { visible: true, canAdd: false, canEdit: false, canDelete: false },
-      expenditure: { visible: true, canAdd: false, canEdit: false, canDelete: false },
+      expenditure: { visible: true, canAdd: true, canEdit: true, canDelete: true },
     },
-  },
-  'IT Admin': {
-    scope: 'all',
-    navKeys: ['dashboard', 'home', 'projects', 'master', 'reports'],
-    projectRecord: { canAdd: false, canEdit: false, canDelete: false },
-    masterCrud: true,
-    budgetCrud: false,
-    tabs: VIEW_ONLY_ALL_TABS,
-  },
-  'Super Admin': {
-    scope: 'all',
-    navKeys: ['dashboard', 'home', 'projects', 'reports'],
-    projectRecord: { canAdd: false, canEdit: false, canDelete: false },
-    masterCrud: false,
-    budgetCrud: false,
-    tabs: VIEW_ONLY_ALL_TABS,
-  },
-  Guest: {
-    scope: 'all',
-    navKeys: ['dashboard', 'home', 'projects', 'reports'],
-    projectRecord: { canAdd: false, canEdit: false, canDelete: false },
-    masterCrud: false,
-    budgetCrud: false,
-    tabs: VIEW_ONLY_ALL_TABS,
-  },
-  Admin: {
-    scope: 'all',
-    navKeys: ['dashboard', 'home', 'projects', 'reports'],
-    projectRecord: { canAdd: false, canEdit: false, canDelete: false },
-    masterCrud: false,
-    budgetCrud: false,
-    tabs: VIEW_ONLY_ALL_TABS,
-  },
-  CS: {
-    scope: 'all',
-    navKeys: ['dashboard', 'home', 'projects', 'reports'],
-    projectRecord: { canAdd: true, canEdit: false, canDelete: false },
-    masterCrud: false,
-    budgetCrud: false,
-    tabs: {
-      ...VIEW_ONLY_ALL_TABS,
-      documents: { visible: true, canAdd: true, canEdit: false, canDelete: false },
-    },
-  },
-  'Account Manager': {
-    scope: 'all',
-    navKeys: ['dashboard', 'home', 'projects', 'budget', 'reports'],
-    projectRecord: { canAdd: false, canEdit: false, canDelete: false },
-    masterCrud: false,
-    budgetCrud: true,
-    tabs: FINANCE_TABS,
-  },
-  'Accounts Clerk': {
-    scope: 'all',
-    navKeys: ['dashboard', 'home', 'projects', 'budget', 'reports'],
-    projectRecord: { canAdd: false, canEdit: false, canDelete: false },
-    masterCrud: false,
-    budgetCrud: true,
-    tabs: FINANCE_TABS,
   },
 };
 
