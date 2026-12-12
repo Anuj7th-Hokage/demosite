@@ -3,6 +3,18 @@ import seedData from '@shared/msphc-seed.json';
 import { normalizeUserRole } from '../config/rolePermissions';
 
 const AuthContext = createContext(null);
+const DATASET_STORAGE_KEY = 'msphc_dataset_v1';
+
+function readLoginUsers() {
+  try {
+    const raw = localStorage.getItem(DATASET_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (Array.isArray(parsed?.users) && parsed.users.length) return parsed.users;
+  } catch {
+    // Fall back to the seed accounts
+  }
+  return seedData.users;
+}
 
 function readSession() {
   try {
@@ -36,12 +48,16 @@ export function AuthProvider({ children }) {
       return { ok: false, error: 'Password is required.' };
     }
 
-    const matchedUser = seedData.users.find(
+    const matchedUser = readLoginUsers().find(
       (u) => u.user_id.toLowerCase() === trimmedId.toLowerCase()
     );
 
     if (!matchedUser) {
       return { ok: false, error: 'Invalid User ID. User not found.' };
+    }
+
+    if (matchedUser.active === false) {
+      return { ok: false, error: 'This account is inactive.' };
     }
 
     if (password !== matchedUser.password) {

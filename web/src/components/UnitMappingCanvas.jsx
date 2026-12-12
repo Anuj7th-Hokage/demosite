@@ -3,9 +3,8 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { ChevronDown, Hand, Keyboard, LocateFixed, Pencil, Trash2, Undo2 } from 'lucide-react';
 import { MIN_MAP_UNIT_CORNERS, validateMapUnitGeometry } from '../utils/mapUnitGeometry';
+import { attachMaharashtraFrame, MAHARASHTRA_BOUNDS, MAHARASHTRA_CENTER } from '../utils/maharashtraMap';
 import './UnitMappingCanvas.css';
-
-const MAHARASHTRA = [19.7515, 75.7139];
 const EMPTY_COORDINATES = [];
 const BASEMAPS = {
   satellite: {
@@ -41,14 +40,16 @@ function isSamePoint(point, candidate) {
   return point[0] === candidate[0] && point[1] === candidate[1];
 }
 
-function fitBoundary(map, coordinates, projectPoint) {
+function fitBoundary(map, coordinates, projectPoint, stateBounds) {
   map.invalidateSize({ animate: false, pan: false });
   if (coordinates.length > 1) {
     map.fitBounds(coordinates, { padding: [34, 34], maxZoom: 19, animate: false });
   } else if (coordinates.length || projectPoint) {
-    map.setView(coordinates[0] ?? projectPoint, 17, { animate: false });
+    map.setView(coordinates[0] ?? projectPoint, 16, { animate: false });
+  } else if (stateBounds?.isValid?.()) {
+    map.fitBounds(stateBounds, { padding: [24, 24], maxZoom: 8, animate: false });
   } else {
-    map.setView(MAHARASHTRA, 7, { animate: false });
+    map.setView(MAHARASHTRA_CENTER, 7, { animate: false });
   }
 }
 
@@ -155,7 +156,12 @@ export default function UnitMappingCanvas({ coordinates = EMPTY_COORDINATES, onC
   const mapContainer = useRef(null);
   const boundaryLayer = useRef(null);
   const projectLayer = useRef(null);
+  const frameRef = useRef(null);
+  const stateBoundsRef = useRef(null);
+  const coordinatesRef = useRef(coordinates);
+  const projectFocusRef = useRef(null);
   const lastFocus = useRef(null);
+  coordinatesRef.current = coordinates;
   const [map, setMap] = useState(null);
   const [basemap, setBasemap] = useState('satellite');
   const [tool, setTool] = useState('draw');
@@ -167,6 +173,7 @@ export default function UnitMappingCanvas({ coordinates = EMPTY_COORDINATES, onC
   const drawing = editable && tool === 'draw';
   const [projectLat, projectLng] = parseCoordinate(project?.latitude, project?.longitude) ?? [];
   const projectId = project?.id;
+  projectFocusRef.current = projectLat === undefined ? null : [projectLat, projectLng];
   const geometry = useMemo(
     () => editable && coordinates.length >= MIN_MAP_UNIT_CORNERS ? validateMapUnitGeometry(coordinates) : null,
     [coordinates, editable]
@@ -189,14 +196,33 @@ export default function UnitMappingCanvas({ coordinates = EMPTY_COORDINATES, onC
     if (!mapContainer.current) return undefined;
 
     const instance = L.map(mapContainer.current, {
-      center: MAHARASHTRA,
+      center: MAHARASHTRA_CENTER,
       zoom: 7,
+      minZoom: 5,
       maxZoom: 20,
+      zoomSnap: 0.25,
+      maxBounds: MAHARASHTRA_BOUNDS,
+      maxBoundsViscosity: 1,
       scrollWheelZoom: false,
       doubleClickZoom: false,
     });
+    const drawPane = instance.createPane('unitDraw');
+    drawPane.style.zIndex = '470';
     projectLayer.current = L.layerGroup().addTo(instance);
     boundaryLayer.current = L.layerGroup().addTo(instance);
+    frameRef.current = attachMaharashtraFrame(instance, {
+      interactive: false,
+      maskFill: '#0f172a',
+      fit: false,
+    });
+    let cancelled = false;
+    frameRef.current.ready.then((bounds) => {
+      stateBoundsRef.current = bounds;
+      if (!cancelled && bounds && !coordinatesRef.current.length && !projectFocusRef.current) {
+        instance.invalidateSize({ animate: false });
+        instance.fitBounds(bounds, { padding: [24, 24], maxZoom: 8, animate: false });
+      }
+    });
     const observer = typeof ResizeObserver === 'function'
       ? new ResizeObserver(() => instance.invalidateSize({ animate: false }))
       : null;
@@ -204,7 +230,10 @@ export default function UnitMappingCanvas({ coordinates = EMPTY_COORDINATES, onC
     setMap(instance);
 
     return () => {
+      cancelled = true;
       observer?.disconnect();
+      frameRef.current?.remove();
+      frameRef.current = null;
       instance.remove();
       projectLayer.current = null;
       boundaryLayer.current = null;
@@ -222,6 +251,7 @@ export default function UnitMappingCanvas({ coordinates = EMPTY_COORDINATES, onC
     layer.clearLayers();
     if (projectPoint) {
       L.circleMarker(projectPoint, {
+        pane: 'unitDraw',
         radius: 6,
         color: '#255c99',
         fillColor: '#fff',
@@ -232,7 +262,7 @@ export default function UnitMappingCanvas({ coordinates = EMPTY_COORDINATES, onC
     }
 
     lastFocus.current = { map, key: focusKey };
-    fitBoundary(map, coordinates, projectPoint);
+    fitBoundary(map, coordinates, projectPoint, stateBoundsRef.current);
   }, [coordinates, map, projectId, projectLat, projectLng]);
 
   useEffect(() => {
@@ -247,6 +277,7 @@ export default function UnitMappingCanvas({ coordinates = EMPTY_COORDINATES, onC
       load: () => { setUnavailableBasemap(batchHasError ? basemap : null); },
     };
     tiles.on(events).addTo(map);
+    frameRef.current?.setMaskFill(basemap === 'satellite' ? '#0f172a' : '#ffffff');
 
     return () => {
       tiles.off(events);
@@ -275,6 +306,7 @@ export default function UnitMappingCanvas({ coordinates = EMPTY_COORDINATES, onC
     if (!coordinates.length) return undefined;
 
     const lineStyle = {
+      pane: 'unitDraw',
       className: geometryError ? 'unit-mapping-boundary unit-mapping-boundary-invalid' : 'unit-mapping-boundary',
       color: geometryError ? '#ae3b48' : '#087f73',
       weight: 3,
@@ -288,6 +320,7 @@ export default function UnitMappingCanvas({ coordinates = EMPTY_COORDINATES, onC
     coordinates.forEach((point, index) => {
       const marker = L.marker(point, {
         title: `Corner ${index + 1}`,
+        pane: 'unitDraw',
         draggable: drawing,
         interactive: drawing,
         keyboard: false,
@@ -332,7 +365,7 @@ export default function UnitMappingCanvas({ coordinates = EMPTY_COORDINATES, onC
           </div>
         )}
         <div className="unit-mapping-map-actions" role="group" aria-label="Map actions">
-          <button type="button" className="unit-mapping-tool" disabled={!map} onClick={() => fitBoundary(map, coordinates, projectLat === undefined ? null : [projectLat, projectLng])}>
+          <button type="button" className="unit-mapping-tool" disabled={!map} onClick={() => fitBoundary(map, coordinates, projectLat === undefined ? null : [projectLat, projectLng], stateBoundsRef.current)}>
             <LocateFixed size={15} aria-hidden="true" /> Fit map
           </button>
           {editable && (

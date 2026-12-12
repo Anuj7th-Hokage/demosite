@@ -15,19 +15,59 @@ function cloneSeed() {
   return JSON.parse(JSON.stringify(seedData));
 }
 
+function mergeMissingById(storedList, seedList) {
+  const list = Array.isArray(storedList) ? storedList.map((item) => ({ ...item })) : [];
+  const ids = new Set(list.map((item) => Number(item.id)));
+  (seedList || []).forEach((item) => {
+    if (!ids.has(Number(item.id))) list.push(item);
+  });
+  return list;
+}
+
+function withMasterCollections(dataset) {
+  const seed = cloneSeed();
+  const next = { ...seed, ...dataset };
+  for (const [key, value] of Object.entries(seed)) {
+    if (Array.isArray(value) && !Array.isArray(dataset[key])) next[key] = value;
+  }
+  next.building_types = mergeMissingById(next.building_types, seed.building_types);
+  next.building_sub_types = mergeMissingById(next.building_sub_types, seed.building_sub_types).map((item) => {
+    const seeded = (seed.building_sub_types || []).find((row) => Number(row.id) === Number(item.id));
+    return seeded ? { ...item, building_type_id: seeded.building_type_id } : item;
+  });
+  next.sub_units = mergeMissingById(next.sub_units, seed.sub_units).map((item) => {
+    const seeded = (seed.sub_units || []).find((row) => Number(row.id) === Number(item.id));
+    return seeded && !item.commander_name ? { ...item, commander_name: seeded.commander_name } : item;
+  });
+  if (Array.isArray(next.users)) {
+    next.users = next.users.map((user, index) => ({
+      ...user,
+      id: user.id ?? index + 1,
+      active: user.active !== false,
+    }));
+  }
+  return next;
+}
+
 function loadInitialDataset() {
   try {
     const raw = localStorage.getItem(DATASET_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.users) && Array.isArray(parsed.projects)) {
-        return parsed;
+        const merged = withMasterCollections(parsed);
+        try {
+          localStorage.setItem(DATASET_STORAGE_KEY, JSON.stringify(merged));
+        } catch {
+          // Ignore storage quota errors
+        }
+        return merged;
       }
     }
   } catch {
     // Fallback to seed on malformed storage
   }
-  const fresh = cloneSeed();
+  const fresh = withMasterCollections(cloneSeed());
   try {
     localStorage.setItem(DATASET_STORAGE_KEY, JSON.stringify(fresh));
   } catch {
@@ -69,7 +109,7 @@ export function DataProvider({ children }) {
   }, []);
 
   const resetToSeed = useCallback(() => {
-    const fresh = cloneSeed();
+    const fresh = withMasterCollections(cloneSeed());
     updateData(fresh);
     showToast('Demo dataset restored to initial seed values.', 'info');
   }, [updateData, showToast]);

@@ -8,6 +8,23 @@ import { useData } from '../context/DataContext';
 import StatusBadge from '../components/StatusBadge';
 import { getRoleConfig } from '../config/rolePermissions';
 import { readMapUnitCoordinates } from '../utils/mapUnitGeometry';
+import { attachMaharashtraFrame, MAHARASHTRA_BOUNDS, MAHARASHTRA_CENTER } from '../utils/maharashtraMap';
+
+const BASEMAPS = {
+  streets: {
+    label: 'Streets',
+    url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors',
+    mask: '#ffffff',
+  },
+  satellite: {
+    label: 'Satellite',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    labels: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri',
+    mask: '#0f172a',
+  },
+};
 
 function createMarkerIcon(status, selected) {
   const fill = status === 'COMPLETED' ? '#059669' : '#1E40AF';
@@ -30,10 +47,14 @@ export default function HomeMapPage() {
   const mapRef = useRef(null);
   const layerGroupRef = useRef(null);
   const markerByIdRef = useRef({});
+  const frameRef = useRef(null);
+  const selectedIdRef = useRef(null);
 
   const [regionFilter, setRegionFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [selectedId, setSelectedId] = useState(null);
+  const [basemap, setBasemap] = useState('streets');
+  selectedIdRef.current = selectedId;
 
   const visibleProjects = getVisibleProjects(userRole, currentUser);
   const canUseMapping = Boolean(getRoleConfig(userRole)?.mapUnits);
@@ -56,30 +77,80 @@ export default function HomeMapPage() {
     return getVisibleMapUnits().filter((u) => pids.has(Number(u.project_id)));
   }, [filteredProjects, getVisibleMapUnits]);
 
-  // Initialize Leaflet map once
+  // Initialize Leaflet map once, locked to Maharashtra
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
 
     const map = L.map(mapContainerRef.current, {
-      center: [19.7515, 75.7139],
+      center: MAHARASHTRA_CENTER,
       zoom: 7,
+      minZoom: 5,
+      maxZoom: 18,
+      zoomSnap: 0.25,
+      maxBounds: MAHARASHTRA_BOUNDS,
+      maxBoundsViscosity: 1,
       zoomControl: true,
     });
+    const dataPane = map.createPane('projectData');
+    dataPane.style.zIndex = '470';
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 19,
-    }).addTo(map);
+    let stateBounds = null;
+    let userAdjusted = false;
+    const refitState = () => {
+      if (!stateBounds || userAdjusted || selectedIdRef.current || !map.getContainer()?.isConnected) return;
+      map.invalidateSize({ animate: false });
+      map.fitBounds(stateBounds, { padding: [28, 28], maxZoom: 8, animate: false });
+    };
+    map.on('dragstart', () => { userAdjusted = true; });
+    map.on('zoomstart', (event) => {
+      if (event.originalEvent) userAdjusted = true;
+    });
 
     layerGroupRef.current = L.layerGroup().addTo(map);
+    frameRef.current = attachMaharashtraFrame(map, {
+      interactive: true,
+      maskFill: BASEMAPS.streets.mask,
+      fit: false,
+    });
+    frameRef.current.ready.then((bounds) => {
+      stateBounds = bounds;
+      refitState();
+    });
     mapRef.current = map;
 
+    const observer = typeof ResizeObserver === 'function'
+      ? new ResizeObserver(() => refitState())
+      : null;
+    observer?.observe(mapContainerRef.current);
+
     return () => {
+      observer?.disconnect();
+      frameRef.current?.remove();
+      frameRef.current = null;
       map.remove();
       mapRef.current = null;
       layerGroupRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return undefined;
+
+    const spec = BASEMAPS[basemap];
+    const tiles = [
+      L.tileLayer(spec.url, { attribution: spec.attribution, maxZoom: 19 }),
+    ];
+    if (spec.labels) {
+      tiles.push(L.tileLayer(spec.labels, { maxZoom: 19, opacity: 0.9 }));
+    }
+    tiles.forEach((layer) => layer.addTo(map));
+    frameRef.current?.setMaskFill(spec.mask);
+
+    return () => {
+      tiles.forEach((layer) => layer.remove());
+    };
+  }, [basemap]);
 
   // Re-render markers & map unit polygons when filteredProjects change
   useEffect(() => {
@@ -90,13 +161,12 @@ export default function HomeMapPage() {
     layerGroup.clearLayers();
     markerByIdRef.current = {};
 
-    const boundsPoints = [];
-
     // Draw map units polygons first
     visibleMapUnits.forEach((unit) => {
       const coordinates = readMapUnitCoordinates(unit);
       if (coordinates.length >= 3) {
         const poly = L.polygon(coordinates, {
+          pane: 'projectData',
           color: '#1E3A5F',
           weight: 2,
           fillColor: '#3B82F6',
@@ -114,7 +184,6 @@ export default function HomeMapPage() {
       const lng = Number(p.longitude);
       if (Number.isNaN(lat) || Number.isNaN(lng)) return;
 
-      boundsPoints.push([lat, lng]);
       const marker = L.marker([lat, lng], {
         icon: createMarkerIcon(p.status, Number(selectedId) === Number(p.id)),
       }).addTo(layerGroup);
@@ -132,12 +201,6 @@ export default function HomeMapPage() {
       marker.on('click', () => setSelectedId(p.id));
       markerByIdRef.current[p.id] = marker;
     });
-
-    if (boundsPoints.length === 1) {
-      map.setView(boundsPoints[0], 13);
-    } else if (boundsPoints.length > 1) {
-      map.fitBounds(boundsPoints, { padding: [45, 45], maxZoom: 13 });
-    }
   }, [filteredProjects, visibleMapUnits, selectedId, getRegionName, getDistrictName]);
 
   const handleFocusProject = (project) => {
@@ -145,9 +208,21 @@ export default function HomeMapPage() {
     const map = mapRef.current;
     const marker = markerByIdRef.current[project.id];
     if (map && project.latitude && project.longitude) {
-      map.setView([Number(project.latitude), Number(project.longitude)], 13, { animate: true });
+      const lat = Number(project.latitude);
+      const lng = Number(project.longitude);
+      if (MAHARASHTRA_BOUNDS.contains([lat, lng])) {
+        map.setView([lat, lng], 12, { animate: true });
+      }
       if (marker) marker.openPopup();
     }
+  };
+
+  const showMaharashtra = () => {
+    const map = mapRef.current;
+    frameRef.current?.ready.then((bounds) => {
+      if (!map || !bounds) return;
+      map.fitBounds(bounds, { padding: [20, 20], maxZoom: 8, animate: true });
+    });
   };
 
   return (
@@ -157,8 +232,8 @@ export default function HomeMapPage() {
           <h1 className="text-xl font-semibold text-slate-900">Home — Project GIS Map</h1>
           <p className="text-sm text-slate-600 mt-0.5">
             {canUseMapping
-              ? 'Geographic distribution of visible MSPHC projects and mapped plots.'
-              : 'Geographic distribution of visible MSPHC construction projects.'}
+              ? 'Maharashtra map of visible MSPHC projects and mapped plots.'
+              : 'Maharashtra map of visible MSPHC construction projects.'}
           </p>
         </div>
 
@@ -193,21 +268,33 @@ export default function HomeMapPage() {
             <option value="ONGOING">Ongoing</option>
             <option value="COMPLETED">Completed</option>
           </select>
+          <div className="inline-flex rounded-md border border-slate-300 bg-white p-0.5" role="group" aria-label="Base map">
+            {Object.entries(BASEMAPS).map(([key, spec]) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={basemap === key}
+                onClick={() => setBasemap(key)}
+                className={`px-2.5 py-1 text-xs font-medium rounded ${basemap === key ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}
+              >
+                {spec.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {/* Map Canvas */}
-        <div className="lg:col-span-2 bg-white rounded-lg border border-slate-200 overflow-hidden flex flex-col">
+      <div className="home-gis-layout">
+        <div className="home-gis-map">
           <div className="px-4 py-2.5 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
             <div className="flex items-center gap-4">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#1E40AF]" />
-                Ongoing Project
+                Ongoing
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
-                Completed Project
+                Completed
               </span>
               {canUseMapping && (
                 <span className="inline-flex items-center gap-1.5">
@@ -216,15 +303,14 @@ export default function HomeMapPage() {
                 </span>
               )}
             </div>
-            <span className="text-[11px] text-slate-500">
-              Works offline (coordinate grid fallback if tiles unavailable)
-            </span>
+            <button type="button" onClick={showMaharashtra} className="text-[11px] font-semibold text-blue-700 hover:text-blue-900">
+              Fit Maharashtra
+            </button>
           </div>
-          <div ref={mapContainerRef} className="w-full h-[460px] lg:h-[540px] z-0" />
+          <div ref={mapContainerRef} className="home-gis-canvas" />
         </div>
 
-        {/* Scoped Project List */}
-        <div className="bg-white rounded-lg border border-slate-200 flex flex-col max-h-[580px]">
+        <div className="home-gis-list">
           <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
             <span className="text-sm font-semibold text-slate-900">
               Visible Sites ({filteredProjects.length})
@@ -232,7 +318,7 @@ export default function HomeMapPage() {
             <MapPin className="w-4 h-4 text-slate-400" />
           </div>
 
-          <div className="divide-y divide-slate-100 overflow-y-auto flex-1">
+          <div className="home-gis-list-body divide-y divide-slate-100">
             {filteredProjects.length === 0 ? (
               <div className="p-6 text-center text-sm text-slate-500">
                 No projects match the current filter.

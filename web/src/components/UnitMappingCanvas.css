@@ -65,7 +65,19 @@
 }
 
 .unit-mapping-map {
-  height: clamp(290px, 46vh, 476px);
+  width: 100%;
+  height: clamp(380px, 54vh, 560px);
+}
+
+.unit-mapping-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #f8fafc;
+}
+
+.unit-mapping-map :is(.region-boundary, .maharashtra-district, .maharashtra-boundary, .maharashtra-mask) {
+  pointer-events: none !important;
+  cursor: inherit !important;
 }
 
 .unit-mapping-map-frame[data-drawing='true'] .unit-mapping-map {

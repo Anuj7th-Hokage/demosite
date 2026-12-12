@@ -10,7 +10,8 @@
       "user_type": "REGIONAL",
       "region_id": 1,
       "designation": "Regional Site Engineer",
-      "email": "priya.kulkarni@msphc.demo"
+      "email": "priya.kulkarni@msphc.demo",
+      "active": true
     },
     {
       "user_id": "hq.pune",
@@ -20,7 +21,8 @@
       "user_type": "HQ",
       "region_id": 1,
       "designation": "HQ Project Officer (Pune Division)",
-      "email": "rahul.joshi@msphc.demo"
+      "email": "rahul.joshi@msphc.demo",
+      "active": true
     },
     {
       "user_id": "it.admin",
@@ -30,7 +32,8 @@
       "user_type": null,
       "region_id": null,
       "designation": "IT Systems Administrator",
-      "email": "neha.shah@msphc.demo"
+      "email": "neha.shah@msphc.demo",
+      "active": true
     },
     {
       "user_id": "super.admin",
@@ -40,7 +43,8 @@
       "user_type": null,
       "region_id": null,
       "designation": "Managing Director Office",
-      "email": "anil.mehta@msphc.demo"
+      "email": "anil.mehta@msphc.demo",
+      "active": true
     },
     {
       "user_id": "guest.user",
@@ -50,7 +54,8 @@
       "user_type": null,
       "region_id": null,
       "designation": "External Auditor / Observer",
-      "email": "guest@msphc.demo"
+      "email": "guest@msphc.demo",
+      "active": true
     },
     {
       "user_id": "admin.user",
@@ -60,7 +65,8 @@
       "user_type": null,
       "region_id": null,
       "designation": "Administrative Officer",
-      "email": "kavita.rao@msphc.demo"
+      "email": "kavita.rao@msphc.demo",
+      "active": true
     },
     {
       "user_id": "cs.user",
@@ -70,7 +76,8 @@
       "user_type": null,
       "region_id": null,
       "designation": "Chief Engineer Secretariat",
-      "email": "meera.iyer@msphc.demo"
+      "email": "meera.iyer@msphc.demo",
+      "active": true
     },
     {
       "user_id": "account.manager",
@@ -80,7 +87,8 @@
       "user_type": null,
       "region_id": null,
       "designation": "Senior Accounts Manager",
-      "email": "vikram.desai@msphc.demo"
+      "email": "vikram.desai@msphc.demo",
+      "active": true
     },
     {
       "user_id": "accounts.clerk",
@@ -90,7 +98,261 @@
       "user_type": null,
       "region_id": null,
       "designation": "Accounts & Billing Clerk",
-      "email": "pooja.nair@msphc.demo"
+      "email": "pooja.nair@msphc.demo",
+      "active": true
+    }
+  ],
+  "roles": [
+    {
+      "id": 1,
+      "code": "ROLE-USR",
+      "name": "Users",
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "ROLE-ITA",
+      "name": "IT Admin",
+      "active": true
+    },
+    {
+      "id": 3,
+      "code": "ROLE-SUP",
+      "name": "Super Admin",
+      "active": true
+    },
+    {
+      "id": 4,
+      "code": "ROLE-GST",
+      "name": "Guest",
+      "active": true
+    },
+    {
+      "id": 5,
+      "code": "ROLE-ADM",
+      "name": "Admin",
+      "active": true
+    },
+    {
+      "id": 6,
+      "code": "ROLE-CS",
+      "name": "CS",
+      "active": true
+    },
+    {
+      "id": 7,
+      "code": "ROLE-AM",
+      "name": "Account Manager",
+      "active": true
+    },
+    {
+      "id": 8,
+      "code": "ROLE-AC",
+      "name": "Accounts Clerk",
+      "active": true
+    }
+  ],
+  "departments": [
+    {
+      "id": 1,
+      "code": "DEP-ENG",
+      "name": "Engineering",
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "DEP-ACC",
+      "name": "Accounts",
+      "active": true
+    },
+    {
+      "id": 3,
+      "code": "DEP-ADM",
+      "name": "Administration",
+      "active": true
+    },
+    {
+      "id": 4,
+      "code": "DEP-IT",
+      "name": "Information Technology",
+      "active": true
+    }
+  ],
+  "designations": [
+    {
+      "id": 1,
+      "code": "DES-RSE",
+      "name": "Regional Site Engineer",
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "DES-HQO",
+      "name": "HQ Project Officer",
+      "active": true
+    },
+    {
+      "id": 3,
+      "code": "DES-EE",
+      "name": "Executive Engineer",
+      "active": true
+    },
+    {
+      "id": 4,
+      "code": "DES-ITA",
+      "name": "IT Systems Administrator",
+      "active": true
+    }
+  ],
+  "units": [
+    {
+      "id": 1,
+      "code": "UNIT-PN",
+      "name": "Pune City Unit",
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "UNIT-NG",
+      "name": "Nagpur City Unit",
+      "active": true
+    }
+  ],
+  "sub_units": [
+    {
+      "id": 1,
+      "code": "SUB-PN-E",
+      "name": "Pune East Sub Unit",
+      "unit_id": 1,
+      "active": true,
+      "commander_name": "Inspector S. Patil"
+    },
+    {
+      "id": 2,
+      "code": "SUB-PN-W",
+      "name": "Pune West Sub Unit",
+      "unit_id": 1,
+      "active": true,
+      "commander_name": "Inspector A. More"
+    },
+    {
+      "id": 3,
+      "code": "SUB-NG-C",
+      "name": "Nagpur Central Sub Unit",
+      "unit_id": 2,
+      "active": true,
+      "commander_name": "Inspector R. Deshmukh"
+    }
+  ],
+  "building_sub_types": [
+    {
+      "id": 1,
+      "code": "BST-QR",
+      "name": "Police Quarters",
+      "building_type_id": 2,
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "BST-PS",
+      "name": "Police Station",
+      "building_type_id": 3,
+      "active": true
+    }
+  ],
+  "priorities": [
+    {
+      "id": 1,
+      "code": "PRI-1",
+      "name": "Priority 1",
+      "rank": 1,
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "PRI-2",
+      "name": "Priority 2",
+      "rank": 2,
+      "active": true
+    },
+    {
+      "id": 3,
+      "code": "PRI-3",
+      "name": "Priority 3",
+      "rank": 3,
+      "active": true
+    }
+  ],
+  "bod_members": [
+    {
+      "id": 1,
+      "code": "BOD-01",
+      "name": "Board Chair",
+      "designation": "Chairperson",
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "BOD-02",
+      "name": "Member Secretary",
+      "designation": "Managing Director",
+      "active": true
+    }
+  ],
+  "tenders": [
+    {
+      "id": 1,
+      "code": "TND-OPN",
+      "name": "Open Tender",
+      "method": "Open competitive",
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "TND-LTD",
+      "name": "Limited Tender",
+      "method": "Limited",
+      "active": true
+    }
+  ],
+  "document_types": [
+    {
+      "id": 1,
+      "code": "DOC-EST",
+      "name": "Estimate",
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "DOC-DRW",
+      "name": "Drawing",
+      "active": true
+    },
+    {
+      "id": 3,
+      "code": "DOC-WO",
+      "name": "Work Order",
+      "active": true
+    }
+  ],
+  "expenditure_types": [
+    {
+      "id": 1,
+      "code": "EXP-CIV",
+      "name": "Civil Work",
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "EXP-ELE",
+      "name": "Electrical",
+      "active": true
+    },
+    {
+      "id": 3,
+      "code": "EXP-CNT",
+      "name": "Consultancy",
+      "active": true
     }
   ],
   "regions": [
@@ -172,6 +434,27 @@
       "code": "BT-PS-ADM",
       "name": "Police Station & Residential Complex",
       "description": "Standard MSPHC RCC framed police station and quarters layout",
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "BT-RES",
+      "name": "Residential",
+      "description": "Residential quarters",
+      "active": true
+    },
+    {
+      "id": 3,
+      "code": "BT-ADM",
+      "name": "Administrative",
+      "description": "Administrative buildings",
+      "active": true
+    },
+    {
+      "id": 4,
+      "code": "BT-OTH",
+      "name": "Other",
+      "description": "Other building works",
       "active": true
     }
   ],
@@ -317,10 +600,22 @@
       "center_lat": 18.6757,
       "center_lng": 73.8986,
       "coordinates": [
-        [18.6762, 73.8981],
-        [18.6762, 73.8991],
-        [18.6752, 73.8991],
-        [18.6752, 73.8981]
+        [
+          18.6762,
+          73.8981
+        ],
+        [
+          18.6762,
+          73.8991
+        ],
+        [
+          18.6752,
+          73.8991
+        ],
+        [
+          18.6752,
+          73.8981
+        ]
       ],
       "created_by_id": "regional.pune",
       "created_at": "2026-01-12T10:30:00Z"
