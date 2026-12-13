@@ -3,6 +3,7 @@ import { Plus, Pencil, Trash2, Search } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import Modal from '../components/Modal';
 import StatusBadge from '../components/StatusBadge';
+import { croreInputFromLakhs, croreToLakhs, formatLakhsAsCrore } from '../utils/money';
 
 const inputClass = 'w-full px-3 py-2 text-sm border border-slate-300 rounded-md bg-white';
 
@@ -181,7 +182,7 @@ const MASTERS = [
       { key: 'code', label: 'Code', required: true },
       { key: 'name', label: 'Name', required: true },
       { key: 'financial_year', label: 'Financial year' },
-      { key: 'allocated_lakhs', label: 'Allocated (₹ lakhs)', type: 'number' },
+      { key: 'allocated_lakhs', label: 'Allocated (₹ Cr)', type: 'number', money: 'lakhs' },
     ],
   },
 ];
@@ -260,6 +261,9 @@ export default function MasterManagementPage() {
   const openEdit = (item) => {
     const next = { ...item };
     if (master.key === 'users') next.password = '';
+    master.fields.forEach((field) => {
+      if (field.money === 'lakhs') next[field.key] = croreInputFromLakhs(item[field.key]);
+    });
     setEditing(item);
     setForm(next);
     setModalOpen(true);
@@ -282,7 +286,10 @@ export default function MasterManagementPage() {
     event.preventDefault();
     const payload = { ...form, active: form.active !== false };
     master.fields.forEach((field) => {
-      if (field.type === 'number') payload[field.key] = payload[field.key] === '' ? null : Number(payload[field.key]);
+      if (field.type === 'number') {
+        const number = payload[field.key] === '' ? null : Number(payload[field.key]);
+        payload[field.key] = field.money === 'lakhs' && number != null ? croreToLakhs(number) : number;
+      }
       if (field.type === 'select' && !field.optionValue && !field.options) {
         payload[field.key] = payload[field.key] === '' ? null : Number(payload[field.key]);
       }
@@ -388,7 +395,9 @@ export default function MasterManagementPage() {
                       <td key={field.key} className="px-4 py-3 text-slate-700">
                         {field.type === 'select'
                           ? lookup(field, item[field.key])
-                          : (item[field.key] === 0 || item[field.key] ? item[field.key] : '—')}
+                          : field.money === 'lakhs'
+                            ? formatLakhsAsCrore(item[field.key])
+                            : (item[field.key] === 0 || item[field.key] ? item[field.key] : '—')}
                       </td>
                     ))}
                     <td className="px-4 py-3">
@@ -452,7 +461,7 @@ export default function MasterManagementPage() {
                     id={`master-${field.key}`}
                     type={field.type === 'number' ? 'number' : field.type === 'password' ? 'password' : field.type === 'email' ? 'email' : 'text'}
                     required={field.required && !(field.secret && editing)}
-                    step={field.type === 'number' ? '0.01' : undefined}
+                    step={field.money === 'lakhs' ? '0.0001' : field.type === 'number' ? '0.01' : undefined}
                     value={form[field.key] ?? ''}
                     onChange={(event) => setForm({ ...form, [field.key]: event.target.value })}
                     placeholder={field.secret && editing ? 'Leave blank to keep the current password' : undefined}

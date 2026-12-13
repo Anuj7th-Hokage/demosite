@@ -10,6 +10,7 @@ import ProjectMapDetailsPanel from '../components/ProjectMapDetailsPanel';
 import { getRoleConfig } from '../config/rolePermissions';
 import { readMapUnitCoordinates } from '../utils/mapUnitGeometry';
 import { attachMaharashtraFrame, MAHARASHTRA_BOUNDS, MAHARASHTRA_CENTER } from '../utils/maharashtraMap';
+import { formatLakhsAsCrore } from '../utils/money';
 
 const BASEMAPS = {
   streets: {
@@ -324,7 +325,7 @@ export default function HomeMapPage() {
             <div><span style="color:#64748b;">Status</span> · <strong>${escapeHtml(p.status)}</strong> (${Number(p.progress_pct || 0)}%)</div>
             <div><span style="color:#64748b;">Budget</span> · ${escapeHtml(bh?.name || '—')}</div>
             <div><span style="color:#64748b;">Contractor</span> · ${escapeHtml(contractor || '—')}</div>
-            <div><span style="color:#64748b;">Sanctioned</span> · ₹${Number(p.sanctioned_cost_lakhs || 0).toFixed(2)} L · Exp ₹${Number(p.expenditure_lakhs || 0).toFixed(2)} L</div>
+            <div><span style="color:#64748b;">Sanctioned</span> · ${formatLakhsAsCrore(p.sanctioned_cost_lakhs)} · Exp ${formatLakhsAsCrore(p.expenditure_lakhs)}</div>
             ${
               latestVisit
                 ? `<div style="margin-top:4px;padding-top:6px;border-top:1px solid #e2e8f0;">

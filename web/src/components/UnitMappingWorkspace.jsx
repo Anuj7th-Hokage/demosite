@@ -6,6 +6,7 @@ import UnitMappingCanvas from './UnitMappingCanvas';
 import { readMapUnitCoordinates, SQ_METERS_PER_SQ_FOOT } from '../utils/mapUnitGeometry';
 import { calculateMapUnitPricing, getMapUnitLocationDefaults } from '../utils/mapUnitPricing';
 import { calculateMapUnitAreaDifference, measureMapUnitGeometry, normalizeMapUnitPoliceDeptName } from '../utils/mapUnits';
+import { formatRupeesAsCrore } from '../utils/money';
 
 const numberFormat = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
 const currencyFormat = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2, minimumFractionDigits: 0 });
@@ -55,11 +56,11 @@ function formatMeasure(value, unit) {
 
 function formatMoney(value) {
   const number = finiteValue(value);
-  return number === null ? '—' : currencyFormat.format(number);
+  return number === null ? '—' : formatRupeesAsCrore(number);
 }
 
 function formatRate(rate) {
-  return rate > 0 ? `${formatMoney(rate)} / sq ft` : '—';
+  return rate > 0 ? `${currencyFormat.format(rate)} / sq ft` : '—';
 }
 
 function estimateMappedValue(mappedSqft, rate) {

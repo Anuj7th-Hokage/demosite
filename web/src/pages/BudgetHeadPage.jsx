@@ -5,6 +5,13 @@ import { useData } from '../context/DataContext';
 import { getRoleConfig } from '../config/rolePermissions';
 import Modal from '../components/Modal';
 import StatusBadge from '../components/StatusBadge';
+import {
+  croreInputFromLakhs,
+  croreToLakhs,
+  formatCrore,
+  formatLakhsAsCrore,
+  lakhsToCrore,
+} from '../utils/money';
 
 const FINANCIAL_YEARS = Array.from({ length: 12 }, (_, i) => {
   const start = 2018 + i;
@@ -28,13 +35,6 @@ export function calculateFundAvailable({
       num(opening_fund_available) + num(budget_grant_received) - num(project_expenditure_during_year)
     ).toFixed(2)
   );
-}
-
-function inr(value) {
-  return `₹${num(value).toLocaleString('en-IN', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
 }
 
 const emptyForm = () => ({
@@ -168,11 +168,11 @@ export default function BudgetHeadPage() {
         code: item.code || '',
         name: item.name || '',
         financial_year: item.financial_year || '2025-26',
-        opening_fund_available: item.opening_fund_available ?? '',
-        budget_grant_demand: item.budget_grant_demand ?? '',
-        budget_grant_sanctioned: item.budget_grant_sanctioned ?? '',
-        budget_grant_received: item.budget_grant_received ?? '',
-        project_expenditure_during_year: liveExp,
+        opening_fund_available: croreInputFromLakhs(item.opening_fund_available),
+        budget_grant_demand: croreInputFromLakhs(item.budget_grant_demand),
+        budget_grant_sanctioned: croreInputFromLakhs(item.budget_grant_sanctioned),
+        budget_grant_received: croreInputFromLakhs(item.budget_grant_received),
+        project_expenditure_during_year: croreInputFromLakhs(liveExp),
         fund_available: '',
         fund_available_manual: false,
         active: item.active !== false,
@@ -199,12 +199,14 @@ export default function BudgetHeadPage() {
     if (!canCrud) return;
     if (!form.code.trim() || !form.name.trim()) return;
 
-    const expenditure = num(form.project_expenditure_during_year);
+    const expenditure = croreToLakhs(form.project_expenditure_during_year);
+    const opening = croreToLakhs(form.opening_fund_available);
+    const received = croreToLakhs(form.budget_grant_received);
     const fundAvailable = form.fund_available_manual
-      ? num(form.fund_available)
+      ? croreToLakhs(form.fund_available)
       : calculateFundAvailable({
-          opening_fund_available: form.opening_fund_available,
-          budget_grant_received: form.budget_grant_received,
+          opening_fund_available: opening,
+          budget_grant_received: received,
           project_expenditure_during_year: expenditure,
         });
 
@@ -212,10 +214,10 @@ export default function BudgetHeadPage() {
       code: form.code.trim(),
       name: form.name.trim(),
       financial_year: form.financial_year.trim() || '2025-26',
-      opening_fund_available: num(form.opening_fund_available),
-      budget_grant_demand: num(form.budget_grant_demand),
-      budget_grant_sanctioned: num(form.budget_grant_sanctioned),
-      budget_grant_received: num(form.budget_grant_received),
+      opening_fund_available: opening,
+      budget_grant_demand: croreToLakhs(form.budget_grant_demand),
+      budget_grant_sanctioned: croreToLakhs(form.budget_grant_sanctioned),
+      budget_grant_received: received,
       project_expenditure_during_year: expenditure,
       fund_available: fundAvailable,
       allocated_lakhs: fundAvailable,
@@ -238,12 +240,12 @@ export default function BudgetHeadPage() {
       'Financial Year',
       'Budget Head',
       'Code',
-      'Opening Fund Available',
-      'Budget Grant Demand',
-      'Budget Grant Sanctioned',
-      'Budget Grant Received',
-      'Project Expenditure During Year',
-      'Fund Available',
+      'Opening Fund Available (₹ Cr)',
+      'Budget Grant Demand (₹ Cr)',
+      'Budget Grant Sanctioned (₹ Cr)',
+      'Budget Grant Received (₹ Cr)',
+      'Project Expenditure During Year (₹ Cr)',
+      'Fund Available (₹ Cr)',
       'Status',
     ];
     const lines = filtered.map((bh, index) =>
@@ -252,12 +254,12 @@ export default function BudgetHeadPage() {
         bh.financial_year,
         `"${String(bh.name || '').replace(/"/g, '""')}"`,
         bh.code,
-        num(bh.opening_fund_available).toFixed(2),
-        num(bh.budget_grant_demand).toFixed(2),
-        num(bh.budget_grant_sanctioned).toFixed(2),
-        num(bh.budget_grant_received).toFixed(2),
-        num(bh.project_expenditure_during_year).toFixed(2),
-        num(bh.fund_available).toFixed(2),
+        lakhsToCrore(bh.opening_fund_available).toFixed(2),
+        lakhsToCrore(bh.budget_grant_demand).toFixed(2),
+        lakhsToCrore(bh.budget_grant_sanctioned).toFixed(2),
+        lakhsToCrore(bh.budget_grant_received).toFixed(2),
+        lakhsToCrore(bh.project_expenditure_during_year).toFixed(2),
+        lakhsToCrore(bh.fund_available).toFixed(2),
         bh.active !== false ? 'Active' : 'Inactive',
       ].join(',')
     );
@@ -316,8 +318,7 @@ export default function BudgetHeadPage() {
             <div className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
               {label}
             </div>
-            <div className="mt-1 text-base font-semibold tabular-nums text-slate-900">{inr(value)}</div>
-            <div className="text-[11px] text-slate-500">Lakhs</div>
+            <div className="mt-1 text-base font-semibold tabular-nums text-slate-900">{formatLakhsAsCrore(value)}</div>
           </div>
         ))}
       </div>
@@ -370,22 +371,22 @@ export default function BudgetHeadPage() {
                       <div className="font-mono text-xs text-slate-500">{bh.code}</div>
                     </td>
                     <td className="px-3 py-3 text-right tabular-nums text-slate-700 whitespace-nowrap">
-                      {inr(bh.opening_fund_available)}
+                      {formatLakhsAsCrore(bh.opening_fund_available)}
                     </td>
                     <td className="px-3 py-3 text-right tabular-nums text-slate-700 whitespace-nowrap">
-                      {inr(bh.budget_grant_demand)}
+                      {formatLakhsAsCrore(bh.budget_grant_demand)}
                     </td>
                     <td className="px-3 py-3 text-right tabular-nums text-slate-700 whitespace-nowrap">
-                      {inr(bh.budget_grant_sanctioned)}
+                      {formatLakhsAsCrore(bh.budget_grant_sanctioned)}
                     </td>
                     <td className="px-3 py-3 text-right tabular-nums text-slate-700 whitespace-nowrap">
-                      {inr(bh.budget_grant_received)}
+                      {formatLakhsAsCrore(bh.budget_grant_received)}
                     </td>
                     <td className="px-3 py-3 text-right tabular-nums text-rose-700 whitespace-nowrap">
-                      {inr(bh.project_expenditure_during_year)}
+                      {formatLakhsAsCrore(bh.project_expenditure_during_year)}
                     </td>
                     <td className="px-3 py-3 text-right tabular-nums font-semibold text-slate-900 whitespace-nowrap">
-                      {inr(bh.fund_available)}
+                      {formatLakhsAsCrore(bh.fund_available)}
                     </td>
                     <td className="px-3 py-3">
                       <StatusBadge
@@ -446,12 +447,12 @@ export default function BudgetHeadPage() {
                 ['Financial Year', viewing.financial_year],
                 ['Budget Head', viewing.name],
                 ['Budget Head Code', viewing.code],
-                ['Opening Fund Available', inr(viewing.opening_fund_available)],
-                ['Budget Grant Demand', inr(viewing.budget_grant_demand)],
-                ['Budget Grant Sanctioned', inr(viewing.budget_grant_sanctioned)],
-                ['Budget Grant Received', inr(viewing.budget_grant_received)],
-                ['Project Expenditure During Year', inr(viewing.project_expenditure_during_year)],
-                ['Fund Available', inr(viewing.fund_available)],
+                ['Opening Fund Available', formatLakhsAsCrore(viewing.opening_fund_available)],
+                ['Budget Grant Demand', formatLakhsAsCrore(viewing.budget_grant_demand)],
+                ['Budget Grant Sanctioned', formatLakhsAsCrore(viewing.budget_grant_sanctioned)],
+                ['Budget Grant Received', formatLakhsAsCrore(viewing.budget_grant_received)],
+                ['Project Expenditure During Year', formatLakhsAsCrore(viewing.project_expenditure_during_year)],
+                ['Fund Available', formatLakhsAsCrore(viewing.fund_available)],
                 ['Status', viewing.active !== false ? 'Active' : 'Inactive'],
               ].map(([label, value]) => (
                 <div key={label}>
@@ -463,10 +464,10 @@ export default function BudgetHeadPage() {
               ))}
             </div>
             <div className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
-              Fund Available = Opening ({inr(viewing.opening_fund_available)}) + Grant Received (
-              {inr(viewing.budget_grant_received)}) − Expenditure (
-              {inr(viewing.project_expenditure_during_year)}) ={' '}
-              <span className="font-semibold text-slate-900">{inr(viewing.fund_available)}</span>
+              Fund Available = Opening ({formatLakhsAsCrore(viewing.opening_fund_available)}) + Grant Received (
+              {formatLakhsAsCrore(viewing.budget_grant_received)}) − Expenditure (
+              {formatLakhsAsCrore(viewing.project_expenditure_during_year)}) ={' '}
+              <span className="font-semibold text-slate-900">{formatLakhsAsCrore(viewing.fund_available)}</span>
             </div>
             <div className="flex justify-end pt-2 border-t border-slate-200">
               <button
@@ -543,11 +544,11 @@ export default function BudgetHeadPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Opening Fund Available (₹ Lakhs)
+                  Opening Fund Available (₹ Cr)
                 </label>
                 <input
                   type="number"
-                  step="0.01"
+                  step="0.0001"
                   min="0"
                   value={form.opening_fund_available}
                   onChange={(e) => setField('opening_fund_available', e.target.value)}
@@ -557,11 +558,11 @@ export default function BudgetHeadPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Budget Grant Demand (₹ Lakhs)
+                  Budget Grant Demand (₹ Cr)
                 </label>
                 <input
                   type="number"
-                  step="0.01"
+                  step="0.0001"
                   min="0"
                   value={form.budget_grant_demand}
                   onChange={(e) => setField('budget_grant_demand', e.target.value)}
@@ -571,11 +572,11 @@ export default function BudgetHeadPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Budget Grant Sanctioned (₹ Lakhs)
+                  Budget Grant Sanctioned (₹ Cr)
                 </label>
                 <input
                   type="number"
-                  step="0.01"
+                  step="0.0001"
                   min="0"
                   value={form.budget_grant_sanctioned}
                   onChange={(e) => setField('budget_grant_sanctioned', e.target.value)}
@@ -585,11 +586,11 @@ export default function BudgetHeadPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Budget Grant Received (₹ Lakhs)
+                  Budget Grant Received (₹ Cr)
                 </label>
                 <input
                   type="number"
-                  step="0.01"
+                  step="0.0001"
                   min="0"
                   value={form.budget_grant_received}
                   onChange={(e) => setField('budget_grant_received', e.target.value)}
@@ -599,11 +600,11 @@ export default function BudgetHeadPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Project Expenditure During Year (₹ Lakhs)
+                  Project Expenditure During Year (₹ Cr)
                 </label>
                 <input
                   type="number"
-                  step="0.01"
+                  step="0.0001"
                   min="0"
                   value={form.project_expenditure_during_year}
                   onChange={(e) => setField('project_expenditure_during_year', e.target.value)}
@@ -616,11 +617,11 @@ export default function BudgetHeadPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Fund Available (₹ Lakhs)
+                  Fund Available (₹ Cr)
                 </label>
                 <input
                   type="number"
-                  step="0.01"
+                  step="0.0001"
                   min="0"
                   value={form.fund_available}
                   onChange={(e) => setField('fund_available', e.target.value)}
@@ -635,10 +636,10 @@ export default function BudgetHeadPage() {
             </div>
 
             <div className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
-              Preview: {inr(form.opening_fund_available)} + {inr(form.budget_grant_received)} −{' '}
-              {inr(form.project_expenditure_during_year)} ={' '}
+              Preview: {formatCrore(form.opening_fund_available)} + {formatCrore(form.budget_grant_received)} −{' '}
+              {formatCrore(form.project_expenditure_during_year)} ={' '}
               <span className="font-semibold text-slate-900">
-                {inr(
+                {formatCrore(
                   form.fund_available_manual
                     ? form.fund_available
                     : calculateFundAvailable(form)

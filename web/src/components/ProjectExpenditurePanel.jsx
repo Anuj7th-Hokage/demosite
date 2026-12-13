@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Plus, Pencil, Trash2, Search } from 'lucide-react';
 import Modal from './Modal';
 import { useData } from '../context/DataContext';
+import { croreInputFromLakhs, croreToLakhs, formatCrore, formatLakhsAsCrore } from '../utils/money';
 
 const FINANCIAL_YEAR_OPTIONS = Array.from({ length: 17 }, (_, i) => {
   const start = 2015 + i;
@@ -28,15 +29,17 @@ export function calculateTotalPaidAmount({
   const added = n(withheld_release);
   const cuts =
     n(withheld_deduct) + n(penalty) + n(sd_amount) + n(statutory_tax);
-  return Math.max(0, Number((gross + added - cuts).toFixed(2)));
+  return Math.max(0, Number((gross + added - cuts).toFixed(4)));
 }
 
 function money(value) {
   if (value === '' || value == null || !Number.isFinite(Number(value))) return '—';
-  return Number(value).toLocaleString('en-IN', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
+  return formatLakhsAsCrore(value);
+}
+
+function asCroreInput(value) {
+  if (value === '' || value == null) return '';
+  return croreInputFromLakhs(value);
 }
 
 function formatDate(value) {
@@ -236,7 +239,7 @@ export default function ProjectExpenditurePanel({
       if (key === 'sanctioned_bill_amount_excluding_gst' && value !== '') {
         const excl = n(value);
         patch.sanctioned_bill_amount_including_gst = String(
-          Number((excl * (1 + GST_RATE)).toFixed(2))
+          Number((excl * (1 + GST_RATE)).toFixed(4))
         );
         patch.total_paid_manual = false;
       }
@@ -244,7 +247,7 @@ export default function ProjectExpenditurePanel({
       if (key === 'sanctioned_bill_amount_including_gst' && value !== '') {
         const incl = n(value);
         patch.sanctioned_bill_amount_excluding_gst = String(
-          Number((incl / (1 + GST_RATE)).toFixed(2))
+          Number((incl / (1 + GST_RATE)).toFixed(4))
         );
         patch.total_paid_manual = false;
       }
@@ -311,14 +314,14 @@ export default function ProjectExpenditurePanel({
       bill_no: record.bill_no || '',
       party_bill_date: record.party_bill_date || '',
       phc_bill_date: record.phc_bill_date || record.date || '',
-      sanctioned_bill_amount_including_gst: incl === '' || incl == null ? '' : String(incl),
-      sanctioned_bill_amount_excluding_gst: excl === '' || excl == null ? '' : String(excl),
-      withheld_release: record.withheld_release != null ? String(record.withheld_release) : '',
-      withheld_deduct: record.withheld_deduct != null ? String(record.withheld_deduct) : '',
-      penalty: record.penalty != null ? String(record.penalty) : '',
-      sd_amount: record.sd_amount != null ? String(record.sd_amount) : '',
-      statutory_tax: record.statutory_tax != null ? String(record.statutory_tax) : '',
-      total_paid_amount: String(record.total_paid_amount ?? record.amount_lakhs ?? ''),
+      sanctioned_bill_amount_including_gst: asCroreInput(incl),
+      sanctioned_bill_amount_excluding_gst: asCroreInput(excl),
+      withheld_release: asCroreInput(record.withheld_release),
+      withheld_deduct: asCroreInput(record.withheld_deduct),
+      penalty: asCroreInput(record.penalty),
+      sd_amount: asCroreInput(record.sd_amount),
+      statutory_tax: asCroreInput(record.statutory_tax),
+      total_paid_amount: asCroreInput(record.total_paid_amount ?? record.amount_lakhs),
       total_paid_manual: true,
       remarks: record.remarks || '',
       expenditure_details: record.expenditure_details || record.description || '',
@@ -346,11 +349,12 @@ export default function ProjectExpenditurePanel({
     const bh = getBudgetHead(form.budget_head_id);
     const type = expenditureTypes.find((t) => Number(t.id) === Number(form.expenditure_type_id));
     const simplified = form.before_march_2026 && !editing;
-    const totalPaid = simplified
+    const totalPaidCrore = simplified
       ? n(form.total_paid_amount)
       : form.total_paid_manual
         ? n(form.total_paid_amount)
         : calculateTotalPaidAmount(form);
+    const totalPaid = croreToLakhs(totalPaidCrore);
 
     const share = budgetHeadShares.find(
       (s) => Number(s.budget_head_id) === Number(form.budget_head_id)
@@ -386,13 +390,13 @@ export default function ProjectExpenditurePanel({
       party_bill_date: form.party_bill_date || '',
       phc_bill_date: form.phc_bill_date || '',
       date: form.phc_bill_date || form.party_bill_date || new Date().toISOString().slice(0, 10),
-      sanctioned_bill_amount_including_gst: n(form.sanctioned_bill_amount_including_gst),
-      sanctioned_bill_amount_excluding_gst: n(form.sanctioned_bill_amount_excluding_gst),
-      withheld_release: n(form.withheld_release),
-      withheld_deduct: n(form.withheld_deduct),
-      penalty: n(form.penalty),
-      sd_amount: n(form.sd_amount),
-      statutory_tax: n(form.statutory_tax),
+      sanctioned_bill_amount_including_gst: croreToLakhs(form.sanctioned_bill_amount_including_gst),
+      sanctioned_bill_amount_excluding_gst: croreToLakhs(form.sanctioned_bill_amount_excluding_gst),
+      withheld_release: croreToLakhs(form.withheld_release),
+      withheld_deduct: croreToLakhs(form.withheld_deduct),
+      penalty: croreToLakhs(form.penalty),
+      sd_amount: croreToLakhs(form.sd_amount),
+      statutory_tax: croreToLakhs(form.statutory_tax),
       total_paid_amount: totalPaid,
       amount_lakhs: totalPaid,
       remarks: form.remarks || '',
@@ -478,7 +482,7 @@ export default function ProjectExpenditurePanel({
               <th className="px-3 py-2.5 text-right">Penalty</th>
               <th className="px-3 py-2.5 text-right">SD</th>
               <th className="px-3 py-2.5 text-right">Statutory Tax</th>
-              <th className="px-3 py-2.5 text-right">Total Paid</th>
+              <th className="px-3 py-2.5 text-right">Total Paid (₹ Cr)</th>
               {(canEdit || canDelete) && <th className="px-3 py-2.5 text-right">Actions</th>}
             </tr>
           </thead>
@@ -644,10 +648,10 @@ export default function ProjectExpenditurePanel({
               </div>
               {simplified && (
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Total Paid Amount *</label>
+                  <label className="block text-xs font-medium text-slate-700 mb-1">Total Paid Amount (₹ Cr) *</label>
                   <input
                     type="number"
-                    step="0.01"
+                    step="0.0001"
                     min="0"
                     required
                     value={form.total_paid_amount}
@@ -806,16 +810,16 @@ export default function ProjectExpenditurePanel({
 
                 <div className="rounded-md border border-slate-200 p-3 space-y-3">
                   <h4 className="text-xs font-semibold text-slate-800">
-                    Amounts — add release, then apply cuts
+                    Amounts in ₹ Cr — add release, then apply cuts
                   </h4>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                       <label className="block text-xs font-medium text-slate-700 mb-1">
-                        Sanctioned Bill Amount (including GST)
+                        Sanctioned Bill Amount including GST (₹ Cr)
                       </label>
                       <input
                         type="number"
-                        step="0.01"
+                        step="0.0001"
                         min="0"
                         value={form.sanctioned_bill_amount_including_gst}
                         onChange={(e) => setField('sanctioned_bill_amount_including_gst', e.target.value)}
@@ -825,11 +829,11 @@ export default function ProjectExpenditurePanel({
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-slate-700 mb-1">
-                        Sanctioned Bill Amount (excluding GST)
+                        Sanctioned Bill Amount excluding GST (₹ Cr)
                       </label>
                       <input
                         type="number"
-                        step="0.01"
+                        step="0.0001"
                         min="0"
                         value={form.sanctioned_bill_amount_excluding_gst}
                         onChange={(e) => setField('sanctioned_bill_amount_excluding_gst', e.target.value)}
@@ -844,7 +848,7 @@ export default function ProjectExpenditurePanel({
                       </label>
                       <input
                         type="number"
-                        step="0.01"
+                        step="0.0001"
                         min="0"
                         value={form.withheld_release}
                         onChange={(e) => setField('withheld_release', e.target.value)}
@@ -858,7 +862,7 @@ export default function ProjectExpenditurePanel({
                       </label>
                       <input
                         type="number"
-                        step="0.01"
+                        step="0.0001"
                         min="0"
                         value={form.withheld_deduct}
                         onChange={(e) => setField('withheld_deduct', e.target.value)}
@@ -872,7 +876,7 @@ export default function ProjectExpenditurePanel({
                       </label>
                       <input
                         type="number"
-                        step="0.01"
+                        step="0.0001"
                         min="0"
                         value={form.penalty}
                         onChange={(e) => setField('penalty', e.target.value)}
@@ -886,7 +890,7 @@ export default function ProjectExpenditurePanel({
                       </label>
                       <input
                         type="number"
-                        step="0.01"
+                        step="0.0001"
                         min="0"
                         value={form.sd_amount}
                         onChange={(e) => setField('sd_amount', e.target.value)}
@@ -900,7 +904,7 @@ export default function ProjectExpenditurePanel({
                       </label>
                       <input
                         type="number"
-                        step="0.01"
+                        step="0.0001"
                         min="0"
                         value={form.statutory_tax}
                         onChange={(e) => setField('statutory_tax', e.target.value)}
@@ -910,11 +914,11 @@ export default function ProjectExpenditurePanel({
                     </div>
                     <div className="md:col-span-2">
                       <label className="block text-xs font-medium text-slate-700 mb-1">
-                        Total Paid Amount (auto-calculated)
+                        Total Paid Amount (₹ Cr, auto-calculated)
                       </label>
                       <input
                         type="number"
-                        step="0.01"
+                        step="0.0001"
                         min="0"
                         required
                         value={form.total_paid_amount}
@@ -923,7 +927,7 @@ export default function ProjectExpenditurePanel({
                         placeholder="0.00"
                       />
                       <p className="text-[11px] text-slate-500 mt-1">
-                        Calculated: {money(computedTotalPaid)}
+                        Calculated: {formatCrore(computedTotalPaid)}
                         {form.total_paid_manual ? ' · manually overridden' : ''}
                       </p>
                     </div>
@@ -975,7 +979,7 @@ export default function ProjectExpenditurePanel({
                         <input
                           type="text"
                           readOnly
-                          value={distributed > 0 ? distributed.toFixed(2) : '0.00'}
+                          value={formatCrore(distributed)}
                           className="w-36 px-3 py-1.5 text-sm border border-slate-300 rounded-md bg-slate-50 tabular-nums"
                         />
                       )}

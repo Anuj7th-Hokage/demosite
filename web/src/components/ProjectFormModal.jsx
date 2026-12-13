@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Modal from './Modal';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
+import { croreInputFromLakhs, croreInputFromRupees, croreToLakhs, croreToRupees } from '../utils/money';
 
 const fieldClass = 'w-full px-3 py-2 text-sm border border-slate-300 rounded-md bg-white focus:border-blue-600 focus:outline-none disabled:bg-slate-100 disabled:text-slate-500';
 
@@ -120,7 +121,9 @@ export default function ProjectFormModal({
       fsi: initialProject?.fsi ?? '',
       carpet_area_sqm: initialProject?.carpet_area_sqm ?? '',
       admin_approved: yesNo(initialProject?.admin_approved),
-      aa_cost_rs: initialProject?.aa_cost_rs ?? (initialProject?.sanctioned_cost_lakhs ? Math.round(Number(initialProject.sanctioned_cost_lakhs) * 100000) : ''),
+      aa_cost_rs: initialProject?.aa_cost_rs
+        ? croreInputFromRupees(initialProject.aa_cost_rs)
+        : (initialProject?.sanctioned_cost_lakhs ? croreInputFromLakhs(initialProject.sanctioned_cost_lakhs) : ''),
       aa_date: initialProject?.aa_date || '',
       approved_by: initialProject?.approved_by || '',
       bod_id: initialProject?.bod_id ? Number(initialProject.bod_id) : '',
@@ -133,8 +136,8 @@ export default function ProjectFormModal({
       tender_id: initialProject?.tender_id ? Number(initialProject.tender_id) : '',
       tender_notice: initialProject?.tender_notice || '',
       tender_reference: initialProject?.tender_reference || '',
-      tender_cost_rs: initialProject?.tender_cost_rs ?? '',
-      accepted_tender_cost_rs: initialProject?.accepted_tender_cost_rs ?? '',
+      tender_cost_rs: initialProject?.tender_cost_rs ? croreInputFromRupees(initialProject.tender_cost_rs) : '',
+      accepted_tender_cost_rs: initialProject?.accepted_tender_cost_rs ? croreInputFromRupees(initialProject.accepted_tender_cost_rs) : '',
       tender_published_date: initialProject?.tender_published_date || '',
       tender_accepted: yesNo(initialProject?.tender_accepted),
       tender_approved_by: initialProject?.tender_approved_by || '',
@@ -208,9 +211,8 @@ export default function ProjectFormModal({
       setError('Latitude must be between -90 and 90, and longitude between -180 and 180.');
       return;
     }
-    const aaCost = Number(form.aa_cost_rs);
-    const sanctioned = Number.isFinite(aaCost) && form.aa_cost_rs !== ''
-      ? aaCost / 100000
+    const sanctioned = form.aa_cost_rs !== '' && Number.isFinite(Number(form.aa_cost_rs))
+      ? croreToLakhs(form.aa_cost_rs)
       : Number(initialProject?.sanctioned_cost_lakhs || 0);
     const completed = form.phase === 'completed';
 
@@ -248,6 +250,9 @@ export default function ProjectFormModal({
       assigned_user_id: form.regional_user_id || null,
       status: completed ? 'COMPLETED' : 'ONGOING',
       progress_pct: completed ? 100 : Number(initialProject?.progress_pct || 0),
+      aa_cost_rs: form.aa_cost_rs === '' ? '' : croreToRupees(form.aa_cost_rs),
+      tender_cost_rs: form.tender_cost_rs === '' ? '' : croreToRupees(form.tender_cost_rs),
+      accepted_tender_cost_rs: form.accepted_tender_cost_rs === '' ? '' : croreToRupees(form.accepted_tender_cost_rs),
       sanctioned_cost_lakhs: sanctioned,
       expenditure_lakhs: Number(initialProject?.expenditure_lakhs || 0),
       start_date: form.work_order_date || initialProject?.start_date || '',
@@ -463,8 +468,8 @@ export default function ProjectFormModal({
           <YesNoField label="Administrative Approval?" value={form.admin_approved} onChange={(value) => set({ admin_approved: value })} />
           {isYes(form.admin_approved) && (
             <>
-              <Field label="A.A. Cost (in RS)">
-                <input className={fieldClass} type="number" min="0" step="0.01" value={form.aa_cost_rs} onChange={(event) => set({ aa_cost_rs: event.target.value })} />
+              <Field label="A.A. Cost (₹ Cr)">
+                <input className={fieldClass} type="number" min="0" step="0.0001" value={form.aa_cost_rs} onChange={(event) => set({ aa_cost_rs: event.target.value })} />
               </Field>
               <Field label="A.A. Date">
                 <input className={fieldClass} type="date" value={form.aa_date} onChange={(event) => set({ aa_date: event.target.value })} />
@@ -510,11 +515,11 @@ export default function ProjectFormModal({
               <Field label="Tender ID">
                 <input className={fieldClass} value={form.tender_reference} onChange={(event) => set({ tender_reference: event.target.value })} />
               </Field>
-              <Field label="Tender Cost (Rs.)">
-                <input className={fieldClass} type="number" min="0" step="0.01" value={form.tender_cost_rs} onChange={(event) => set({ tender_cost_rs: event.target.value })} />
+              <Field label="Tender Cost (₹ Cr)">
+                <input className={fieldClass} type="number" min="0" step="0.0001" value={form.tender_cost_rs} onChange={(event) => set({ tender_cost_rs: event.target.value })} />
               </Field>
-              <Field label="Accepted Tender Cost (Rs.)">
-                <input className={fieldClass} type="number" min="0" step="0.01" value={form.accepted_tender_cost_rs} onChange={(event) => set({ accepted_tender_cost_rs: event.target.value })} />
+              <Field label="Accepted Tender Cost (₹ Cr)">
+                <input className={fieldClass} type="number" min="0" step="0.0001" value={form.accepted_tender_cost_rs} onChange={(event) => set({ accepted_tender_cost_rs: event.target.value })} />
               </Field>
               <Field label="Tender Published Date">
                 <input className={fieldClass} type="date" value={form.tender_published_date} onChange={(event) => set({ tender_published_date: event.target.value })} />

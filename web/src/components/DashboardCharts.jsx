@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { lakhsToCrore } from '../utils/money';
 
 const progressTicks = [0, 25, 50, 75, 100];
 const chartPageSize = 4;
@@ -36,7 +37,7 @@ function ChartColumn({ point, maximum, isBudget }) {
           {point.values.map(({ tone, amount, label }) => (
             <span key={tone} data-tone={tone}>
               <span className="sr-only">{label} </span>
-              ₹{valueFormat.format(amount)}
+              ₹{valueFormat.format(amount)} Cr
             </span>
           ))}
         </span>
@@ -118,8 +119,13 @@ function ColumnChart({ points, ticks, isBudget }) {
 export function ProjectPerformance({ projects, regions }) {
   const [metric, setMetric] = useState('progress');
   const isBudget = metric === 'budget';
+  const budgetRegions = regions.map((region) => ({
+    ...region,
+    sanctioned: lakhsToCrore(region.sanctioned),
+    expenditure: lakhsToCrore(region.expenditure),
+  }));
   const points = isBudget
-    ? regions.map((region) => ({
+    ? budgetRegions.map((region) => ({
       id: region.id,
       name: region.name,
       values: [
@@ -139,7 +145,7 @@ export function ProjectPerformance({ projects, regions }) {
       <div className="dashboard-panel-heading">
         <div>
           <h2 id="dashboard-performance-title">Project performance</h2>
-          <p>{isBudget ? 'Budget and expenditure by region (₹ lakhs)' : 'Physical completion by project'}</p>
+          <p>{isBudget ? 'Budget and expenditure by region (₹ Cr)' : 'Physical completion by project'}</p>
         </div>
         <div className="dashboard-chart-switch" role="group" aria-label="Chart metric">
           <button type="button" aria-pressed={!isBudget} onClick={() => setMetric('progress')}>Progress</button>
@@ -149,7 +155,7 @@ export function ProjectPerformance({ projects, regions }) {
       <ColumnChart
         key={metric}
         points={points}
-        ticks={isBudget ? getBudgetTicks(regions) : progressTicks}
+        ticks={isBudget ? getBudgetTicks(budgetRegions) : progressTicks}
         isBudget={isBudget}
       />
     </section>

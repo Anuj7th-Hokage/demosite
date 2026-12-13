@@ -5,9 +5,10 @@ import { ProjectPerformance, ProjectStatus } from '../components/DashboardCharts
 import DashboardWorkflow from '../components/DashboardWorkflow';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
+import { formatLakhsAsCrore } from '../utils/money';
 import './DashboardPage.css';
 
-const amountFormat = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
+const countFormat = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 
 function numberValue(value) {
   const number = Number(value);
@@ -68,7 +69,7 @@ function MetricCard({ label, value, unit, caption, icon: Icon, tone }) {
         <h2>{label}</h2>
       </div>
       <div className="dashboard-metric-value">
-        {value}{unit && <abbr className="dashboard-metric-unit" title="lakhs"> {unit}</abbr>}
+        {value}{unit && <abbr className="dashboard-metric-unit" title="crore"> {unit}</abbr>}
       </div>
       <p>{caption}</p>
     </article>
@@ -105,7 +106,7 @@ export default function DashboardPage() {
       <section className="dashboard-metrics" aria-label="Key performance indicators">
         <MetricCard
           label="Total projects"
-          value={amountFormat.format(projects.length)}
+          value={countFormat.format(projects.length)}
           caption={`${portfolio.ongoing} ongoing · ${portfolio.completed} completed`}
           icon={FolderKanban}
           tone="teal"
@@ -119,16 +120,16 @@ export default function DashboardPage() {
         />
         <MetricCard
           label="Sanctioned budget"
-          value={`₹${amountFormat.format(portfolio.totalSanctioned)}`}
-          unit="L"
+          value={formatLakhsAsCrore(portfolio.totalSanctioned).replace(/ Cr$/, '')}
+          unit="Cr"
           caption={`Across ${portfolio.regions.length} ${portfolio.regions.length === 1 ? 'region' : 'regions'}`}
           icon={Wallet}
           tone="amber"
         />
         <MetricCard
           label="Total expenditure"
-          value={`₹${amountFormat.format(portfolio.totalExpenditure)}`}
-          unit="L"
+          value={formatLakhsAsCrore(portfolio.totalExpenditure).replace(/ Cr$/, '')}
+          unit="Cr"
           caption={portfolio.utilization === null ? 'No sanctioned budget' : `${portfolio.utilization}% of sanctioned budget`}
           icon={Banknote}
           tone="violet"

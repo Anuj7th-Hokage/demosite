@@ -3,6 +3,7 @@ import { Download } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import StatusBadge from '../components/StatusBadge';
+import { formatLakhsAsCrore, lakhsToCrore } from '../utils/money';
 
 export default function ReportsPage() {
   const { userRole, currentUser } = useAuth();
@@ -36,8 +37,8 @@ export default function ReportsPage() {
         'District',
         'Status',
         'Progress %',
-        'Sanctioned (Lakhs)',
-        'Expenditure (Lakhs)',
+        'Sanctioned (₹ Cr)',
+        'Expenditure (₹ Cr)',
         'Contractor',
         'PMC',
       ];
@@ -48,13 +49,13 @@ export default function ReportsPage() {
         getDistrictName(p.district_id),
         p.status,
         p.progress_pct,
-        p.sanctioned_cost_lakhs,
-        p.expenditure_lakhs,
+        lakhsToCrore(p.sanctioned_cost_lakhs).toFixed(2),
+        lakhsToCrore(p.expenditure_lakhs).toFixed(2),
         getContractorName(p.contractor_id),
         getPmcName(p.pmc_id),
       ]);
     } else if (activeReport === 'financial') {
-      headers = ['Bill No', 'Project', 'Budget Head', 'Date', 'Amount (Lakhs)', 'Status'];
+      headers = ['Bill No', 'Project', 'Budget Head', 'Date', 'Amount (₹ Cr)', 'Status'];
       rows = visibleBills.map((b) => {
         const p = projectMap[Number(b.project_id)];
         const bh = p ? getBudgetHead(p.budget_head_id) : null;
@@ -63,7 +64,7 @@ export default function ReportsPage() {
           p ? `${p.code} ${p.title}` : b.project_id,
           bh ? `${bh.code} ${bh.name}` : '',
           b.bill_date,
-          b.amount_lakhs,
+          lakhsToCrore(b.amount_lakhs).toFixed(2),
           b.status,
         ];
       });
@@ -150,8 +151,8 @@ export default function ReportsPage() {
                   <th className="px-4 py-3">Contractor</th>
                   <th className="px-4 py-3">Status</th>
                   <th className="px-4 py-3 text-right">Progress</th>
-                  <th className="px-4 py-3 text-right">Sanctioned (₹L)</th>
-                  <th className="px-4 py-3 text-right">Expenditure (₹L)</th>
+                  <th className="px-4 py-3 text-right">Sanctioned (₹ Cr)</th>
+                  <th className="px-4 py-3 text-right">Expenditure (₹ Cr)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 text-sm">
@@ -172,10 +173,10 @@ export default function ReportsPage() {
                       {p.progress_pct}%
                     </td>
                     <td className="px-4 py-3 text-right tabular-nums">
-                      {Number(p.sanctioned_cost_lakhs || 0).toFixed(2)}
+                      {formatLakhsAsCrore(p.sanctioned_cost_lakhs)}
                     </td>
                     <td className="px-4 py-3 text-right tabular-nums">
-                      {Number(p.expenditure_lakhs || 0).toFixed(2)}
+                      {formatLakhsAsCrore(p.expenditure_lakhs)}
                     </td>
                   </tr>
                 ))}
@@ -191,7 +192,7 @@ export default function ReportsPage() {
                   <th className="px-4 py-3">Project</th>
                   <th className="px-4 py-3">Budget Head</th>
                   <th className="px-4 py-3">Date</th>
-                  <th className="px-4 py-3 text-right">Amount (₹L)</th>
+                  <th className="px-4 py-3 text-right">Amount (₹ Cr)</th>
                   <th className="px-4 py-3">Status</th>
                   <th className="px-4 py-3">Remarks</th>
                 </tr>
@@ -222,7 +223,7 @@ export default function ReportsPage() {
                           {b.bill_date}
                         </td>
                         <td className="px-4 py-3 text-right tabular-nums font-medium">
-                          {Number(b.amount_lakhs || 0).toFixed(2)}
+                          {formatLakhsAsCrore(b.amount_lakhs)}
                         </td>
                         <td className="px-4 py-3">
                           <StatusBadge value={b.status} />

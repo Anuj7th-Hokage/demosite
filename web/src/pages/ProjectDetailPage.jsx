@@ -21,6 +21,7 @@ import {
 } from '../config/rolePermissions';
 import { getProjectImageSrc, IMAGE_CATEGORIES } from '../utils/projectImages';
 import { formatFileSize, isImageFile, readFileAsDataUrl } from '../utils/fileUpload';
+import { croreInputFromLakhs, croreToLakhs, formatLakhsAsCrore } from '../utils/money';
 import StatusBadge from '../components/StatusBadge';
 import Modal from '../components/Modal';
 import ProjectFormModal from '../components/ProjectFormModal';
@@ -290,7 +291,11 @@ export default function ProjectDetailPage() {
   const openEditItem = (record) => {
     setEditingItem(record);
     setUploadError('');
-    setItemForm({ ...record });
+    const next = { ...record };
+    if (activeTab === 'bills') {
+      next.amount_lakhs = croreInputFromLakhs(record.amount_lakhs);
+    }
+    setItemForm(next);
     setItemModalOpen(true);
   };
 
@@ -352,7 +357,7 @@ export default function ProjectDetailPage() {
         return;
       }
     } else if (activeTab === 'bills') {
-      payload.amount_lakhs = Number(payload.amount_lakhs || 0);
+      payload.amount_lakhs = croreToLakhs(payload.amount_lakhs);
     } else if (activeTab === 'progress') {
       payload.physical_pct = Number(payload.physical_pct || 0);
       payload.financial_pct = Number(payload.financial_pct || 0);
@@ -462,8 +467,7 @@ export default function ProjectDetailPage() {
           <div>
             <div className="text-slate-500">Sanctioned / Expenditure</div>
             <div className="font-medium text-slate-900 mt-0.5 tabular-nums">
-              ₹{Number(project.sanctioned_cost_lakhs || 0).toFixed(2)} L / ₹
-              {Number(project.expenditure_lakhs || 0).toFixed(2)} L
+              {formatLakhsAsCrore(project.sanctioned_cost_lakhs)} / {formatLakhsAsCrore(project.expenditure_lakhs)}
             </div>
             <div className="text-slate-500 mt-0.5 truncate">
               {bh ? `${bh.code} · ${bh.name}` : '—'}
@@ -842,7 +846,7 @@ export default function ProjectDetailPage() {
                   <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                     <th className="px-3 py-2.5">Bill No</th>
                     <th className="px-3 py-2.5">Date</th>
-                    <th className="px-3 py-2.5 text-right">Amount (₹ Lakhs)</th>
+                    <th className="px-3 py-2.5 text-right">Amount (₹ Cr)</th>
                     <th className="px-3 py-2.5">Status</th>
                     <th className="px-3 py-2.5">Attachment</th>
                     <th className="px-3 py-2.5">Remarks</th>
@@ -868,7 +872,7 @@ export default function ProjectDetailPage() {
                           {b.bill_date}
                         </td>
                         <td className="px-3 py-2.5 text-right tabular-nums font-medium text-slate-900">
-                          {Number(b.amount_lakhs || 0).toFixed(2)}
+                          {formatLakhsAsCrore(b.amount_lakhs)}
                         </td>
                         <td className="px-3 py-2.5">
                           <StatusBadge value={b.status} />
@@ -1432,12 +1436,12 @@ export default function ProjectDetailPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="bill-amt" className="block text-xs font-medium text-slate-700 mb-1">
-                    Amount (₹ Lakhs) *
+                    Amount (₹ Cr) *
                   </label>
                   <input
                     id="bill-amt"
                     type="number"
-                    step="0.01"
+                    step="0.0001"
                     min="0"
                     required
                     value={itemForm.amount_lakhs ?? ''}

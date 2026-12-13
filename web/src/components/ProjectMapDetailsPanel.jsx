@@ -16,13 +16,7 @@ import {
 import { Link } from 'react-router-dom';
 import StatusBadge from './StatusBadge';
 import { getProjectImageSrc } from '../utils/projectImages';
-
-function inrLakhs(value) {
-  return `₹${Number(value || 0).toLocaleString('en-IN', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })} L`;
-}
+import { formatLakhsAsCrore } from '../utils/money';
 
 function formatDate(value) {
   if (!value) return '—';
@@ -247,13 +241,13 @@ export default function ProjectMapDetailsPanel({
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-slate-500">Sanctioned Cost</span>
                   <span className="font-semibold tabular-nums text-slate-900">
-                    {inrLakhs(project.sanctioned_cost_lakhs)}
+                    {formatLakhsAsCrore(project.sanctioned_cost_lakhs)}
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-slate-500">Expenditure</span>
                   <span className="font-semibold tabular-nums text-emerald-700">
-                    {inrLakhs(project.expenditure_lakhs)}
+                    {formatLakhsAsCrore(project.expenditure_lakhs)}
                   </span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-slate-100">

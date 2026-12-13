@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Search, Pencil, Trash2, Eye } from 'lucide-react';
+import { formatLakhsAsCrore } from '../utils/money';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { getRoleConfig } from '../config/rolePermissions';
@@ -169,7 +170,7 @@ export default function ProjectsPage() {
                 <th className="px-4 py-3 align-middle">Budget Head</th>
                 <th className="px-4 py-3 align-middle">Status</th>
                 <th className="px-4 py-3 align-middle text-right">Progress</th>
-                <th className="px-4 py-3 align-middle text-right">Sanctioned</th>
+                <th className="px-4 py-3 align-middle text-right">Sanctioned (₹ Cr)</th>
                 <th className="px-4 py-3 align-middle text-right">Actions</th>
               </tr>
             </thead>
@@ -237,12 +238,8 @@ export default function ProjectsPage() {
                       </td>
                       <td className="px-4 py-3.5 align-middle text-right">
                         <div className="text-sm font-medium tabular-nums text-slate-800">
-                          ₹{Number(p.sanctioned_cost_lakhs || 0).toLocaleString('en-IN', {
-                            minimumFractionDigits: 2,
-                            maximumFractionDigits: 2,
-                          })}
+                          {formatLakhsAsCrore(p.sanctioned_cost_lakhs)}
                         </div>
-                        <div className="text-[11px] text-slate-500">Lakhs</div>
                       </td>
                       <td className="px-4 py-3.5 align-middle text-right">
                         <div className="inline-flex items-center justify-end gap-1">

@@ -21,6 +21,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { getSidebarItems, getRoleConfig } from '../config/rolePermissions';
+import NotificationBell from './NotificationBell';
 import './Layout.css';
 
 const NAV_ICONS = {
@@ -194,10 +195,13 @@ export default function Layout({ children }) {
                 <span className="app-breadcrumb-current">{activeNav ? navLabel(activeNav) : 'MSPHC'}</span>
               </div>
             </div>
-            <span className="app-scope" title={scopeLabel}>
-              <Globe2 size={15} strokeWidth={1.8} aria-hidden="true" />
-              <span>{scopeLabel}</span>
-            </span>
+            <div className="app-topbar-tools">
+              <NotificationBell />
+              <span className="app-scope" title={scopeLabel}>
+                <Globe2 size={15} strokeWidth={1.8} aria-hidden="true" />
+                <span>{scopeLabel}</span>
+              </span>
+            </div>
           </div>
         </header>
 
