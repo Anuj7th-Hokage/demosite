@@ -1,0 +1,8 @@
+{
+  "name": "react-scripts",
+  "version": "0.0.1",
+  "private": true,
+  "bin": {
+    "react-scripts": "./index.js"
+  }
+}

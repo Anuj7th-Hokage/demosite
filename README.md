@@ -8,4 +8,6 @@ npm install
 npm run dev
 ```
 
-On Vercel, set Root Directory to `web`, Framework to Vite, Build Command to `npm run build`, and Output Directory to `dist`. Leave Include files outside the root directory on so `shared/` is available. If Root Directory stays at the repository root, `vercel.json` installs and builds `web/` and publishes `web/dist`.
+On Vercel, keep **Root Directory** at the repository root (or `web` with “Include files outside the root directory” so `shared/` is available). Framework is **Vite**. Build Command: `npm run build`. Output Directory: `web/dist` (or `dist` if Root Directory is `web`).
+
+If the dashboard still overrides the build to `react-scripts build`, leave it: the repo maps that command to the Vite build.
