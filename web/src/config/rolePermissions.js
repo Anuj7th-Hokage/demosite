@@ -66,11 +66,11 @@ export const ROLE_MATRIX = {
     budgetCrud: true,
     mapUnits: false,
     tabs: {
-      images: { visible: true, canAdd: false, canEdit: false, canDelete: false },
+      images: { visible: true, canAdd: true, canEdit: true, canDelete: true },
       siteVisits: { visible: true, canAdd: false, canEdit: false, canDelete: false },
       documents: { visible: true, canAdd: true, canEdit: true, canDelete: true },
       extensions: { visible: true, canAdd: false, canEdit: false, canDelete: false, canGrant: true },
-      bills: { visible: true, canAdd: false, canEdit: false, canDelete: false },
+      bills: { visible: true, canAdd: true, canEdit: true, canDelete: true },
       progress: { visible: true, canAdd: true, canEdit: true, canDelete: true },
       buildingSpecs: { visible: true, canAdd: false, canEdit: false, canDelete: false },
       projectTeam: { visible: true, canAdd: false, canEdit: false, canDelete: false },

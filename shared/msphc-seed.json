@@ -351,21 +351,175 @@
       "name": "Nagpur",
       "headquarters": "Nagpur Division Office",
       "active": true
+    },
+    {
+      "id": 3,
+      "code": "REG-AM",
+      "name": "Amravati",
+      "headquarters": "Amravati Division Office",
+      "active": true
+    },
+    {
+      "id": 4,
+      "code": "REG-NS",
+      "name": "Nashik",
+      "headquarters": "Nashik Division Office",
+      "active": true
+    },
+    {
+      "id": 5,
+      "code": "REG-CS",
+      "name": "Chhatrapati Sambhajinagar",
+      "headquarters": "Chhatrapati Sambhajinagar Division Office",
+      "active": true
+    },
+    {
+      "id": 6,
+      "code": "REG-KN",
+      "name": "Konkan",
+      "headquarters": "Konkan Division Office",
+      "active": true
     }
   ],
   "districts": [
     {
       "id": 1,
-      "code": "DIST-PN",
+      "code": "DIST-01",
+      "name": "Amravati",
+      "region_id": 3,
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "DIST-02",
+      "name": "Nagpur",
+      "region_id": 2,
+      "active": true
+    },
+    {
+      "id": 3,
+      "code": "DIST-03",
       "name": "Pune",
       "region_id": 1,
       "active": true
     },
     {
-      "id": 2,
-      "code": "DIST-NG",
-      "name": "Nagpur",
+      "id": 4,
+      "code": "DIST-04",
+      "name": "Nashik",
+      "region_id": 4,
+      "active": true
+    },
+    {
+      "id": 5,
+      "code": "DIST-05",
+      "name": "Chhatrapati Sambhajinagar",
+      "region_id": 5,
+      "active": true
+    },
+    {
+      "id": 6,
+      "code": "DIST-06",
+      "name": "Kolhapur",
+      "region_id": 1,
+      "active": true
+    },
+    {
+      "id": 7,
+      "code": "DIST-07",
+      "name": "Solapur",
+      "region_id": 1,
+      "active": true
+    },
+    {
+      "id": 8,
+      "code": "DIST-08",
+      "name": "Jalgaon",
+      "region_id": 4,
+      "active": true
+    },
+    {
+      "id": 9,
+      "code": "DIST-09",
+      "name": "Akola",
+      "region_id": 3,
+      "active": true
+    },
+    {
+      "id": 10,
+      "code": "DIST-10",
+      "name": "Yavatmal",
+      "region_id": 3,
+      "active": true
+    },
+    {
+      "id": 11,
+      "code": "DIST-11",
+      "name": "Wardha",
       "region_id": 2,
+      "active": true
+    },
+    {
+      "id": 12,
+      "code": "DIST-12",
+      "name": "Chandrapur",
+      "region_id": 2,
+      "active": true
+    },
+    {
+      "id": 13,
+      "code": "DIST-13",
+      "name": "Gadchiroli",
+      "region_id": 2,
+      "active": true
+    },
+    {
+      "id": 14,
+      "code": "DIST-14",
+      "name": "Nanded",
+      "region_id": 5,
+      "active": true
+    },
+    {
+      "id": 15,
+      "code": "DIST-15",
+      "name": "Latur",
+      "region_id": 5,
+      "active": true
+    },
+    {
+      "id": 16,
+      "code": "DIST-16",
+      "name": "Satara",
+      "region_id": 1,
+      "active": true
+    },
+    {
+      "id": 17,
+      "code": "DIST-17",
+      "name": "Sangli",
+      "region_id": 1,
+      "active": true
+    },
+    {
+      "id": 18,
+      "code": "DIST-18",
+      "name": "Ratnagiri",
+      "region_id": 6,
+      "active": true
+    },
+    {
+      "id": 19,
+      "code": "DIST-19",
+      "name": "Palghar",
+      "region_id": 6,
+      "active": true
+    },
+    {
+      "id": 20,
+      "code": "DIST-20",
+      "name": "Ahilyanagar",
+      "region_id": 4,
       "active": true
     }
   ],
@@ -375,10 +529,10 @@
       "code": "4055-00-207-01",
       "name": "Police Station & Administrative Buildings",
       "financial_year": "2025-26",
-      "opening_fund_available": 420.0,
-      "budget_grant_demand": 2800.0,
-      "budget_grant_sanctioned": 2600.0,
-      "budget_grant_received": 2450.0,
+      "opening_fund_available": 420,
+      "budget_grant_demand": 2800,
+      "budget_grant_sanctioned": 2600,
+      "budget_grant_received": 2450,
       "project_expenditure_during_year": 583.15,
       "fund_available": 2286.85,
       "allocated_lakhs": 2286.85,
@@ -389,10 +543,10 @@
       "code": "4216-01-106-02",
       "name": "Police Residential Quarters Construction",
       "financial_year": "2025-26",
-      "opening_fund_available": 510.0,
-      "budget_grant_demand": 3500.0,
-      "budget_grant_sanctioned": 3300.0,
-      "budget_grant_received": 3180.0,
+      "opening_fund_available": 510,
+      "budget_grant_demand": 3500,
+      "budget_grant_sanctioned": 3300,
+      "budget_grant_received": 3180,
       "project_expenditure_during_year": 1586.3,
       "fund_available": 2103.7,
       "allocated_lakhs": 2103.7,
@@ -454,27 +608,27 @@
   ],
   "projects": [
     {
-      "id": 101,
-      "code": "MSPHC-PN-101",
-      "title": "Alandi Police Station",
-      "region_id": 1,
+      "id": 1,
+      "code": "MSPHC-AM-001",
+      "title": "Development of Integrated Government Residential and Administrative Campus at Amravati, District Amravati, Maharashtra.",
+      "region_id": 3,
       "district_id": 1,
       "budget_head_id": 1,
       "contractor_id": 1,
       "pmc_id": 1,
-      "building_type_id": 1,
+      "building_type_id": 2,
       "status": "ONGOING",
-      "progress_pct": 45,
-      "assigned_user_id": "regional.pune",
-      "sanctioned_cost_lakhs": 685.5,
-      "expenditure_lakhs": 298.4,
-      "start_date": "2025-03-15",
-      "expected_end_date": "2026-09-30",
-      "latitude": 18.6757,
-      "longitude": 73.8986,
-      "address": "Dehu Phata Road, Alandi Devachi, Tal. Khed, Pune",
+      "progress_pct": 28,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 850,
+      "expenditure_lakhs": 238,
+      "start_date": "2024-11-01",
+      "expected_end_date": "2027-03-31",
+      "latitude": 20.932,
+      "longitude": 77.7523,
+      "address": "Government Campus Site, Amravati, District Amravati",
       "hidden_from_mobile_map_picker": false,
-      "description": "Construction of G+3 Police Station building with lockup block, armoury, record room, and compound wall.",
+      "description": "Development of Integrated Government Residential and Administrative Campus at Amravati, District Amravati, Maharashtra.",
       "budget_head_ids": [
         1
       ],
@@ -486,27 +640,27 @@
       ]
     },
     {
-      "id": 102,
-      "code": "MSPHC-PN-102",
-      "title": "Pune Police Line Quarters",
-      "region_id": 1,
-      "district_id": 1,
+      "id": 2,
+      "code": "MSPHC-NG-002",
+      "title": "Construction of Multi-Storey Residential Quarters and Modern Administrative Complex at Nagpur, District Nagpur, Maharashtra.",
+      "region_id": 2,
+      "district_id": 2,
       "budget_head_id": 2,
       "contractor_id": 1,
       "pmc_id": 1,
-      "building_type_id": 1,
-      "status": "COMPLETED",
-      "progress_pct": 100,
-      "assigned_user_id": "regional.pune",
-      "sanctioned_cost_lakhs": 1120.0,
-      "expenditure_lakhs": 1094.2,
-      "start_date": "2023-08-01",
-      "expected_end_date": "2025-11-30",
-      "latitude": 18.5314,
-      "longitude": 73.8446,
-      "address": "Shivajinagar Police Headquarters Line, Pune",
+      "building_type_id": 3,
+      "status": "ONGOING",
+      "progress_pct": 42,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 955,
+      "expenditure_lakhs": 401.1,
+      "start_date": "2025-03-15",
+      "expected_end_date": "2027-03-31",
+      "latitude": 21.1458,
+      "longitude": 79.0882,
+      "address": "Civil Lines Government Complex, Nagpur, District Nagpur",
       "hidden_from_mobile_map_picker": false,
-      "description": "48 Type-II and 16 Type-III residential staff quarters with internal roads, overhead water tank, and STP.",
+      "description": "Construction of Multi-Storey Residential Quarters and Modern Administrative Complex at Nagpur, District Nagpur, Maharashtra.",
       "budget_head_ids": [
         2
       ],
@@ -518,27 +672,27 @@
       ]
     },
     {
-      "id": 103,
-      "code": "MSPHC-NG-103",
-      "title": "Nagpur HQ Expansion",
-      "region_id": 2,
-      "district_id": 2,
+      "id": 3,
+      "code": "MSPHC-PN-003",
+      "title": "Establishment of Government Infrastructure and Institutional Facilities at Pune, District Pune, Maharashtra.",
+      "region_id": 1,
+      "district_id": 3,
       "budget_head_id": 1,
       "contractor_id": 1,
       "pmc_id": 1,
-      "building_type_id": 1,
+      "building_type_id": 2,
       "status": "ONGOING",
-      "progress_pct": 32,
-      "assigned_user_id": "regional.nagpur",
-      "sanctioned_cost_lakhs": 940.0,
-      "expenditure_lakhs": 284.75,
-      "start_date": "2025-05-10",
-      "expected_end_date": "2027-02-28",
-      "latitude": 21.1458,
-      "longitude": 79.0882,
-      "address": "Civil Lines Police Commissionerate Campus, Nagpur",
+      "progress_pct": 55,
+      "assigned_user_id": "regional.pune",
+      "sanctioned_cost_lakhs": 1060,
+      "expenditure_lakhs": 583,
+      "start_date": "2024-11-01",
+      "expected_end_date": "2027-03-31",
+      "latitude": 18.5204,
+      "longitude": 73.8567,
+      "address": "Institutional Facilities Site, Pune, District Pune",
       "hidden_from_mobile_map_picker": false,
-      "description": "Administrative annex block, cyber cell wing, and conference auditorium at Nagpur Police HQ.",
+      "description": "Establishment of Government Infrastructure and Institutional Facilities at Pune, District Pune, Maharashtra.",
       "budget_head_ids": [
         1
       ],
@@ -550,27 +704,539 @@
       ]
     },
     {
-      "id": 104,
-      "code": "PRJ001",
-      "title": "Pune Police Residential Quarters",
-      "region_id": 1,
-      "district_id": 1,
+      "id": 4,
+      "code": "MSPHC-NS-004",
+      "title": "Comprehensive Development of Residential Accommodation and Office Buildings at Nashik, District Nashik, Maharashtra.",
+      "region_id": 4,
+      "district_id": 4,
       "budget_head_id": 2,
       "contractor_id": 1,
       "pmc_id": 1,
-      "building_type_id": 1,
+      "building_type_id": 3,
       "status": "ONGOING",
-      "progress_pct": 60,
-      "assigned_user_id": null,
-      "sanctioned_cost_lakhs": 845.0,
-      "expenditure_lakhs": 492.1,
+      "progress_pct": 35,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 1045,
+      "expenditure_lakhs": 365.75,
+      "start_date": "2025-03-15",
+      "expected_end_date": "2027-03-31",
+      "latitude": 19.9975,
+      "longitude": 73.7898,
+      "address": "Government Residential Colony Site, Nashik, District Nashik",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Comprehensive Development of Residential Accommodation and Office Buildings at Nashik, District Nashik, Maharashtra.",
+      "budget_head_ids": [
+        2
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 2,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "code": "MSPHC-CS-005",
+      "title": "Construction of Integrated Government Campus with Residential and Administrative Facilities at Chhatrapati Sambhajinagar, District Chhatrapati Sambhajinagar, Maharashtra.",
+      "region_id": 5,
+      "district_id": 5,
+      "budget_head_id": 1,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 2,
+      "status": "ONGOING",
+      "progress_pct": 22,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 1150,
+      "expenditure_lakhs": 253,
       "start_date": "2024-11-01",
-      "expected_end_date": "2026-08-15",
-      "latitude": 18.5679,
-      "longitude": 73.9143,
-      "address": "Viman Nagar Police Colony Sector B, Pune",
-      "hidden_from_mobile_map_picker": true,
-      "description": "36 residential units for constabulary staff with rainwater harvesting and solar street lighting.",
+      "expected_end_date": "2027-03-31",
+      "latitude": 19.8762,
+      "longitude": 75.3433,
+      "address": "Integrated Government Campus, Chhatrapati Sambhajinagar",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Construction of Integrated Government Campus with Residential and Administrative Facilities at Chhatrapati Sambhajinagar, District Chhatrapati Sambhajinagar, Maharashtra.",
+      "budget_head_ids": [
+        1
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 1,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "code": "MSPHC-PN-006",
+      "title": "Development of Officers' Residential Colony and Administrative Headquarters at Kolhapur, District Kolhapur, Maharashtra.",
+      "region_id": 1,
+      "district_id": 6,
+      "budget_head_id": 2,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 3,
+      "status": "ONGOING",
+      "progress_pct": 48,
+      "assigned_user_id": "regional.pune",
+      "sanctioned_cost_lakhs": 1255,
+      "expenditure_lakhs": 602.4,
+      "start_date": "2025-03-15",
+      "expected_end_date": "2027-03-31",
+      "latitude": 16.705,
+      "longitude": 74.2433,
+      "address": "Officers Colony Site, Kolhapur, District Kolhapur",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Development of Officers' Residential Colony and Administrative Headquarters at Kolhapur, District Kolhapur, Maharashtra.",
+      "budget_head_ids": [
+        2
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 2,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "code": "MSPHC-PN-007",
+      "title": "Construction of Government Staff Housing Complex and Allied Infrastructure at Solapur, District Solapur, Maharashtra.",
+      "region_id": 1,
+      "district_id": 7,
+      "budget_head_id": 1,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 2,
+      "status": "ONGOING",
+      "progress_pct": 61,
+      "assigned_user_id": "regional.pune",
+      "sanctioned_cost_lakhs": 1240,
+      "expenditure_lakhs": 756.4,
+      "start_date": "2024-11-01",
+      "expected_end_date": "2027-03-31",
+      "latitude": 17.6599,
+      "longitude": 75.9064,
+      "address": "Staff Housing Complex Site, Solapur, District Solapur",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Construction of Government Staff Housing Complex and Allied Infrastructure at Solapur, District Solapur, Maharashtra.",
+      "budget_head_ids": [
+        1
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 1,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "code": "MSPHC-NS-008",
+      "title": "Integrated Campus Infrastructure and Residential Facility Development Works at Jalgaon, District Jalgaon, Maharashtra.",
+      "region_id": 4,
+      "district_id": 8,
+      "budget_head_id": 2,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 3,
+      "status": "ONGOING",
+      "progress_pct": 30,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 1345,
+      "expenditure_lakhs": 403.5,
+      "start_date": "2025-03-15",
+      "expected_end_date": "2027-03-31",
+      "latitude": 21.0077,
+      "longitude": 75.5626,
+      "address": "Integrated Campus Site, Jalgaon, District Jalgaon",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Integrated Campus Infrastructure and Residential Facility Development Works at Jalgaon, District Jalgaon, Maharashtra.",
+      "budget_head_ids": [
+        2
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 2,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "code": "MSPHC-AM-009",
+      "title": "Development of Modern Administrative Buildings and Government Residential Enclave at Akola, District Akola, Maharashtra.",
+      "region_id": 3,
+      "district_id": 9,
+      "budget_head_id": 1,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 2,
+      "status": "ONGOING",
+      "progress_pct": 40,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 1450,
+      "expenditure_lakhs": 580,
+      "start_date": "2024-11-01",
+      "expected_end_date": "2027-03-31",
+      "latitude": 20.7096,
+      "longitude": 77.0022,
+      "address": "Administrative Enclave Site, Akola, District Akola",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Development of Modern Administrative Buildings and Government Residential Enclave at Akola, District Akola, Maharashtra.",
+      "budget_head_ids": [
+        1
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 1,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "code": "MSPHC-AM-010",
+      "title": "Construction of Residential Township, Office Complex and Essential Infrastructure at Yavatmal, District Yavatmal, Maharashtra.",
+      "region_id": 3,
+      "district_id": 10,
+      "budget_head_id": 2,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 3,
+      "status": "ONGOING",
+      "progress_pct": 25,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 1435,
+      "expenditure_lakhs": 358.75,
+      "start_date": "2025-03-15",
+      "expected_end_date": "2027-03-31",
+      "latitude": 20.3899,
+      "longitude": 78.1307,
+      "address": "Residential Township Site, Yavatmal, District Yavatmal",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Construction of Residential Township, Office Complex and Essential Infrastructure at Yavatmal, District Yavatmal, Maharashtra.",
+      "budget_head_ids": [
+        2
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 2,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "code": "MSPHC-NG-011",
+      "title": "Establishment of Integrated Government Accommodation and Administrative Facilities at Wardha, District Wardha, Maharashtra.",
+      "region_id": 2,
+      "district_id": 11,
+      "budget_head_id": 1,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 2,
+      "status": "ONGOING",
+      "progress_pct": 33,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 1540,
+      "expenditure_lakhs": 508.2,
+      "start_date": "2024-11-01",
+      "expected_end_date": "2027-03-31",
+      "latitude": 20.7453,
+      "longitude": 78.6022,
+      "address": "Government Accommodation Campus, Wardha, District Wardha",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Establishment of Integrated Government Accommodation and Administrative Facilities at Wardha, District Wardha, Maharashtra.",
+      "budget_head_ids": [
+        1
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 1,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "code": "MSPHC-NG-012",
+      "title": "Development of Government Institutional Campus and Staff Residential Complex at Chandrapur, District Chandrapur, Maharashtra.",
+      "region_id": 2,
+      "district_id": 12,
+      "budget_head_id": 2,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 3,
+      "status": "ONGOING",
+      "progress_pct": 47,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 1645,
+      "expenditure_lakhs": 773.15,
+      "start_date": "2025-03-15",
+      "expected_end_date": "2027-03-31",
+      "latitude": 19.9615,
+      "longitude": 79.2961,
+      "address": "Institutional Campus Site, Chandrapur, District Chandrapur",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Development of Government Institutional Campus and Staff Residential Complex at Chandrapur, District Chandrapur, Maharashtra.",
+      "budget_head_ids": [
+        2
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 2,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "code": "MSPHC-NG-013",
+      "title": "Construction of Administrative Headquarters, Residential Quarters and Public Utility Facilities at Gadchiroli, District Gadchiroli, Maharashtra.",
+      "region_id": 2,
+      "district_id": 13,
+      "budget_head_id": 1,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 2,
+      "status": "ONGOING",
+      "progress_pct": 18,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 1630,
+      "expenditure_lakhs": 293.4,
+      "start_date": "2024-11-01",
+      "expected_end_date": "2027-03-31",
+      "latitude": 20.1807,
+      "longitude": 80.005,
+      "address": "Administrative Headquarters Site, Gadchiroli, District Gadchiroli",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Construction of Administrative Headquarters, Residential Quarters and Public Utility Facilities at Gadchiroli, District Gadchiroli, Maharashtra.",
+      "budget_head_ids": [
+        1
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 1,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "code": "MSPHC-CS-014",
+      "title": "Modernization and Expansion of Government Residential and Office Infrastructure at Nanded, District Nanded, Maharashtra.",
+      "region_id": 5,
+      "district_id": 14,
+      "budget_head_id": 2,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 3,
+      "status": "ONGOING",
+      "progress_pct": 52,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 1735,
+      "expenditure_lakhs": 902.2,
+      "start_date": "2025-03-15",
+      "expected_end_date": "2027-03-31",
+      "latitude": 19.1383,
+      "longitude": 77.321,
+      "address": "Government Infrastructure Expansion Site, Nanded, District Nanded",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Modernization and Expansion of Government Residential and Office Infrastructure at Nanded, District Nanded, Maharashtra.",
+      "budget_head_ids": [
+        2
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 2,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "code": "MSPHC-CS-015",
+      "title": "Development of Integrated Officers' Colony and Administrative Infrastructure Complex at Latur, District Latur, Maharashtra.",
+      "region_id": 5,
+      "district_id": 15,
+      "budget_head_id": 1,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 2,
+      "status": "ONGOING",
+      "progress_pct": 38,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 1840,
+      "expenditure_lakhs": 699.2,
+      "start_date": "2024-11-01",
+      "expected_end_date": "2027-03-31",
+      "latitude": 18.4088,
+      "longitude": 76.5604,
+      "address": "Officers' Colony Complex, Latur, District Latur",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Development of Integrated Officers' Colony and Administrative Infrastructure Complex at Latur, District Latur, Maharashtra.",
+      "budget_head_ids": [
+        1
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 1,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "code": "MSPHC-PN-016",
+      "title": "Construction of Government Residential Buildings, Administrative Offices and Supporting Amenities at Satara, District Satara, Maharashtra.",
+      "region_id": 1,
+      "district_id": 16,
+      "budget_head_id": 2,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 3,
+      "status": "ONGOING",
+      "progress_pct": 44,
+      "assigned_user_id": "regional.pune",
+      "sanctioned_cost_lakhs": 1825,
+      "expenditure_lakhs": 803,
+      "start_date": "2025-03-15",
+      "expected_end_date": "2027-03-31",
+      "latitude": 17.6805,
+      "longitude": 74.0183,
+      "address": "Government Buildings Campus, Satara, District Satara",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Construction of Government Residential Buildings, Administrative Offices and Supporting Amenities at Satara, District Satara, Maharashtra.",
+      "budget_head_ids": [
+        2
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 2,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "code": "MSPHC-PN-017",
+      "title": "Establishment of Comprehensive Administrative and Residential Infrastructure Campus at Sangli, District Sangli, Maharashtra.",
+      "region_id": 1,
+      "district_id": 17,
+      "budget_head_id": 1,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 2,
+      "status": "ONGOING",
+      "progress_pct": 57,
+      "assigned_user_id": "regional.pune",
+      "sanctioned_cost_lakhs": 1930,
+      "expenditure_lakhs": 1100.1,
+      "start_date": "2024-11-01",
+      "expected_end_date": "2027-03-31",
+      "latitude": 16.8524,
+      "longitude": 74.5815,
+      "address": "Administrative & Residential Campus, Sangli, District Sangli",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Establishment of Comprehensive Administrative and Residential Infrastructure Campus at Sangli, District Sangli, Maharashtra.",
+      "budget_head_ids": [
+        1
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 1,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "code": "MSPHC-KN-018",
+      "title": "Development of Government Staff Accommodation and Institutional Infrastructure at Ratnagiri, District Ratnagiri, Maharashtra.",
+      "region_id": 6,
+      "district_id": 18,
+      "budget_head_id": 2,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 3,
+      "status": "ONGOING",
+      "progress_pct": 29,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 2035,
+      "expenditure_lakhs": 590.15,
+      "start_date": "2025-03-15",
+      "expected_end_date": "2027-03-31",
+      "latitude": 16.9902,
+      "longitude": 73.312,
+      "address": "Staff Accommodation Campus, Ratnagiri, District Ratnagiri",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Development of Government Staff Accommodation and Institutional Infrastructure at Ratnagiri, District Ratnagiri, Maharashtra.",
+      "budget_head_ids": [
+        2
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 2,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "code": "MSPHC-KN-019",
+      "title": "Construction of Integrated Residential Enclave and Administrative Facilities at Palghar, District Palghar, Maharashtra.",
+      "region_id": 6,
+      "district_id": 19,
+      "budget_head_id": 1,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 2,
+      "status": "COMPLETED",
+      "progress_pct": 100,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 2020,
+      "expenditure_lakhs": 2020,
+      "start_date": "2024-11-01",
+      "expected_end_date": "2025-12-31",
+      "latitude": 19.6967,
+      "longitude": 72.7699,
+      "address": "Residential Enclave Site, Palghar, District Palghar",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Construction of Integrated Residential Enclave and Administrative Facilities at Palghar, District Palghar, Maharashtra.",
+      "budget_head_ids": [
+        1
+      ],
+      "budget_head_shares": [
+        {
+          "budget_head_id": 1,
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "code": "MSPHC-NS-020",
+      "title": "Development of State Government Office Complex, Residential Quarters and Allied Infrastructure at Ahilyanagar, District Ahilyanagar, Maharashtra.",
+      "region_id": 4,
+      "district_id": 20,
+      "budget_head_id": 2,
+      "contractor_id": 1,
+      "pmc_id": 1,
+      "building_type_id": 3,
+      "status": "ONGOING",
+      "progress_pct": 36,
+      "assigned_user_id": "hq.pune",
+      "sanctioned_cost_lakhs": 2125,
+      "expenditure_lakhs": 765,
+      "start_date": "2025-03-15",
+      "expected_end_date": "2027-03-31",
+      "latitude": 19.0948,
+      "longitude": 74.748,
+      "address": "State Government Office Complex Site, Ahilyanagar, District Ahilyanagar",
+      "hidden_from_mobile_map_picker": false,
+      "description": "Development of State Government Office Complex, Residential Quarters and Allied Infrastructure at Ahilyanagar, District Ahilyanagar, Maharashtra.",
       "budget_head_ids": [
         2
       ],
@@ -585,290 +1251,837 @@
   "site_visits": [
     {
       "id": 1,
-      "project_id": 101,
+      "project_id": 1,
       "visit_date": "2026-01-18",
-      "visited_by_id": "regional.pune",
-      "visited_by_name": "Priya Kulkarni",
-      "stage": "First Floor Slab & Masonry",
-      "progress_pct": 45,
-      "workforce_count": 34,
+      "visited_by_id": "hq.pune",
+      "visited_by_name": "Rahul Joshi",
+      "stage": "Foundation & Plinth",
+      "progress_pct": 28,
+      "workforce_count": 36,
       "weather": "Clear",
-      "latitude": 18.6757,
-      "longitude": 73.8986,
-      "remarks": "First floor slab curing completed. AAC block masonry started on north wing; cube test reports verified on site."
+      "remarks": "Plinth works reviewed for Amravati campus blocks.",
+      "latitude": 20.932,
+      "longitude": 77.7523
     },
     {
       "id": 2,
-      "project_id": 102,
-      "visit_date": "2025-11-22",
-      "visited_by_id": "regional.pune",
-      "visited_by_name": "Priya Kulkarni",
-      "stage": "Final Handover Inspection",
-      "progress_pct": 100,
-      "workforce_count": 12,
+      "project_id": 2,
+      "visit_date": "2026-01-12",
+      "visited_by_id": "hq.pune",
+      "visited_by_name": "Rahul Joshi",
+      "stage": "Superstructure",
+      "progress_pct": 42,
+      "workforce_count": 48,
       "weather": "Clear",
-      "latitude": 18.5314,
-      "longitude": 73.8446,
-      "remarks": "All 64 quarters inspected for plumbing, electrical load test, and external drainage. Snag list cleared for handover."
+      "remarks": "Multi-storey quarters frame inspected at Nagpur.",
+      "latitude": 21.1458,
+      "longitude": 79.0882
     },
     {
       "id": 3,
-      "project_id": 101,
-      "visit_date": "2025-12-10",
+      "project_id": 3,
+      "visit_date": "2026-02-02",
       "visited_by_id": "regional.pune",
       "visited_by_name": "Priya Kulkarni",
-      "stage": "Foundation & Plinth Beam",
-      "progress_pct": 28,
+      "stage": "Institutional Block",
+      "progress_pct": 55,
       "workforce_count": 41,
       "weather": "Partly Cloudy",
-      "latitude": 18.6757,
-      "longitude": 73.8986,
-      "remarks": "Plinth beam casting completed on east block. Soil compaction rechecked near approach road."
+      "remarks": "Institutional facilities slab shuttering checked at Pune.",
+      "latitude": 18.5204,
+      "longitude": 73.8567
     },
     {
       "id": 4,
-      "project_id": 101,
-      "visit_date": "2025-10-05",
-      "visited_by_id": "hq.pune",
-      "visited_by_name": "Rahul Joshi",
-      "stage": "Excavation & PCC",
-      "progress_pct": 12,
-      "workforce_count": 26,
+      "project_id": 3,
+      "visit_date": "2025-12-10",
+      "visited_by_id": "regional.pune",
+      "visited_by_name": "Priya Kulkarni",
+      "stage": "Site Development",
+      "progress_pct": 40,
+      "workforce_count": 29,
       "weather": "Clear",
-      "latitude": 18.6757,
-      "longitude": 73.8986,
-      "remarks": "Excavation for main building footprint completed. PCC laid for column footings."
+      "remarks": "Approach road and compound wall progress verified.",
+      "latitude": 18.5204,
+      "longitude": 73.8567
     },
     {
       "id": 5,
-      "project_id": 103,
-      "visit_date": "2025-12-02",
-      "visited_by_id": "regional.pune",
-      "visited_by_name": "Priya Kulkarni",
-      "stage": "Piling & Cap Casting",
-      "progress_pct": 22,
-      "workforce_count": 38,
-      "weather": "Light Rain",
-      "latitude": 21.1458,
-      "longitude": 79.0882,
-      "remarks": "Pile integrity tests reviewed. Cap casting scheduled after weather clearance."
+      "project_id": 4,
+      "visit_date": "2026-01-08",
+      "visited_by_id": "hq.pune",
+      "visited_by_name": "Rahul Joshi",
+      "stage": "Residential Block",
+      "progress_pct": 35,
+      "workforce_count": 33,
+      "weather": "Clear",
+      "remarks": "Office and residential footprint alignment checked at Nashik.",
+      "latitude": 19.9975,
+      "longitude": 73.7898
     },
     {
       "id": 6,
-      "project_id": 104,
-      "visit_date": "2026-01-08",
-      "visited_by_id": "regional.pune",
-      "visited_by_name": "Priya Kulkarni",
-      "stage": "Third Floor Slab",
-      "progress_pct": 68,
-      "workforce_count": 29,
-      "weather": "Clear",
-      "latitude": 18.5204,
-      "longitude": 73.8567,
-      "remarks": "Third floor slab shuttering checked. Electrical conduit sleeves verified before pour."
+      "project_id": 5,
+      "visit_date": "2025-12-20",
+      "visited_by_id": "hq.pune",
+      "visited_by_name": "Rahul Joshi",
+      "stage": "Excavation",
+      "progress_pct": 22,
+      "workforce_count": 27,
+      "weather": "Light Rain",
+      "remarks": "Integrated campus excavation underway at Chhatrapati Sambhajinagar.",
+      "latitude": 19.8762,
+      "longitude": 75.3433
     }
   ],
   "map_units": [
     {
       "id": 1,
-      "name": "Alandi Police Station Main Plot",
-      "code": "MU-PN-101-A",
-      "project_id": 101,
+      "name": "Amravati Integrated Campus Plot",
+      "code": "MU-AM-001-A",
+      "project_id": 1,
       "district_id": 1,
       "active": true,
-      "survey_number": "Gat No. 214/2A",
-      "village_or_city": "Alandi Devachi",
-      "taluka": "Khed",
-      "land_type": "Police Department Land",
-      "ownership_status": "State Government (Home Dept)",
-      "remarks": "Primary station building plot with 12m road frontage on Dehu Phata Road.",
-      "area_sq_m": 11680.5,
-      "center_lat": 18.6757,
-      "center_lng": 73.8986,
+      "survey_number": "Gat No. 112/1",
+      "village_or_city": "Amravati",
+      "taluka": "Amravati",
+      "land_type": "State Government Land",
+      "ownership_status": "State Government",
+      "remarks": "Primary campus plot for residential and administrative blocks.",
+      "area_sq_m": 18500,
+      "center_lat": 20.932,
+      "center_lng": 77.7523,
       "coordinates": [
         [
-          18.6762,
-          73.8981
+          20.936,
+          77.7483
         ],
         [
-          18.6762,
-          73.8991
+          20.936,
+          77.75630000000001
         ],
         [
-          18.6752,
-          73.8991
+          20.927999999999997,
+          77.75630000000001
         ],
         [
-          18.6752,
-          73.8981
+          20.927999999999997,
+          77.7483
         ]
       ],
       "created_by_id": "regional.pune",
       "created_at": "2026-01-12T10:30:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Pune Institutional Facilities Plot",
+      "code": "MU-PN-003-A",
+      "project_id": 3,
+      "district_id": 3,
+      "active": true,
+      "survey_number": "S. No. 45/2",
+      "village_or_city": "Pune",
+      "taluka": "Pune",
+      "land_type": "State Government Land",
+      "ownership_status": "State Government",
+      "remarks": "Institutional facilities campus parcel.",
+      "area_sq_m": 14200,
+      "center_lat": 18.5204,
+      "center_lng": 73.8567,
+      "coordinates": [
+        [
+          18.5244,
+          73.8527
+        ],
+        [
+          18.5244,
+          73.86070000000001
+        ],
+        [
+          18.516399999999997,
+          73.86070000000001
+        ],
+        [
+          18.516399999999997,
+          73.8527
+        ]
+      ],
+      "created_by_id": "regional.pune",
+      "created_at": "2026-01-15T09:00:00Z"
     }
   ],
   "project_images": [
     {
       "id": 1,
-      "project_id": 101,
-      "title": "North Wing First Floor Slab Shuttering",
-      "category": "Structural Work",
-      "captured_date": "2026-01-18",
-      "uploaded_by": "Priya Kulkarni",
-      "caption": "Aluminum formwork and shuttering set for upper-floor slab casting.",
-      "image_url": "/project-images/slab-shuttering.jpg"
-    },
-    {
-      "id": 2,
-      "project_id": 101,
-      "title": "Front Approach Road",
-      "category": "Site Development",
-      "captured_date": "2025-12-09",
-      "uploaded_by": "Priya Kulkarni",
-      "caption": "Site frontage and approach works with temporary access and excavation perimeter.",
-      "image_url": "/project-images/approach-road.jpg"
-    },
-    {
-      "id": 3,
-      "project_id": 102,
-      "title": "Completed Quarters Block A & B",
+      "project_id": 1,
+      "title": "Campus Property View — Amravati",
       "category": "Property",
-      "captured_date": "2025-11-22",
+      "captured_date": "2026-01-15",
       "uploaded_by": "Priya Kulkarni",
-      "caption": "External painting and paver block parking finalized.",
+      "caption": "Site property and building elevation photograph.",
       "image_url": "/project-images/property-quarters.jpg"
     },
     {
-      "id": 4,
-      "project_id": 103,
-      "title": "Superstructure Frame Progress",
+      "id": 2,
+      "project_id": 1,
+      "title": "Site Development Works — Amravati",
+      "category": "Site Development",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Approach, grading, and boundary development.",
+      "image_url": "/project-images/compound-wall.jpg"
+    },
+    {
+      "id": 3,
+      "project_id": 1,
+      "title": "Formwork & Deck Works — Amravati",
       "category": "Structural Work",
-      "captured_date": "2025-10-14",
-      "uploaded_by": "Nagpur Division Engineer",
-      "caption": "Ground-slab formwork modules prepared ahead of concrete pour.",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Formwork preparation ahead of concrete pour.",
       "image_url": "/project-images/formwork-deck.jpg"
     },
     {
-      "id": 5,
-      "project_id": 103,
-      "title": "Administrative Block External View",
+      "id": 4,
+      "project_id": 2,
+      "title": "Campus Property View — Nagpur",
       "category": "Property",
-      "captured_date": "2025-11-05",
-      "uploaded_by": "Nagpur Division Engineer",
-      "caption": "Facade and fenestration progress on the HQ annex wing.",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 5,
+      "project_id": 2,
+      "title": "Administrative Block View — Nagpur",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Administrative / institutional facade photograph.",
       "image_url": "/project-images/property-office.jpg"
     },
     {
       "id": 6,
-      "project_id": 104,
-      "title": "Site Grading & Earthworks",
+      "project_id": 2,
+      "title": "Earthworks & Access — Nagpur",
       "category": "Site Development",
-      "captured_date": "2025-12-18",
+      "captured_date": "2026-01-15",
       "uploaded_by": "Priya Kulkarni",
-      "caption": "Excavators and embankment works for site grading and drainage.",
+      "caption": "Site grading and access works photograph.",
       "image_url": "/project-images/site-grading.jpg"
     },
     {
       "id": 7,
-      "project_id": 104,
-      "title": "Residential Quarters Elevation",
+      "project_id": 3,
+      "title": "Campus Property View — Pune",
       "category": "Property",
-      "captured_date": "2026-01-08",
-      "uploaded_by": "Rahul Joshi",
-      "caption": "Block elevation review after plaster and external services.",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
       "image_url": "/project-images/property-quarters.jpg"
     },
     {
       "id": 8,
-      "project_id": 101,
-      "title": "Tower Crane & Slab Works",
+      "project_id": 3,
+      "title": "Structural Progress — Pune",
       "category": "Structural Work",
-      "captured_date": "2026-02-02",
+      "captured_date": "2026-01-15",
       "uploaded_by": "Priya Kulkarni",
-      "caption": "Active structural deck works with form panels and site crew.",
-      "image_url": "/project-images/structural-frame.jpg"
+      "caption": "On-site structural shuttering and frame works.",
+      "image_url": "/project-images/slab-shuttering.jpg"
     },
     {
       "id": 9,
-      "project_id": 101,
-      "title": "Compound Wall Construction",
-      "category": "Site Development",
-      "captured_date": "2025-12-11",
+      "project_id": 3,
+      "title": "Administrative Block View — Pune",
+      "category": "Property",
+      "captured_date": "2026-01-15",
       "uploaded_by": "Priya Kulkarni",
-      "caption": "Masonry compound wall blocks being laid along the eastern boundary.",
-      "image_url": "/project-images/compound-wall.jpg"
+      "caption": "Administrative / institutional facade photograph.",
+      "image_url": "/project-images/property-office.jpg"
     },
     {
       "id": 10,
-      "project_id": 102,
-      "title": "Boundary Fence Panels",
-      "category": "Site Development",
-      "captured_date": "2025-11-15",
+      "project_id": 4,
+      "title": "Campus Property View — Nashik",
+      "category": "Property",
+      "captured_date": "2026-01-15",
       "uploaded_by": "Priya Kulkarni",
-      "caption": "Precast concrete compound fence panels installed at site perimeter.",
-      "image_url": "/project-images/boundary-fence.jpg"
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 11,
+      "project_id": 4,
+      "title": "Site Development Works — Nashik",
+      "category": "Site Development",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Approach, grading, and boundary development.",
+      "image_url": "/project-images/compound-wall.jpg"
+    },
+    {
+      "id": 12,
+      "project_id": 4,
+      "title": "Formwork & Deck Works — Nashik",
+      "category": "Structural Work",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Formwork preparation ahead of concrete pour.",
+      "image_url": "/project-images/formwork-deck.jpg"
+    },
+    {
+      "id": 13,
+      "project_id": 5,
+      "title": "Campus Property View — Chhatrapati Sambhajinagar",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 14,
+      "project_id": 5,
+      "title": "Administrative Block View — Chhatrapati Sambhajinagar",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Administrative / institutional facade photograph.",
+      "image_url": "/project-images/property-office.jpg"
+    },
+    {
+      "id": 15,
+      "project_id": 5,
+      "title": "Earthworks & Access — Chhatrapati Sambhajinagar",
+      "category": "Site Development",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site grading and access works photograph.",
+      "image_url": "/project-images/site-grading.jpg"
+    },
+    {
+      "id": 16,
+      "project_id": 6,
+      "title": "Campus Property View — Kolhapur",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 17,
+      "project_id": 6,
+      "title": "Structural Progress — Kolhapur",
+      "category": "Structural Work",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "On-site structural shuttering and frame works.",
+      "image_url": "/project-images/slab-shuttering.jpg"
+    },
+    {
+      "id": 18,
+      "project_id": 6,
+      "title": "Administrative Block View — Kolhapur",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Administrative / institutional facade photograph.",
+      "image_url": "/project-images/property-office.jpg"
+    },
+    {
+      "id": 19,
+      "project_id": 7,
+      "title": "Campus Property View — Solapur",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 20,
+      "project_id": 7,
+      "title": "Site Development Works — Solapur",
+      "category": "Site Development",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Approach, grading, and boundary development.",
+      "image_url": "/project-images/compound-wall.jpg"
+    },
+    {
+      "id": 21,
+      "project_id": 7,
+      "title": "Formwork & Deck Works — Solapur",
+      "category": "Structural Work",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Formwork preparation ahead of concrete pour.",
+      "image_url": "/project-images/formwork-deck.jpg"
+    },
+    {
+      "id": 22,
+      "project_id": 8,
+      "title": "Campus Property View — Jalgaon",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 23,
+      "project_id": 8,
+      "title": "Administrative Block View — Jalgaon",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Administrative / institutional facade photograph.",
+      "image_url": "/project-images/property-office.jpg"
+    },
+    {
+      "id": 24,
+      "project_id": 8,
+      "title": "Earthworks & Access — Jalgaon",
+      "category": "Site Development",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site grading and access works photograph.",
+      "image_url": "/project-images/site-grading.jpg"
+    },
+    {
+      "id": 25,
+      "project_id": 9,
+      "title": "Campus Property View — Akola",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 26,
+      "project_id": 9,
+      "title": "Structural Progress — Akola",
+      "category": "Structural Work",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "On-site structural shuttering and frame works.",
+      "image_url": "/project-images/slab-shuttering.jpg"
+    },
+    {
+      "id": 27,
+      "project_id": 9,
+      "title": "Administrative Block View — Akola",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Administrative / institutional facade photograph.",
+      "image_url": "/project-images/property-office.jpg"
+    },
+    {
+      "id": 28,
+      "project_id": 10,
+      "title": "Campus Property View — Yavatmal",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 29,
+      "project_id": 10,
+      "title": "Site Development Works — Yavatmal",
+      "category": "Site Development",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Approach, grading, and boundary development.",
+      "image_url": "/project-images/compound-wall.jpg"
+    },
+    {
+      "id": 30,
+      "project_id": 10,
+      "title": "Formwork & Deck Works — Yavatmal",
+      "category": "Structural Work",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Formwork preparation ahead of concrete pour.",
+      "image_url": "/project-images/formwork-deck.jpg"
+    },
+    {
+      "id": 31,
+      "project_id": 11,
+      "title": "Campus Property View — Wardha",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 32,
+      "project_id": 11,
+      "title": "Administrative Block View — Wardha",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Administrative / institutional facade photograph.",
+      "image_url": "/project-images/property-office.jpg"
+    },
+    {
+      "id": 33,
+      "project_id": 11,
+      "title": "Earthworks & Access — Wardha",
+      "category": "Site Development",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site grading and access works photograph.",
+      "image_url": "/project-images/site-grading.jpg"
+    },
+    {
+      "id": 34,
+      "project_id": 12,
+      "title": "Campus Property View — Chandrapur",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 35,
+      "project_id": 12,
+      "title": "Structural Progress — Chandrapur",
+      "category": "Structural Work",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "On-site structural shuttering and frame works.",
+      "image_url": "/project-images/slab-shuttering.jpg"
+    },
+    {
+      "id": 36,
+      "project_id": 12,
+      "title": "Administrative Block View — Chandrapur",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Administrative / institutional facade photograph.",
+      "image_url": "/project-images/property-office.jpg"
+    },
+    {
+      "id": 37,
+      "project_id": 13,
+      "title": "Campus Property View — Gadchiroli",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 38,
+      "project_id": 13,
+      "title": "Site Development Works — Gadchiroli",
+      "category": "Site Development",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Approach, grading, and boundary development.",
+      "image_url": "/project-images/compound-wall.jpg"
+    },
+    {
+      "id": 39,
+      "project_id": 13,
+      "title": "Formwork & Deck Works — Gadchiroli",
+      "category": "Structural Work",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Formwork preparation ahead of concrete pour.",
+      "image_url": "/project-images/formwork-deck.jpg"
+    },
+    {
+      "id": 40,
+      "project_id": 14,
+      "title": "Campus Property View — Nanded",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 41,
+      "project_id": 14,
+      "title": "Administrative Block View — Nanded",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Administrative / institutional facade photograph.",
+      "image_url": "/project-images/property-office.jpg"
+    },
+    {
+      "id": 42,
+      "project_id": 14,
+      "title": "Earthworks & Access — Nanded",
+      "category": "Site Development",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site grading and access works photograph.",
+      "image_url": "/project-images/site-grading.jpg"
+    },
+    {
+      "id": 43,
+      "project_id": 15,
+      "title": "Campus Property View — Latur",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 44,
+      "project_id": 15,
+      "title": "Structural Progress — Latur",
+      "category": "Structural Work",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "On-site structural shuttering and frame works.",
+      "image_url": "/project-images/slab-shuttering.jpg"
+    },
+    {
+      "id": 45,
+      "project_id": 15,
+      "title": "Administrative Block View — Latur",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Administrative / institutional facade photograph.",
+      "image_url": "/project-images/property-office.jpg"
+    },
+    {
+      "id": 46,
+      "project_id": 16,
+      "title": "Campus Property View — Satara",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 47,
+      "project_id": 16,
+      "title": "Site Development Works — Satara",
+      "category": "Site Development",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Approach, grading, and boundary development.",
+      "image_url": "/project-images/compound-wall.jpg"
+    },
+    {
+      "id": 48,
+      "project_id": 16,
+      "title": "Formwork & Deck Works — Satara",
+      "category": "Structural Work",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Formwork preparation ahead of concrete pour.",
+      "image_url": "/project-images/formwork-deck.jpg"
+    },
+    {
+      "id": 49,
+      "project_id": 17,
+      "title": "Campus Property View — Sangli",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 50,
+      "project_id": 17,
+      "title": "Administrative Block View — Sangli",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Administrative / institutional facade photograph.",
+      "image_url": "/project-images/property-office.jpg"
+    },
+    {
+      "id": 51,
+      "project_id": 17,
+      "title": "Earthworks & Access — Sangli",
+      "category": "Site Development",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site grading and access works photograph.",
+      "image_url": "/project-images/site-grading.jpg"
+    },
+    {
+      "id": 52,
+      "project_id": 18,
+      "title": "Campus Property View — Ratnagiri",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 53,
+      "project_id": 18,
+      "title": "Structural Progress — Ratnagiri",
+      "category": "Structural Work",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "On-site structural shuttering and frame works.",
+      "image_url": "/project-images/slab-shuttering.jpg"
+    },
+    {
+      "id": 54,
+      "project_id": 18,
+      "title": "Administrative Block View — Ratnagiri",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Administrative / institutional facade photograph.",
+      "image_url": "/project-images/property-office.jpg"
+    },
+    {
+      "id": 55,
+      "project_id": 19,
+      "title": "Campus Property View — Palghar",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 56,
+      "project_id": 19,
+      "title": "Site Development Works — Palghar",
+      "category": "Site Development",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Approach, grading, and boundary development.",
+      "image_url": "/project-images/compound-wall.jpg"
+    },
+    {
+      "id": 57,
+      "project_id": 19,
+      "title": "Formwork & Deck Works — Palghar",
+      "category": "Structural Work",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Formwork preparation ahead of concrete pour.",
+      "image_url": "/project-images/formwork-deck.jpg"
+    },
+    {
+      "id": 58,
+      "project_id": 20,
+      "title": "Campus Property View — Ahilyanagar",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site property and building elevation photograph.",
+      "image_url": "/project-images/property-quarters.jpg"
+    },
+    {
+      "id": 59,
+      "project_id": 20,
+      "title": "Administrative Block View — Ahilyanagar",
+      "category": "Property",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Administrative / institutional facade photograph.",
+      "image_url": "/project-images/property-office.jpg"
+    },
+    {
+      "id": 60,
+      "project_id": 20,
+      "title": "Earthworks & Access — Ahilyanagar",
+      "category": "Site Development",
+      "captured_date": "2026-01-15",
+      "uploaded_by": "Priya Kulkarni",
+      "caption": "Site grading and access works photograph.",
+      "image_url": "/project-images/site-grading.jpg"
     }
   ],
   "project_documents": [
     {
       "id": 1,
-      "project_id": 101,
+      "project_id": 1,
       "title": "Administrative Approval GR",
       "doc_type": "Approval",
-      "reference_no": "HD/MSPHC/2025/GR-104",
+      "reference_no": "HD/MSPHC/2025/GR-201",
       "doc_date": "2025-01-20",
-      "file_name": "GR_Alandi_PS_2025.pdf",
-      "uploaded_by": "Meera Iyer"
+      "file_name": "GR_Amravati_Campus_2025.pdf",
+      "uploaded_by": "Meera Iyer",
+      "file_url": "",
+      "file_type": "application/pdf"
     },
     {
       "id": 2,
-      "project_id": 101,
+      "project_id": 2,
       "title": "Work Order & Agreement",
       "doc_type": "Contract",
-      "reference_no": "WO/PN/2025/019",
+      "reference_no": "WO/NG/2025/019",
       "doc_date": "2025-03-05",
-      "file_name": "WorkOrder_101_Sahyadri.pdf",
-      "uploaded_by": "Rahul Joshi"
+      "file_name": "WorkOrder_Nagpur_Complex.pdf",
+      "uploaded_by": "Rahul Joshi",
+      "file_url": "",
+      "file_type": "application/pdf"
     },
     {
       "id": 3,
-      "project_id": 102,
-      "title": "Completion & Occupancy Certificate",
-      "doc_type": "Completion",
-      "reference_no": "CC/PN/2025/412",
-      "doc_date": "2025-11-28",
-      "file_name": "CompletionCert_PuneQuarters.pdf",
-      "uploaded_by": "Priya Kulkarni"
+      "project_id": 3,
+      "title": "Technical Sanction Estimate",
+      "doc_type": "Technical",
+      "reference_no": "TS/PN/2025/088",
+      "doc_date": "2025-04-12",
+      "file_name": "TechSanction_Pune_Facilities.pdf",
+      "uploaded_by": "Meera Iyer",
+      "file_url": "",
+      "file_type": "application/pdf"
     },
     {
       "id": 4,
-      "project_id": 103,
-      "title": "Technical Sanction Estimate",
+      "project_id": 4,
+      "title": "Soil Investigation Report",
       "doc_type": "Technical",
-      "reference_no": "TS/NG/2025/088",
-      "doc_date": "2025-04-12",
-      "file_name": "TechSanction_NagpurHQ.pdf",
-      "uploaded_by": "Meera Iyer"
+      "reference_no": "STR/NS/2024/209",
+      "doc_date": "2024-10-18",
+      "file_name": "SoilReport_Nashik.pdf",
+      "uploaded_by": "Rahul Joshi",
+      "file_url": "",
+      "file_type": "application/pdf"
     },
     {
       "id": 5,
-      "project_id": 104,
-      "title": "Soil Investigation & Structural Drawings",
-      "doc_type": "Technical",
-      "reference_no": "STR/PN/2024/209",
-      "doc_date": "2024-10-18",
-      "file_name": "SoilReport_PRJ001.pdf",
-      "uploaded_by": "Rahul Joshi"
+      "project_id": 5,
+      "title": "Administrative Approval GR",
+      "doc_type": "Approval",
+      "reference_no": "HD/MSPHC/2025/GR-205",
+      "doc_date": "2025-02-11",
+      "file_name": "GR_CSN_Campus_2025.pdf",
+      "uploaded_by": "Meera Iyer",
+      "file_url": "",
+      "file_type": "application/pdf"
     }
   ],
   "project_extensions": [
     {
       "id": 1,
-      "project_id": 101,
+      "project_id": 1,
       "requested_days": 60,
-      "current_end_date": "2026-09-30",
-      "proposed_end_date": "2026-11-29",
-      "reason": "Heavy monsoon waterlogging delayed plinth backfilling and underground water tank excavation.",
+      "current_end_date": "2027-03-31",
+      "proposed_end_date": "2027-05-30",
+      "reason": "Monsoon delayed foundation excavation and utility shifting.",
       "status": "PENDING",
       "requested_by": "Priya Kulkarni",
       "requested_date": "2026-01-25",
@@ -877,11 +2090,11 @@
     },
     {
       "id": 2,
-      "project_id": 104,
+      "project_id": 3,
       "requested_days": 45,
-      "current_end_date": "2026-06-30",
-      "proposed_end_date": "2026-08-15",
-      "reason": "Utility line shifting by municipal corporation along western entry gate.",
+      "current_end_date": "2027-03-31",
+      "proposed_end_date": "2027-05-15",
+      "reason": "Municipal utility line shifting along western entry gate.",
       "status": "GRANTED",
       "requested_by": "Pune Site Desk",
       "requested_date": "2025-12-02",
@@ -892,184 +2105,210 @@
   "project_bills": [
     {
       "id": 1,
-      "project_id": 101,
-      "bill_no": "RA-01/101",
+      "project_id": 1,
+      "bill_no": "RA-01/001",
       "bill_date": "2025-08-22",
       "amount_lakhs": 142.6,
       "status": "PAID",
-      "remarks": "Excavation, footings, and plinth beam work."
+      "remarks": "Excavation, footings, and plinth beam work.",
+      "file_name": "",
+      "file_url": "",
+      "file_type": ""
     },
     {
       "id": 2,
-      "project_id": 101,
-      "bill_no": "RA-02/101",
+      "project_id": 2,
+      "bill_no": "RA-01/002",
       "bill_date": "2026-01-10",
-      "amount_lakhs": 155.8,
+      "amount_lakhs": 210.8,
       "status": "VERIFIED",
-      "remarks": "Ground floor columns and first floor slab."
+      "remarks": "Ground floor columns and first floor slab.",
+      "file_name": "",
+      "file_url": "",
+      "file_type": ""
     },
     {
       "id": 3,
-      "project_id": 102,
-      "bill_no": "FINAL/102",
+      "project_id": 3,
+      "bill_no": "RA-02/003",
       "bill_date": "2025-11-29",
       "amount_lakhs": 186.4,
       "status": "PAID",
-      "remarks": "Final finishing and handover settlement bill."
+      "remarks": "Institutional block structural works.",
+      "file_name": "",
+      "file_url": "",
+      "file_type": ""
     },
     {
       "id": 4,
-      "project_id": 103,
-      "bill_no": "RA-01/103",
+      "project_id": 4,
+      "bill_no": "RA-01/004",
       "bill_date": "2025-11-18",
-      "amount_lakhs": 284.75,
+      "amount_lakhs": 164.75,
       "status": "PAID",
-      "remarks": "Piling and substructure concrete work."
+      "remarks": "Residential block substructure concrete work.",
+      "file_name": "",
+      "file_url": "",
+      "file_type": ""
     },
     {
       "id": 5,
-      "project_id": 104,
-      "bill_no": "RA-03/104",
+      "project_id": 5,
+      "bill_no": "RA-01/005",
       "bill_date": "2025-12-19",
-      "amount_lakhs": 210.5,
+      "amount_lakhs": 98.5,
       "status": "APPROVED",
-      "remarks": "Superstructure third floor slab and staircase."
+      "remarks": "Site development and excavation package.",
+      "file_name": "",
+      "file_url": "",
+      "file_type": ""
     }
   ],
   "project_progress": [
     {
       "id": 1,
-      "project_id": 101,
+      "project_id": 1,
       "report_date": "2025-09-30",
-      "physical_pct": 25,
-      "financial_pct": 21,
-      "milestone": "Plinth & Ground Floor Columns",
-      "remarks": "Completed as per baseline schedule.",
-      "updated_by": "Priya Kulkarni"
+      "physical_pct": 18,
+      "financial_pct": 16,
+      "milestone": "Site Clearing & Foundation",
+      "remarks": "Foundation package started.",
+      "updated_by": "Rahul Joshi"
     },
     {
       "id": 2,
-      "project_id": 101,
+      "project_id": 1,
       "report_date": "2026-01-18",
-      "physical_pct": 45,
-      "financial_pct": 43.5,
-      "milestone": "First Floor Slab & Blockwork",
-      "remarks": "Slab curing finished; electrical conduiting underway.",
-      "updated_by": "Priya Kulkarni"
+      "physical_pct": 28,
+      "financial_pct": 26,
+      "milestone": "Plinth & Ground Floor",
+      "remarks": "Plinth casting completed on Block A.",
+      "updated_by": "Rahul Joshi"
     },
     {
       "id": 3,
-      "project_id": 102,
-      "report_date": "2025-11-22",
-      "physical_pct": 100,
-      "financial_pct": 97.7,
-      "milestone": "Commissioning & Handover",
-      "remarks": "Handed over to Pune City Police administration.",
-      "updated_by": "Priya Kulkarni"
+      "project_id": 2,
+      "report_date": "2026-01-12",
+      "physical_pct": 42,
+      "financial_pct": 40,
+      "milestone": "Superstructure Progress",
+      "remarks": "Residential towers under casting.",
+      "updated_by": "Rahul Joshi"
     },
     {
       "id": 4,
-      "project_id": 103,
-      "report_date": "2025-12-15",
-      "physical_pct": 32,
-      "financial_pct": 30.3,
-      "milestone": "Substructure & Ground Beam",
-      "remarks": "Pile caps complete across Sector 1.",
-      "updated_by": "Nagpur Division"
+      "project_id": 3,
+      "report_date": "2026-02-02",
+      "physical_pct": 55,
+      "financial_pct": 52,
+      "milestone": "Institutional Facilities",
+      "remarks": "Main institutional block at mid stage.",
+      "updated_by": "Priya Kulkarni"
     }
   ],
   "building_specs": [
     {
       "id": 1,
-      "project_id": 101,
+      "project_id": 1,
       "structure_type": "RCC Framed Structure (Seismic Zone III)",
-      "floors": "G + 3",
-      "plot_area_sqm": 11680.5,
-      "built_up_area_sqm": 2840.0,
+      "floors": "G + 4",
+      "plot_area_sqm": 12000,
+      "built_up_area_sqm": 4200,
       "foundation_type": "Isolated & Combined Footings",
-      "quarters_count": 0,
+      "quarters_count": 48,
       "fire_safety_compliant": true
     },
     {
       "id": 2,
-      "project_id": 102,
-      "structure_type": "RCC Shear Wall Residential",
-      "floors": "Stilt + 4 (2 Wings)",
-      "plot_area_sqm": 9400.0,
-      "built_up_area_sqm": 5120.0,
+      "project_id": 2,
+      "structure_type": "RCC Framed Administrative Wing",
+      "floors": "B + G + 5",
+      "plot_area_sqm": 12800,
+      "built_up_area_sqm": 4550,
       "foundation_type": "Raft Foundation",
-      "quarters_count": 64,
+      "quarters_count": 24,
       "fire_safety_compliant": true
     },
     {
       "id": 3,
-      "project_id": 103,
-      "structure_type": "RCC Framed Administrative Wing",
-      "floors": "B + G + 4",
-      "plot_area_sqm": 14200.0,
-      "built_up_area_sqm": 4380.0,
-      "foundation_type": "Bored Cast-in-Situ Piles",
-      "quarters_count": 0,
+      "project_id": 3,
+      "structure_type": "RCC Framed Structure (Seismic Zone III)",
+      "floors": "G + 4",
+      "plot_area_sqm": 13600,
+      "built_up_area_sqm": 4900,
+      "foundation_type": "Isolated & Combined Footings",
+      "quarters_count": 48,
       "fire_safety_compliant": true
     },
     {
       "id": 4,
-      "project_id": 104,
-      "structure_type": "RCC Framed Residential",
-      "floors": "Stilt + 3",
-      "plot_area_sqm": 6200.0,
-      "built_up_area_sqm": 3450.0,
-      "foundation_type": "Isolated Footings",
-      "quarters_count": 36,
+      "project_id": 4,
+      "structure_type": "RCC Framed Administrative Wing",
+      "floors": "B + G + 5",
+      "plot_area_sqm": 14400,
+      "built_up_area_sqm": 5250,
+      "foundation_type": "Raft Foundation",
+      "quarters_count": 24,
+      "fire_safety_compliant": true
+    },
+    {
+      "id": 5,
+      "project_id": 5,
+      "structure_type": "RCC Framed Structure (Seismic Zone III)",
+      "floors": "G + 4",
+      "plot_area_sqm": 15200,
+      "built_up_area_sqm": 5600,
+      "foundation_type": "Isolated & Combined Footings",
+      "quarters_count": 48,
       "fire_safety_compliant": true
     }
   ],
   "project_team": [
     {
       "id": 1,
-      "project_id": 101,
-      "name": "Priya Kulkarni",
-      "role": "Regional Site Engineer",
-      "organization": "MSPHC Pune Division",
-      "phone": "+91 98220 11402"
+      "project_id": 1,
+      "name": "Rahul Joshi",
+      "role": "HQ Project Officer",
+      "organization": "MSPHC HQ",
+      "phone": "+91 98220 22011"
     },
     {
       "id": 2,
-      "project_id": 101,
+      "project_id": 2,
       "name": "Rahul Joshi",
       "role": "HQ Project Officer",
-      "organization": "MSPHC Head Office",
-      "phone": "+91 98220 55108"
+      "organization": "MSPHC HQ",
+      "phone": "+91 98220 22011"
     },
     {
       "id": 3,
-      "project_id": 101,
-      "name": "Suresh Patwardhan",
-      "role": "Contractor Project Manager",
-      "organization": "Sahyadri Infra Projects Pvt. Ltd.",
-      "phone": "+91 98231 44019"
-    },
-    {
-      "id": 4,
-      "project_id": 102,
+      "project_id": 3,
       "name": "Priya Kulkarni",
       "role": "Regional Site Engineer",
       "organization": "MSPHC Pune Division",
       "phone": "+91 98220 11402"
     },
     {
+      "id": 4,
+      "project_id": 3,
+      "name": "Rahul Joshi",
+      "role": "HQ Project Officer",
+      "organization": "MSPHC HQ",
+      "phone": "+91 98220 22011"
+    },
+    {
       "id": 5,
-      "project_id": 103,
-      "name": "Arvind Gokhale",
-      "role": "Lead PMC Resident Engineer",
-      "organization": "Deccan Project Management Consultants",
-      "phone": "+91 98224 77810"
+      "project_id": 4,
+      "name": "Vikram Desai",
+      "role": "Accounts Liaison",
+      "organization": "MSPHC Accounts",
+      "phone": "+91 98220 33044"
     }
   ],
   "project_expenditures": [
     {
       "id": 1,
-      "project_id": 101,
+      "project_id": 1,
       "financial_year": "2025-26",
       "budget_head_id": 1,
       "budget_head_code": "4055-00-207-01",
@@ -1101,7 +2340,7 @@
     },
     {
       "id": 2,
-      "project_id": 101,
+      "project_id": 2,
       "financial_year": "2025-26",
       "budget_head_id": 1,
       "budget_head_code": "4055-00-207-01",
@@ -1133,7 +2372,7 @@
     },
     {
       "id": 3,
-      "project_id": 102,
+      "project_id": 3,
       "financial_year": "2025-26",
       "budget_head_id": 2,
       "budget_head_code": "4216-01-106-02",
@@ -1165,7 +2404,7 @@
     },
     {
       "id": 4,
-      "project_id": 103,
+      "project_id": 4,
       "financial_year": "2025-26",
       "budget_head_id": 1,
       "budget_head_code": "4055-00-207-01",
@@ -1197,7 +2436,7 @@
     },
     {
       "id": 5,
-      "project_id": 104,
+      "project_id": 5,
       "financial_year": "2025-26",
       "budget_head_id": 2,
       "budget_head_code": "4216-01-106-02",

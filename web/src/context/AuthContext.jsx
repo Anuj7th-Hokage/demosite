@@ -3,7 +3,7 @@ import seedData from '@shared/msphc-seed.json';
 import { normalizeUserRole } from '../config/rolePermissions';
 
 const AuthContext = createContext(null);
-const DATASET_STORAGE_KEY = 'msphc_dataset_v1';
+const DATASET_STORAGE_KEY = 'msphc_dataset_v2';
 
 function readLoginUsers() {
   const seedById = new Map((seedData.users || []).map((user) => [user.user_id, user]));

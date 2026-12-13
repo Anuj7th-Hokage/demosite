@@ -15,6 +15,7 @@ export const IMAGE_CATEGORIES = [
 
 export function getProjectImageSrc(image) {
   if (!image) return CATEGORY_IMAGES.Property;
+  if (image.file_url) return image.file_url;
   if (image.image_url) return image.image_url;
   const category = String(image.category || '').trim();
   return CATEGORY_IMAGES[category] || CATEGORY_IMAGES['Structural Work'];

@@ -4,7 +4,7 @@ import { getRoleConfig } from '../config/rolePermissions';
 import { allMapUnits, getMapUnitScope, getOwnedMapUnit, listVisibleMapUnits, ownsMapUnit, prepareMapUnit } from '../utils/mapUnits';
 import { useAuth } from './AuthContext';
 
-const DATASET_STORAGE_KEY = 'msphc_dataset_v1';
+const DATASET_STORAGE_KEY = 'msphc_dataset_v2';
 const MAP_UNIT_ACCESS_ERROR = 'Unit Mapping is available to regional users with an assigned region.';
 const MAP_UNIT_OWNERSHIP_ERROR = 'You can only change units you created in your region.';
 const MAP_UNIT_STORAGE_ERROR = 'The browser could not save your map unit changes. Please try again.';
@@ -41,6 +41,19 @@ function withMasterCollections(dataset) {
   });
   // Roles catalog is fixed to Regional User + HQ User only.
   next.roles = seed.roles;
+  // Keep geography + project catalogue aligned with the latest seed (20 campus projects).
+  next.regions = seed.regions;
+  next.districts = seed.districts;
+  next.projects = seed.projects;
+  next.site_visits = seed.site_visits;
+  next.map_units = seed.map_units;
+  next.project_images = seed.project_images;
+  next.project_documents = seed.project_documents;
+  next.project_extensions = seed.project_extensions;
+  next.project_bills = seed.project_bills;
+  next.project_progress = seed.project_progress;
+  next.building_specs = seed.building_specs;
+  next.project_team = seed.project_team;
   if (Array.isArray(next.users)) {
     const seedUsersById = new Map((seed.users || []).map((user) => [user.user_id, user]));
     next.users = next.users.map((user, index) => {

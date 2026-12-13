@@ -9,6 +9,8 @@ import {
   FileText,
   Calendar,
   MapPin,
+  Paperclip,
+  Download,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
@@ -18,10 +20,78 @@ import {
   getTabPermissions,
 } from '../config/rolePermissions';
 import { getProjectImageSrc, IMAGE_CATEGORIES } from '../utils/projectImages';
+import { formatFileSize, isImageFile, readFileAsDataUrl } from '../utils/fileUpload';
 import StatusBadge from '../components/StatusBadge';
 import Modal from '../components/Modal';
 import ProjectFormModal from '../components/ProjectFormModal';
 import ProjectExpenditurePanel from '../components/ProjectExpenditurePanel';
+
+function AttachmentField({
+  id,
+  label,
+  accept,
+  required = false,
+  fileName,
+  fileUrl,
+  fileType,
+  fileSize,
+  onUploaded,
+  onClear,
+  hint,
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1 block text-xs font-medium text-slate-700">
+        {label}{required ? ' *' : ''}
+      </label>
+      <div className="rounded-md border border-dashed border-slate-300 bg-slate-50 px-3 py-3">
+        <input
+          id={id}
+          type="file"
+          accept={accept}
+          required={required && !fileUrl && !fileName}
+          onChange={async (event) => {
+            const file = event.target.files?.[0];
+            event.target.value = '';
+            if (!file) return;
+            await onUploaded(file);
+          }}
+          className="block w-full cursor-pointer text-xs text-slate-600 file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#1E3A5F] file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-white hover:file:bg-[#0F2540]"
+        />
+        {hint && <p className="mt-1.5 text-[11px] text-slate-500">{hint}</p>}
+        {(fileName || fileUrl) && (
+          <div className="mt-2 flex items-start justify-between gap-2 rounded-md border border-slate-200 bg-white px-2.5 py-2">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-800">
+                <Paperclip className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                <span className="truncate">{fileName || 'Uploaded file'}</span>
+              </div>
+              <div className="mt-0.5 text-[11px] text-slate-500">
+                {[fileType, fileSize ? formatFileSize(fileSize) : null].filter(Boolean).join(' · ') || 'Ready to save'}
+              </div>
+            </div>
+            {onClear && (
+              <button
+                type="button"
+                onClick={onClear}
+                className="shrink-0 text-[11px] font-medium text-rose-600 hover:text-rose-700"
+              >
+                Remove
+              </button>
+            )}
+          </div>
+        )}
+        {fileUrl && isImageFile({ name: fileName, type: fileType }) && (
+          <img
+            src={fileUrl}
+            alt={fileName || 'Preview'}
+            className="mt-2 h-28 w-full rounded-md border border-slate-200 object-cover"
+          />
+        )}
+      </div>
+    </div>
+  );
+}
 
 const COLLECTION_BY_TAB = {
   images: 'project_images',
@@ -64,12 +134,41 @@ export default function ProjectDetailPage() {
   const [itemModalOpen, setItemModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
   const [itemForm, setItemForm] = useState({});
+  const [uploadError, setUploadError] = useState('');
 
   useEffect(() => {
     if (visibleTabs.length > 0 && !visibleTabs.some((t) => t.key === activeTab)) {
       setActiveTab(visibleTabs[0].key);
     }
   }, [visibleTabs, activeTab]);
+
+  const handleAttachment = async (file, { asImage = false } = {}) => {
+    setUploadError('');
+    try {
+      const uploaded = await readFileAsDataUrl(file);
+      if (asImage) {
+        setItemForm((prev) => ({
+          ...prev,
+          image_url: uploaded.data_url,
+          file_url: uploaded.data_url,
+          file_name: uploaded.file_name,
+          file_type: uploaded.file_type,
+          file_size: uploaded.file_size,
+          title: prev.title || uploaded.file_name.replace(/\.[^.]+$/, ''),
+        }));
+        return;
+      }
+      setItemForm((prev) => ({
+        ...prev,
+        file_url: uploaded.data_url,
+        file_name: uploaded.file_name,
+        file_type: uploaded.file_type,
+        file_size: uploaded.file_size,
+      }));
+    } catch (error) {
+      setUploadError(error.message || 'Upload failed.');
+    }
+  };
 
   // Enforce scope: redirect to / if project does not exist or is outside user's region
   if (!project) {
@@ -108,11 +207,15 @@ export default function ProjectDetailPage() {
       case 'images':
         return {
           title: '',
-          category: 'Structural Work',
+          category: 'Property',
           captured_date: today,
           uploaded_by: currentUser?.full_name || '',
           caption: '',
-          image_url: getProjectImageSrc({ category: 'Structural Work' }),
+          image_url: '',
+          file_url: '',
+          file_name: '',
+          file_type: '',
+          file_size: 0,
         };
       case 'siteVisits':
         return {
@@ -134,6 +237,9 @@ export default function ProjectDetailPage() {
           reference_no: '',
           doc_date: today,
           file_name: '',
+          file_url: '',
+          file_type: '',
+          file_size: 0,
           uploaded_by: currentUser?.full_name || '',
         };
       case 'extensions':
@@ -155,6 +261,10 @@ export default function ProjectDetailPage() {
           amount_lakhs: '',
           status: 'VERIFIED',
           remarks: '',
+          file_name: '',
+          file_url: '',
+          file_type: '',
+          file_size: 0,
         };
       case 'progress':
         return {
@@ -172,12 +282,14 @@ export default function ProjectDetailPage() {
 
   const openAddItem = () => {
     setEditingItem(null);
+    setUploadError('');
     setItemForm(getDefaultTabForm(activeTab));
     setItemModalOpen(true);
   };
 
   const openEditItem = (record) => {
     setEditingItem(record);
+    setUploadError('');
     setItemForm({ ...record });
     setItemModalOpen(true);
   };
@@ -227,6 +339,17 @@ export default function ProjectDetailPage() {
         if (payload.proposed_end_date) {
           updateItem('projects', pid, { expected_end_date: payload.proposed_end_date });
         }
+      }
+    } else if (activeTab === 'images') {
+      if (!payload.file_url && !payload.image_url) {
+        setUploadError('Please upload a project photo.');
+        return;
+      }
+      payload.image_url = payload.file_url || payload.image_url;
+    } else if (activeTab === 'documents') {
+      if (!payload.file_url && !payload.file_name) {
+        setUploadError('Please upload a document file.');
+        return;
       }
     } else if (activeTab === 'bills') {
       payload.amount_lakhs = Number(payload.amount_lakhs || 0);
@@ -578,8 +701,21 @@ export default function ProjectDetailPage() {
                         <td className="px-3 py-2.5 whitespace-nowrap text-slate-600">
                           {d.doc_date}
                         </td>
-                        <td className="px-3 py-2.5 font-mono text-xs text-blue-700">
-                          {d.file_name}
+                        <td className="px-3 py-2.5 text-xs">
+                          {d.file_url ? (
+                            <a
+                              href={d.file_url}
+                              download={d.file_name || 'document'}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 font-medium text-blue-700 hover:text-blue-900"
+                            >
+                              <Download className="h-3.5 w-3.5" />
+                              <span className="truncate max-w-[140px]">{d.file_name || 'Download'}</span>
+                            </a>
+                          ) : (
+                            <span className="font-mono text-slate-500">{d.file_name || '—'}</span>
+                          )}
                         </td>
                         <td className="px-3 py-2.5 text-slate-600">{d.uploaded_by}</td>
                         {(tabPerms.canEdit || tabPerms.canDelete) && (
@@ -708,6 +844,7 @@ export default function ProjectDetailPage() {
                     <th className="px-3 py-2.5">Date</th>
                     <th className="px-3 py-2.5 text-right">Amount (₹ Lakhs)</th>
                     <th className="px-3 py-2.5">Status</th>
+                    <th className="px-3 py-2.5">Attachment</th>
                     <th className="px-3 py-2.5">Remarks</th>
                     {(tabPerms.canEdit || tabPerms.canDelete) && (
                       <th className="px-3 py-2.5 text-right">Actions</th>
@@ -717,7 +854,7 @@ export default function ProjectDetailPage() {
                 <tbody className="divide-y divide-slate-200 text-sm">
                   {bills.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="px-3 py-8 text-center text-slate-500">
+                      <td colSpan={7} className="px-3 py-8 text-center text-slate-500">
                         No RA bills recorded.
                       </td>
                     </tr>
@@ -735,6 +872,22 @@ export default function ProjectDetailPage() {
                         </td>
                         <td className="px-3 py-2.5">
                           <StatusBadge value={b.status} />
+                        </td>
+                        <td className="px-3 py-2.5 text-xs">
+                          {b.file_url ? (
+                            <a
+                              href={b.file_url}
+                              download={b.file_name || 'bill'}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 font-medium text-blue-700 hover:text-blue-900"
+                            >
+                              <Download className="h-3.5 w-3.5" />
+                              <span className="truncate max-w-[120px]">{b.file_name || 'View file'}</span>
+                            </a>
+                          ) : (
+                            <span className="text-slate-400">No file</span>
+                          )}
                         </td>
                         <td className="px-3 py-2.5 text-xs text-slate-600">{b.remarks}</td>
                         {(tabPerms.canEdit || tabPerms.canDelete) && (
@@ -961,6 +1114,28 @@ export default function ProjectDetailPage() {
         <form onSubmit={handleSaveTabItem} className="space-y-4">
           {activeTab === 'images' && (
             <>
+              <AttachmentField
+                id="img-upload"
+                label="Upload Project Photo"
+                accept="image/*"
+                required={!editingItem}
+                fileName={itemForm.file_name}
+                fileUrl={itemForm.file_url || itemForm.image_url}
+                fileType={itemForm.file_type}
+                fileSize={itemForm.file_size}
+                hint="HQ and Regional users can upload site photos (JPG, PNG, WEBP)."
+                onUploaded={(file) => handleAttachment(file, { asImage: true })}
+                onClear={() =>
+                  setItemForm({
+                    ...itemForm,
+                    file_url: '',
+                    image_url: '',
+                    file_name: '',
+                    file_type: '',
+                    file_size: 0,
+                  })
+                }
+              />
               <div>
                 <label htmlFor="img-title" className="block text-xs font-medium text-slate-700 mb-1">
                   Photo Title *
@@ -981,15 +1156,8 @@ export default function ProjectDetailPage() {
                   </label>
                   <select
                     id="img-cat"
-                    value={itemForm.category || 'Structural Work'}
-                    onChange={(e) => {
-                      const category = e.target.value;
-                      setItemForm({
-                        ...itemForm,
-                        category,
-                        image_url: getProjectImageSrc({ category }),
-                      });
-                    }}
+                    value={itemForm.category || 'Property'}
+                    onChange={(e) => setItemForm({ ...itemForm, category: e.target.value })}
                     className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md bg-white"
                   >
                     {IMAGE_CATEGORIES.map((category) => (
@@ -1145,34 +1313,39 @@ export default function ProjectDetailPage() {
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label htmlFor="doc-ref" className="block text-xs font-medium text-slate-700 mb-1">
-                    Reference No
-                  </label>
-                  <input
-                    id="doc-ref"
-                    type="text"
-                    value={itemForm.reference_no || ''}
-                    onChange={(e) => setItemForm({ ...itemForm, reference_no: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="doc-file" className="block text-xs font-medium text-slate-700 mb-1">
-                    File Name *
-                  </label>
-                  <input
-                    id="doc-file"
-                    type="text"
-                    required
-                    placeholder="e.g. Sanction_Note.pdf"
-                    value={itemForm.file_name || ''}
-                    onChange={(e) => setItemForm({ ...itemForm, file_name: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md"
-                  />
-                </div>
+              <div>
+                <label htmlFor="doc-ref" className="block text-xs font-medium text-slate-700 mb-1">
+                  Reference No
+                </label>
+                <input
+                  id="doc-ref"
+                  type="text"
+                  value={itemForm.reference_no || ''}
+                  onChange={(e) => setItemForm({ ...itemForm, reference_no: e.target.value })}
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md"
+                />
               </div>
+              <AttachmentField
+                id="doc-upload"
+                label="Upload Document"
+                accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.png,.jpg,.jpeg,.webp,.zip"
+                required={!editingItem}
+                fileName={itemForm.file_name}
+                fileUrl={itemForm.file_url}
+                fileType={itemForm.file_type}
+                fileSize={itemForm.file_size}
+                hint="Upload any document file (PDF, Office, image, zip). File name is taken from the upload."
+                onUploaded={(file) => handleAttachment(file)}
+                onClear={() =>
+                  setItemForm({
+                    ...itemForm,
+                    file_url: '',
+                    file_name: '',
+                    file_type: '',
+                    file_size: 0,
+                  })
+                }
+              />
             </>
           )}
 
@@ -1301,7 +1474,33 @@ export default function ProjectDetailPage() {
                   className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md"
                 />
               </div>
+              <AttachmentField
+                id="bill-upload"
+                label="Upload Bill File / Photo"
+                accept="image/*,.pdf,.doc,.docx,.xls,.xlsx"
+                fileName={itemForm.file_name}
+                fileUrl={itemForm.file_url}
+                fileType={itemForm.file_type}
+                fileSize={itemForm.file_size}
+                hint="Attach a scanned bill, PDF, or photo of the bill."
+                onUploaded={(file) => handleAttachment(file)}
+                onClear={() =>
+                  setItemForm({
+                    ...itemForm,
+                    file_url: '',
+                    file_name: '',
+                    file_type: '',
+                    file_size: 0,
+                  })
+                }
+              />
             </>
+          )}
+
+          {uploadError && (
+            <div className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+              {uploadError}
+            </div>
           )}
 
           {activeTab === 'progress' && (
